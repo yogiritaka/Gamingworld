@@ -780,6 +780,7 @@ async function startGamingWorld() {
 
   if (currentUser) {
     await loadProfile();
+    await loadChannelFollowStatus();
     await loadNotificationSettings();
     subscribeToNotificationUpdates();
   }
