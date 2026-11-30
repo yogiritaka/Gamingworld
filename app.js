@@ -518,7 +518,7 @@ const { data: counts, error: countError } = await sbClient.rpc("get_follow_count
 if (countError) {
   console.error("Follower count error:", countError);
 }
-    const followerCount = counts?.[0]?.follower_count ?? 0;
+    const followerCount = counts?.[0]?.followers_count ?? 0;
     const followingCount = counts?.[0]?.following_count ?? 0;
 
     let following = false;
