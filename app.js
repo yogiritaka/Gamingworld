@@ -1023,3 +1023,35 @@ window.createChannelPost = async function() {
 if (document.getElementById("adminRequests")) {
   loadAdminRequests();
 };
+
+function subscribeToChannelUpdates() {
+  const params = new URLSearchParams(location.search);
+  const selectedGame = params.get("game");
+
+  if (!selectedGame) return;
+
+  sbClient
+    .channel("channel-feed-" + selectedGame)
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "posts"
+      },
+      (payload) => {
+        const changedGame =
+          payload.new?.game || payload.old?.game;
+
+        if (changedGame === selectedGame) {
+          loadChannelFeed();
+        }
+      }
+    )
+    .subscribe();
+}
+
+if (document.getElementById("channelFeed")) {
+  subscribeToChannelUpdates();
+}
+
