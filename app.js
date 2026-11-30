@@ -671,7 +671,6 @@ async function saveNotificationSettings() {
     error ? error.message : "Notification settings saved!"
   );
 }
-
 async function loadNotifications() {
   const area = document.getElementById("notificationsList");
   if (!area) return;
@@ -698,7 +697,12 @@ async function loadNotifications() {
 
   area.innerHTML = data.map(notification => `
     <div class="notification-card">
-      <p>${safe(notification.message)}</p>
+      <p>
+        <a href="#" onclick="openNotification('${notification.id}'); return false;">
+          ${safe(notification.message)}
+        </a>
+      </p>
+
       <small>${new Date(notification.created_at).toLocaleString()}</small>
 
       ${notification.read_at
