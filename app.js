@@ -1024,34 +1024,62 @@ if (document.getElementById("adminRequests")) {
   loadAdminRequests();
 };
 
+
 function subscribeToChannelUpdates() {
   const params = new URLSearchParams(location.search);
   const selectedGame = params.get("game");
 
   if (!selectedGame) return;
 
-  sbClient
-    .channel("channel-feed-" + selectedGame)
-    .on(
-      "postgres_changes",
-      {
-        event: "*",
-        schema: "public",
-        table: "posts"
-      },
-      (payload) => {
-        const changedGame =
-          payload.new?.game || payload.old?.game;
+  const channel = sbClient.channel("channel-feed-" + selectedGame);
 
-        if (changedGame === selectedGame) {
-          loadChannelFeed();
-        }
+  // Listen for new posts, updated posts, and deleted posts
+  channel.on(
+    "postgres_changes",
+    {
+      event: "*",
+      schema: "public",
+      table: "posts"
+    },
+    (payload) => {
+      const changedGame =
+        payload.new?.game || payload.old?.game;
+
+      if (changedGame === selectedGame) {
+        loadChannelFeed();
       }
-    )
-    .subscribe();
+    }
+  );
+
+  // Listen for likes
+  channel.on(
+    "postgres_changes",
+    {
+      event: "*",
+      schema: "public",
+      table: "post_likes"
+    },
+    () => {
+      loadChannelFeed();
+    }
+  );
+
+  // Listen for comments
+  channel.on(
+    "postgres_changes",
+    {
+      event: "*",
+      schema: "public",
+      table: "comments"
+    },
+    () => {
+      loadChannelFeed();
+    }
+  );
+
+  channel.subscribe();
 }
 
 if (document.getElementById("channelFeed")) {
   subscribeToChannelUpdates();
 }
-
