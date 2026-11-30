@@ -1136,3 +1136,71 @@ function subscribeToNotificationUpdates() {
     )
     .subscribe();
 }
+async function deleteNotification(id) {
+  if (!currentUser) return;
+
+  const { error } = await sbClient
+    .from("notifications")
+    .delete()
+    .eq("id", id)
+    .eq("user_id", currentUser.id);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  await loadNotifications();
+}
+
+async function markAllNotificationsRead() {
+  if (!currentUser) return;
+
+  const { error } = await sbClient
+    .from("notifications")
+    .update({ read_at: new Date().toISOString() })
+    .eq("user_id", currentUser.id)
+    .is("read_at", null);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  await loadNotifications();
+}
+
+async function deleteReadNotifications() {
+  if (!currentUser) return;
+  if (!confirm("Delete all read notifications?")) return;
+
+  const { error } = await sbClient
+    .from("notifications")
+    .delete()
+    .eq("user_id", currentUser.id)
+    .not("read_at", "is", null);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  await loadNotifications();
+}
+
+async function clearAllNotifications() {
+  if (!currentUser) return;
+  if (!confirm("Delete all your notifications? This cannot be undone.")) return;
+
+  const { error } = await sbClient
+    .from("notifications")
+    .delete()
+    .eq("user_id", currentUser.id);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  await loadNotifications();
+}
