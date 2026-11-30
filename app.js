@@ -961,12 +961,13 @@ async function loadChannelFeed() {
     return;
   }
 
-  feed.innerHTML = posts.map(post => `
-    <div class="post-card">
-      <h3>${safe(post.username)}</h3>
-      <p>${safe(post.message)}</p>
-    </div>
-  `).join("");
+let html = "";
+
+for (const post of posts) {
+  html += await renderPost(post);
+}
+
+feed.innerHTML = html;
 }
 
 loadChannelFeed();
