@@ -25,9 +25,23 @@
       <h1>🔔 Notifications</h1>
 
       <div id="notificationSettings"></div>
+<h2>Your Notifications</h2>
 
-      <h2>Your Notifications</h2>
-      <div id="notificationsList">
+<div class="notification-actions">
+  <button onclick="markAllNotificationsRead()">
+    Mark All as Read
+  </button>
+
+  <button onclick="deleteReadNotifications()">
+    Delete Read Notifications
+  </button>
+
+  <button onclick="clearAllNotifications()">
+    Clear All Notifications
+  </button>
+</div>
+
+<div id="notificationsList">
         <p>Loading notifications...</p>
       </div>
     </section>
