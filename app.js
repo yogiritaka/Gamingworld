@@ -1120,21 +1120,36 @@ function subscribeToNotificationUpdates() {
   const area = document.getElementById("notificationsList");
   if (!area) return;
 
-  sbClient
-    .channel("notification-updates-" + currentUser.id)
-    .on(
-      "postgres_changes",
-      {
-        event: "*",
-        schema: "public",
-        table: "notifications",
-        filter: "user_id=eq." + currentUser.id
-      },
-      () => {
-        loadNotifications();
-      }
-    )
-    .subscribe();
+  const channel = sbClient.channel(
+    "notification-updates-" + currentUser.id
+  );
+
+  channel.on(
+    "postgres_changes",
+    {
+      event: "*",
+      schema: "public",
+      table: "notifications",
+      filter: "user_id=eq." + currentUser.id
+    },
+    () => {
+      loadNotifications();
+    }
+  );
+
+  channel.on(
+    "postgres_changes",
+    {
+      event: "DELETE",
+      schema: "public",
+      table: "notifications"
+    },
+    () => {
+      loadNotifications();
+    }
+  );
+
+  channel.subscribe();
 }
 async function deleteNotification(id) {
   if (!currentUser) return;
