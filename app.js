@@ -1110,3 +1110,25 @@ function subscribeToGamerUpdates() {
 if (document.getElementById("gamersList")) {
   subscribeToGamerUpdates();
 }
+function subscribeToNotificationUpdates() {
+  if (!currentUser) return;
+
+  const area = document.getElementById("notificationsList");
+  if (!area) return;
+
+  sbClient
+    .channel("notification-updates-" + currentUser.id)
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "notifications",
+        filter: "user_id=eq." + currentUser.id
+      },
+      () => {
+        loadNotifications();
+      }
+    )
+    .subscribe();
+}
