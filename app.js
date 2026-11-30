@@ -724,7 +724,42 @@ async function markNotificationRead(id) {
   if (error) alert(error.message);
   else loadNotifications();
 }
+async function openNotification(notificationId) {
+  if (!currentUser) return;
 
+  const { data: notification, error } = await sbClient
+    .from("notifications")
+    .select("*")
+    .eq("id", notificationId)
+    .eq("user_id", currentUser.id)
+    .single();
+
+  if (error || !notification) {
+    alert("Could not find this notification.");
+    return;
+  }
+
+  if (!notification.post_id) {
+    alert("This notification is not linked to a post.");
+    return;
+  }
+
+  const { data: post, error: postError } = await sbClient
+    .from("posts")
+    .select("id, game")
+    .eq("id", notification.post_id)
+    .single();
+
+  if (postError || !post) {
+    alert("This post may have been deleted.");
+    return;
+  }
+
+  window.location.href =
+    "channel.html?game=" +
+    encodeURIComponent(post.game) +
+    "#post-" + post.id;
+}
 // ==========================================
 // START GAMINGWORLD
 // ==========================================
