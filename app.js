@@ -777,7 +777,7 @@ async function startGamingWorld() {
   currentUser = data?.user || null;
 
   await renderAuthentication();
-
+await loadChannelFollowStatus();
   if (currentUser) {
     await loadProfile();
     await loadNotificationSettings();
