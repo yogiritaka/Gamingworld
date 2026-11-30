@@ -510,11 +510,14 @@ async function loadCommunityGamers() {
 
   for (const gamer of profiles) {
     if (currentUser && gamer.id === currentUser.id) continue;
+    
+const { data: counts, error: countError } = await sbClient.rpc("get_follow_counts", {
+  target_user_id: gamer.id
+});
 
-    const { data: counts } = await sbClient.rpc("get_follow_counts", {
-      profile_id: gamer.id
-    });
-
+if (countError) {
+  console.error("Follower count error:", countError);
+}
     const followerCount = counts?.[0]?.follower_count ?? 0;
     const followingCount = counts?.[0]?.following_count ?? 0;
 
