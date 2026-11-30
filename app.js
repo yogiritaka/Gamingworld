@@ -700,13 +700,17 @@ async function loadNotifications() {
     <div class="notification-card">
       <p>${safe(notification.message)}</p>
       <small>${new Date(notification.created_at).toLocaleString()}</small>
+
       ${notification.read_at
         ? "<p>Read</p>"
         : `<button onclick="markNotificationRead('${notification.id}')">Mark as Read</button>`}
+
+      <button onclick="deleteNotification('${notification.id}')">
+        Delete
+      </button>
     </div>
   `).join("");
 }
-
 async function markNotificationRead(id) {
   const { error } = await sbClient
     .from("notifications")
