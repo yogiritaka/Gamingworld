@@ -1021,6 +1021,7 @@ if (location.hash) {
   if (targetPost) {
     targetPost.scrollIntoView({ behavior: "smooth" });
   }
+  }
 }
 
 loadChannelFeed();
