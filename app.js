@@ -974,8 +974,14 @@ let html = "";
 for (const post of posts) {
   html += await renderPost(post);
 }
-
 feed.innerHTML = html;
+
+if (location.hash) {
+  const targetPost = document.querySelector(location.hash);
+
+  if (targetPost) {
+    targetPost.scrollIntoView({ behavior: "smooth" });
+  }
 }
 
 loadChannelFeed();
