@@ -1083,3 +1083,26 @@ function subscribeToChannelUpdates() {
 if (document.getElementById("channelFeed")) {
   subscribeToChannelUpdates();
 }
+function subscribeToGamerUpdates() {
+  const area = document.getElementById("gamersList");
+  if (!area) return;
+
+  sbClient
+    .channel("gamer-follow-updates")
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "follows"
+      },
+      () => {
+        loadCommunityGamers();
+      }
+    )
+    .subscribe();
+}
+
+if (document.getElementById("gamersList")) {
+  subscribeToGamerUpdates();
+}
