@@ -389,7 +389,7 @@ async function renderPost(post) {
   `).join("");
 
   return `
-    <div class="post-card">
+    <div class="post-card" id="post-${post.id}">
       <h3>${safe(post.username)}</h3>
       <p>🎮 ${safe(post.game)}</p>
       <p>${safe(post.message)}</p>
