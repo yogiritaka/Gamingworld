@@ -1265,3 +1265,78 @@ async function clearAllNotifications() {
 
   await loadNotifications();
 }
+async function loadChannelFollowStatus() {
+  const button = document.getElementById("followChannelBtn");
+  if (!button) return;
+
+  const params = new URLSearchParams(location.search);
+  const game = params.get("game");
+
+  if (!currentUser) {
+    button.textContent = "Login to Follow";
+    button.disabled = true;
+    return;
+  }
+
+  const { data, error } = await sbClient
+    .from("channel_follows")
+    .select("id")
+    .eq("user_id", currentUser.id)
+    .eq("game", game)
+    .maybeSingle();
+
+  if (error) {
+    console.error(error.message);
+    return;
+  }
+
+  button.textContent = data ? "Unfollow Channel" : "Follow Channel";
+}
+
+window.toggleChannelFollow = async function() {
+  if (!currentUser) {
+    alert("Please log in first.");
+    return;
+  }
+
+  const params = new URLSearchParams(location.search);
+  const game = params.get("game");
+
+  const { data } = await sbClient
+    .from("channel_follows")
+    .select("id")
+    .eq("user_id", currentUser.id)
+    .eq("game", game)
+    .maybeSingle();
+
+  if (data) {
+    const { error } = await sbClient
+      .from("channel_follows")
+      .delete()
+      .eq("user_id", currentUser.id)
+      .eq("game", game);
+
+    if (error) {
+      alert(error.message);
+      return;
+    }
+  } else {
+    const { error } = await sbClient
+      .from("channel_follows")
+      .insert({
+        user_id: currentUser.id,
+        game: game
+      });
+
+    if (error) {
+      alert(error.message);
+      return;
+    }
+  }
+
+  await loadChannelFollowStatus();
+};
+
+if (document.getElementById("followChannelBtn")) {
+  loadChannelFollowStatus();
+}
