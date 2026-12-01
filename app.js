@@ -57,18 +57,7 @@ const games = [
   "GTA V",
   "Valorant"
 ];
-const channelImages = {
-  "Minecraft": "images/channels/minecraft.jpg",
-  "Free Fire": "images/channels/free-fire.jpg",
-  "BGMI": "images/channels/bgmi.jpg",
-  "Roblox": "images/channels/roblox.jpg",
-  "Fortnite": "images/channels/fortnite.jpg",
-  "Call of Duty": "images/channels/call-of-duty.jpg",
-  "GTA V": "images/channels/gta-v.jpg",
-  "Valorant": "images/channels/valorant.jpg",
-  "MOBA Legend": "images/channels/moba-legend.jpg",
-  "Elden Ring": "images/channels/elden-ring.jpg"
-};
+const channelImages = {};
 
 const defaultChannelImage =
   "images/channels/default.png";
