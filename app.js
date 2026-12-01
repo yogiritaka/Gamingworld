@@ -1285,11 +1285,13 @@ async function loadChannelFollowStatus() {
     .eq("user_id", currentUser.id)
     .eq("game", game)
     .maybeSingle();
-
-  if (error) {
-    console.error(error.message);
-    return;
-  }
+if (error) {
+  console.error("Channel follow status error:", error);
+  button.textContent = "Try Again";
+  button.disabled = false;
+  alert("Could not check channel follow status: " + error.message);
+  return;
+}
 button.disabled = false;
   button.textContent = data ? "Unfollow Channel" : "Follow Channel";
 }
