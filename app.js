@@ -1295,47 +1295,53 @@ async function loadChannelFollowStatus() {
 }
 
 window.toggleChannelFollow = async function() {
-  if (!currentUser) {
-    alert("Please log in first.");
-    return;
-  }
+  try {
+    if (!currentUser) {
+      alert("Please log in first.");
+      return;
+    }
 
-  const params = new URLSearchParams(location.search);
-  const game = params.get("game");
+    const params = new URLSearchParams(location.search);
+    const game = params.get("game");
 
-  const { data } = await sbClient
-    .from("channel_follows")
-    .select("id")
-    .eq("user_id", currentUser.id)
-    .eq("game", game)
-    .maybeSingle();
+    if (!game) {
+      alert("Game name is missing from the URL.");
+      return;
+    }
 
-  if (data) {
-    const { error } = await sbClient
+    const { data, error: checkError } = await sbClient
       .from("channel_follows")
-      .delete()
+      .select("id")
       .eq("user_id", currentUser.id)
-      .eq("game", game);
+      .eq("game", game)
+      .maybeSingle();
 
-    if (error) {
-      alert(error.message);
-      return;
-    }
-  } else {
-    const { error } = await sbClient
-      .from("channel_follows")
-      .insert({
-        user_id: currentUser.id,
-        game: game
-      });
+    if (checkError) throw checkError;
 
-    if (error) {
-      alert(error.message);
-      return;
+    if (data) {
+      const { error } = await sbClient
+        .from("channel_follows")
+        .delete()
+        .eq("user_id", currentUser.id)
+        .eq("game", game);
+
+      if (error) throw error;
+    } else {
+      const { error } = await sbClient
+        .from("channel_follows")
+        .insert({
+          user_id: currentUser.id,
+          game: game
+        });
+
+      if (error) throw error;
     }
+
+    await loadChannelFollowStatus();
+
+  } catch (error) {
+    alert("Channel follow error: " + error.message);
   }
-
-  await loadChannelFollowStatus();
 };
 
 if (document.getElementById("followChannelBtn")) {
