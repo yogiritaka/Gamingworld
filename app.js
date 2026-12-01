@@ -57,7 +57,21 @@ const games = [
   "GTA V",
   "Valorant"
 ];
+const channelImages = {
+  "Minecraft": "images/channels/minecraft.jpg",
+  "Free Fire": "images/channels/free-fire.jpg",
+  "BGMI": "images/channels/bgmi.jpg",
+  "Roblox": "images/channels/roblox.jpg",
+  "Fortnite": "images/channels/fortnite.jpg",
+  "Call of Duty": "images/channels/call-of-duty.jpg",
+  "GTA V": "images/channels/gta-v.jpg",
+  "Valorant": "images/channels/valorant.jpg",
+  "MOBA Legend": "images/channels/moba-legend.jpg",
+  "Elden Ring": "images/channels/elden-ring.jpg"
+};
 
+const defaultChannelImage =
+  "images/channels/default.jpg";
 // ==========================================
 // AUTHENTICATION
 // ==========================================
@@ -268,19 +282,26 @@ grid.innerHTML = allGames.map(game => `
   </div>
 `).join("");
 
+const params = new URLSearchParams(location.search);
+const selectedGame = params.get("game");
 
-  const params = new URLSearchParams(location.search);
-  const selectedGame = params.get("game");
+if (selectedGame) {
+  const title = document.getElementById("channelTitle");
+  const description = document.getElementById("channelDescription");
+  const image = document.getElementById("channelImage");
 
-  if (selectedGame) {
-    const title = document.getElementById("channelTitle");
-    const description = document.getElementById("channelDescription");
+  if (title) title.textContent = "🎮 " + selectedGame;
 
-    if (title) title.textContent = "🎮 " + selectedGame;
-    if (description) {
-      description.textContent = "Welcome to the " + selectedGame + " channel!";
-    }
+  if (description) {
+    description.textContent =
+      "Welcome to the " + selectedGame + " channel!";
   }
+
+  if (image) {
+    image.src = channelImages[selectedGame] || defaultChannelImage;
+    image.alt = selectedGame + " channel cover";
+  }
+}
 }
 
 function openChannel(game) {
