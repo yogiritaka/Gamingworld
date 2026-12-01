@@ -765,7 +765,48 @@ async function openNotification(notificationId) {
 // ==========================================
 // START GAMINGWORLD
 // ==========================================
+async function updateUnreadNotificationCount() {
+  const links = document.querySelectorAll(
+    'a[href="notifications.html"]'
+  );
 
+  if (!links.length) return;
+
+  // Create a badge in each Notifications menu link.
+  const badges = Array.from(links).map(link => {
+    let badge = link.querySelector(".unread-notification-count");
+
+    if (!badge) {
+      badge = document.createElement("span");
+      badge.className = "unread-notification-count";
+      link.appendChild(document.createTextNode(" "));
+      link.appendChild(badge);
+    }
+
+    return badge;
+  });
+
+  if (!currentUser) {
+    badges.forEach(badge => badge.hidden = true);
+    return;
+  }
+
+  const { count, error } = await sbClient
+    .from("notifications")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", currentUser.id)
+    .is("read_at", null);
+
+  if (error) {
+    console.error("Unread notification count error:", error);
+    return;
+  }
+
+  badges.forEach(badge => {
+    badge.textContent = count > 99 ? "99+" : String(count);
+    badge.hidden = !count;
+  });
+}
 async function startGamingWorld() {
   if (!window.supabase || SUPABASE_KEY.includes("PASTE_YOUR")) {
     console.error("Please add your Supabase publishable key to app.js.");
@@ -779,6 +820,8 @@ async function startGamingWorld() {
   currentUser = data?.user || null;
 
   await renderAuthentication();
+
+  await updateUnreadNotificationCount();
 
   if (currentUser) {
     await loadProfile();
