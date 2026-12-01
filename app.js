@@ -636,7 +636,9 @@ async function loadNotificationSettings() {
       Channel Posts
     </label>
 
-    <button id="saveNotificationSettings">Save Settings</button>
+   <div class="save-settings-row">
+  <button id="saveNotificationSettings">Save Settings</button>
+</div>
     <p id="settingsMessage"></p>
   `;
 
