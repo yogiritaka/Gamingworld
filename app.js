@@ -71,7 +71,7 @@ const channelImages = {
 };
 
 const defaultChannelImage =
-  "images/channels/default.jpg";
+  "images/channels/default.png";
 // ==========================================
 // AUTHENTICATION
 // ==========================================
