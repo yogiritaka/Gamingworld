@@ -1290,7 +1290,7 @@ async function loadChannelFollowStatus() {
     console.error(error.message);
     return;
   }
-
+button.disabled = false;
   button.textContent = data ? "Unfollow Channel" : "Follow Channel";
 }
 
