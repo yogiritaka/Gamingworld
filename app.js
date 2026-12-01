@@ -1209,9 +1209,6 @@ if (document.getElementById("gamersList")) {
 function subscribeToNotificationUpdates() {
   if (!currentUser) return;
 
-  const area = document.getElementById("notificationsList");
-  if (!area) return;
-
   const channel = sbClient.channel(
     "notification-updates-" + currentUser.id
   );
@@ -1225,7 +1222,11 @@ function subscribeToNotificationUpdates() {
       filter: "user_id=eq." + currentUser.id
     },
     () => {
-      loadNotifications();
+      updateUnreadNotificationCount();
+
+      if (document.getElementById("notificationsList")) {
+        loadNotifications();
+      }
     }
   );
 
@@ -1237,7 +1238,11 @@ function subscribeToNotificationUpdates() {
       table: "notifications"
     },
     () => {
-      loadNotifications();
+      updateUnreadNotificationCount();
+
+      if (document.getElementById("notificationsList")) {
+        loadNotifications();
+      }
     }
   );
 
