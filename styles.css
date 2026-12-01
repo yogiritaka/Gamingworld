@@ -265,3 +265,9 @@ footer {
   cursor: pointer;
 }
 }
+.save-settings-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 25px;
+  padding-right: 10px;
+}
