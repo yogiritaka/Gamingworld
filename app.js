@@ -236,62 +236,66 @@ async function saveProfile() {
 // GAME CHANNELS
 // ==========================================
 
+
 async function loadChannels() {
   const grid = document.getElementById("channelGrid");
-  if (!grid) return;
 
-  const { data: approvedChannels, error } = await sbClient
-  .from("gamingworld_channels")
-  .select("name");
+  // Load and display channels only on the Channels page.
+  if (grid) {
+    const { data: approvedChannels, error } = await sbClient
+      .from("gamingworld_channels")
+      .select("name");
 
-if (error) {
-  console.error("Could not load approved channels:", error.message);
-}
+    if (error) {
+      console.error("Could not load approved channels:", error.message);
+    }
 
-const allGames = [...games];
+    const allGames = [...games];
 
-(approvedChannels || []).forEach(channel => {
-  const alreadyExists = allGames.some(
-    game => game.toLowerCase() === channel.name.toLowerCase()
-  );
+    (approvedChannels || []).forEach(channel => {
+      const alreadyExists = allGames.some(
+        game => game.toLowerCase() === channel.name.toLowerCase()
+      );
 
-  if (!alreadyExists) {
-    allGames.push(channel.name);
-  }
-});
+      if (!alreadyExists) {
+        allGames.push(channel.name);
+      }
+    });
 
-
-grid.innerHTML = allGames.map(game => `
-  <div class="channel-card">
-    <h3>🎮 ${safe(game)}</h3>
-    <p>Join the ${safe(game)} gaming community.</p>
-    <button onclick="openChannel('${safe(game)}')">
-      Open Channel
-    </button>
-  </div>
-`).join("");
-
-const params = new URLSearchParams(location.search);
-const selectedGame = params.get("game");
-
-if (selectedGame) {
-  const title = document.getElementById("channelTitle");
-  const description = document.getElementById("channelDescription");
-  const image = document.getElementById("channelImage");
-
-  if (title) title.textContent = "🎮 " + selectedGame;
-
-  if (description) {
-    description.textContent =
-      "Welcome to the " + selectedGame + " channel!";
+    grid.innerHTML = allGames.map(game => `
+      <div class="channel-card">
+        <h3>🎮 ${safe(game)}</h3>
+        <p>Join the ${safe(game)} gaming community.</p>
+        <button onclick="openChannel('${safe(game)}')">
+          Open Channel
+        </button>
+      </div>
+    `).join("");
   }
 
-  if (image) {
-    image.src = channelImages[selectedGame] || defaultChannelImage;
-    image.alt = selectedGame + " channel cover";
+  // Update the selected channel page independently.
+  const params = new URLSearchParams(location.search);
+  const selectedGame = params.get("game");
+
+  if (selectedGame) {
+    const title = document.getElementById("channelTitle");
+    const description = document.getElementById("channelDescription");
+    const image = document.getElementById("channelImage");
+
+    if (title) title.textContent = "🎮 " + selectedGame;
+
+    if (description) {
+      description.textContent =
+        "Welcome to the " + selectedGame + " channel!";
+    }
+
+    if (image) {
+      image.src = channelImages[selectedGame] || defaultChannelImage;
+      image.alt = selectedGame + " channel cover";
+    }
   }
 }
-}
+
 
 function openChannel(game) {
   location.href = "channel.html?game=" + encodeURIComponent(game);
