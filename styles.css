@@ -324,11 +324,13 @@ footer {
 .channel-icon {
   width: 65px;
   height: 65px;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
   border-radius: 14px;
   display: block;
   margin: 0 auto 12px;
   border: 2px solid #7965f5;
+  background: #171d2d;
 }
 /* Gaming channel card effects */
 .channel-card {
