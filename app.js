@@ -448,6 +448,14 @@ async function renderPost(post) {
       <h3>${safe(post.username)}</h3>
       <p>🎮 ${safe(post.game)}</p>
       <p>${safe(post.message)}</p>
+      ${post.image_url ? `
+         <img
+           src="${post.image_url}"
+           alt="Gaming screenshot"
+           class="channel-post-image"
+           style="width:100%; max-width:500px; height:auto; border-radius:12px; margin:12px 0;"
+         >
+       ` : ""}
 
       <p>❤️ ${Number(post.likes) || 0} Likes</p>
 
