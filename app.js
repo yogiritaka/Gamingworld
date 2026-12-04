@@ -298,10 +298,18 @@ async function loadChannels() {
         "Welcome to the " + selectedGame + " channel!";
     }
 
-    if (image) {
-      image.src = channelImages[selectedGame] || defaultChannelImage;
-      image.alt = selectedGame + " channel cover";
-    }
+   if (image) {
+  const matchedImage = Object.entries(channelImages).find(
+    ([name]) =>
+      name.trim().toLowerCase() === selectedGame.trim().toLowerCase()
+  );
+
+  image.src = matchedImage
+    ? matchedImage[1]
+    : defaultChannelImage;
+
+  image.alt = selectedGame + " channel cover";
+}
   }
 }
 
