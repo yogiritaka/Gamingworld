@@ -1127,12 +1127,15 @@ if (location.hash) {
 
 loadChannelFeed();
 
+
 window.createChannelPost = async function() {
   const messageInput = document.getElementById("channelPostMessage");
+  const imageInput = document.getElementById("channelPostImage");
   const message = messageInput.value.trim();
+  const imageFile = imageInput.files[0];
 
-  if (!message) {
-    alert("Please write something first!");
+  if (!message && !imageFile) {
+    alert("Please write something or select an image!");
     return;
   }
 
@@ -1155,13 +1158,45 @@ window.createChannelPost = async function() {
   const params = new URLSearchParams(location.search);
   const selectedGame = params.get("game");
 
+  let imageUrl = null;
+
+  if (imageFile) {
+    if (!imageFile.type.startsWith("image/")) {
+      alert("Please select a valid image.");
+      return;
+    }
+
+    if (imageFile.size > 5 * 1024 * 1024) {
+      alert("Image must be smaller than 5 MB.");
+      return;
+    }
+
+    const fileName = `${user.id}/${Date.now()}-${imageFile.name}`;
+
+    const { error: uploadError } = await sbClient.storage
+      .from("post-images")
+      .upload(fileName, imageFile);
+
+    if (uploadError) {
+      alert("Image upload failed: " + uploadError.message);
+      return;
+    }
+
+    const { data: publicData } = sbClient.storage
+      .from("post-images")
+      .getPublicUrl(fileName);
+
+    imageUrl = publicData.publicUrl;
+  }
+
   const { error } = await sbClient
     .from("posts")
     .insert({
       user_id: user.id,
       username: username,
       game: selectedGame,
-      message: message
+      message: message,
+      image_url: imageUrl
     });
 
   if (error) {
@@ -1170,10 +1205,13 @@ window.createChannelPost = async function() {
   }
 
   messageInput.value = "";
+  imageInput.value = "";
+
   alert("Your post was published!");
 
   await loadChannelFeed();
-}
+};
+
 
 if (document.getElementById("adminRequests")) {
   loadAdminRequests();
