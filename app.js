@@ -424,6 +424,7 @@ async function createPost() {
   loadPosts();
 }
 
+
 async function renderPost(post) {
   const isOwner = currentUser && currentUser.id === post.user_id;
 
@@ -448,14 +449,27 @@ async function renderPost(post) {
       <h3>${safe(post.username)}</h3>
       <p>🎮 ${safe(post.game)}</p>
       <p>${safe(post.message)}</p>
+
       ${post.image_url ? `
-         <img
-           src="${post.image_url}"
-           alt="Gaming screenshot"
-           class="channel-post-image"
-           style="width:100%; max-width:500px; height:auto; border-radius:12px; margin:12px 0;"
-         >
-       ` : ""}
+        <img
+          src="${post.image_url}"
+          alt="Gaming screenshot"
+          class="channel-post-image"
+          style="width:100%; max-width:500px; height:auto; border-radius:12px; margin:12px 0;"
+        >
+      ` : ""}
+
+      ${post.video_url ? `
+        <video
+          controls
+          preload="metadata"
+          playsinline
+          style="width:100%; max-width:500px; border-radius:12px; margin:12px 0;"
+        >
+          <source src="${post.video_url}" type="video/mp4">
+          Your browser does not support video playback.
+        </video>
+      ` : ""}
 
       <p>❤️ ${Number(post.likes) || 0} Likes</p>
 
