@@ -57,7 +57,9 @@ const games = [
   "GTA V",
   "Valorant"
 ];
-const channelImages = {};
+const channelImages = {
+  "Free Fire": "images/channels/freefire.png"
+};
 
 const defaultChannelImage =
   "images/channels/default.png";
