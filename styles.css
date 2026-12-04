@@ -329,3 +329,28 @@ footer {
   margin: 0 auto 12px;
   border: 2px solid #7965f5;
 }
+/* Gaming channel card effects */
+.channel-card {
+  background: linear-gradient(145deg, #252840, #191b30);
+  border: 1px solid #51458c;
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.channel-card:hover {
+  transform: translateY(-6px);
+  border-color: #9b8cff;
+  box-shadow: 0 0 18px rgba(139, 124, 255, 0.4);
+}
+
+.channel-card h3 {
+  color: #b6aaff;
+  margin-bottom: 8px;
+}
+
+.channel-card p {
+  color: #d0d0e0;
+  margin-bottom: 12px;
+}
