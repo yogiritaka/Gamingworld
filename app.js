@@ -271,16 +271,40 @@ async function loadChannels() {
       }
     });
 
-    grid.innerHTML = allGames.map(game => `
-      <div class="channel-card">
-        <h3>🎮 ${safe(game)}</h3>
-        <p>Join the ${safe(game)} gaming community.</p>
-        <button onclick="openChannel('${safe(game)}')">
-          Open Channel
-        </button>
-      </div>
-    `).join("");
-  }
+   const gameIcons = {
+  "Minecraft": "images/channels/default.png",
+  "Free Fire": "images/channels/freefire.png",
+  "BGMI": "images/channels/bgmi.png",
+  "Roblox": "images/channels/roblox.png",
+  "Fortnite": "images/channels/fortnite.png",
+  "Call of Duty": "images/channels/call_of_duty.png",
+  "GTA V": "images/channels/gta_v.png",
+  "Valorant": "images/channels/valorant.png",
+  "Moba Legend": "images/channels/moba_legend.png",
+  "Elden Ring": "images/channels/elden_ring.png"
+};
+
+grid.innerHTML = allGames.map(game => {
+  const matchedIcon = Object.entries(gameIcons).find(
+    ([name]) => name.trim().toLowerCase() === game.trim().toLowerCase()
+  );
+
+  return `
+    <div class="channel-card">
+      <img
+        class="channel-icon"
+        src="${matchedIcon ? matchedIcon[1] : 'images/channels/default.png'}"
+        alt="${safe(game)} icon"
+      >
+      <h3>${safe(game)}</h3>
+      <p>Join the ${safe(game)} gaming community.</p>
+      <button onclick="openChannel('${safe(game)}')">
+        Open Channel
+      </button>
+    </div>
+  `;
+}).join("");
+}
 
   // Update the selected channel page independently.
   const params = new URLSearchParams(location.search);
