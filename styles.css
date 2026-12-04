@@ -304,3 +304,13 @@ footer {
     height: 180px;
   }
 }
+/* Desktop channel banners */
+@media (min-width: 769px) {
+    .channel-cover {
+        width: 100%;
+        height: auto;
+        max-height: 360px;
+        object-fit: contain;
+        display: block;
+    }
+}
