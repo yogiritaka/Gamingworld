@@ -65,8 +65,8 @@ const channelImages = {
   "Call of Duty": "images/channels/call of duty.png",
   "GTA V": "images/channels/gta v.png",
   "Valorant": "images/channels/valorant.png",
-  "Moba Legend": "images/channels/moba legend.png",
-  "Elden Ring": "images/channels/elden ring.png"
+  "Moba Legend": "images/channels/moba_legend.png",
+  "Elden Ring": "images/channels/elden_ring.png"
 };
 const defaultChannelImage =
   "images/channels/default.png";
