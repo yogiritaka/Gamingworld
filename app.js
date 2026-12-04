@@ -277,8 +277,8 @@ async function loadChannels() {
   "BGMI": "images/channels/bgmi.png",
   "Roblox": "images/channels/roblox.png",
   "Fortnite": "images/channels/fortnite.png",
-  "call of duty": "images/channels/call_of_duty.png",
-  "gta v": "images/channels/gta_v.png",
+  "Call of Duty": "images/channels/call%20of%20duty.png",
+  "GTA V": "images/channels/gta%20v.png",
   "Valorant": "images/channels/valorant.png",
   "Moba Legend": "images/channels/moba_legend.png",
   "Elden Ring": "images/channels/elden_ring.png"
