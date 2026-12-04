@@ -314,3 +314,13 @@ footer {
         display: block;
     }
 }
+/* Mobile channel banners */
+@media (max-width: 768px) {
+    .channel-cover {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        object-fit: contain;
+        display: block;
+    }
+}
