@@ -271,17 +271,17 @@ async function loadChannels() {
       }
     });
 
-   const gameIcons = {
-  "Minecraft": "images/channels/default.png",
-  "Free Fire": "images/channels/freefire.png",
-  "BGMI": "images/channels/bgmi.png",
-  "Roblox": "images/channels/roblox.png",
-  "Fortnite": "images/channels/fortnite.png",
-  "Call of Duty": "images/channels/call%20of%20duty.png",
-  "GTA V": "images/channels/gta%20v.png",
-  "Valorant": "images/channels/valorant.png",
-  "Moba Legend": "images/channels/moba_legend.png",
-  "Elden Ring": "images/channels/elden_ring.png"
+const gameIcons = {
+  "Minecraft": "images/channel-icons/default.png",
+  "Free Fire": "images/channel-icons/freefire.png",
+  "BGMI": "images/channel-icons/bgmi.png",
+  "Roblox": "images/channel-icons/roblox.png",
+  "Fortnite": "images/channel-icons/fortnite.png",
+  "Call of Duty": "images/channel-icons/call%20of%20duty.png",
+  "GTA V": "images/channel-icons/gta%20v.png",
+  "Valorant": "images/channel-icons/valorant.png",
+  "Moba Legend": "images/channel-icons/moba_legend.png",
+  "Elden Ring": "images/channel-icons/elden_ring.png"
 };
 
 grid.innerHTML = allGames.map(game => {
@@ -293,7 +293,7 @@ grid.innerHTML = allGames.map(game => {
     <div class="channel-card">
       <img
         class="channel-icon"
-        src="${matchedIcon ? matchedIcon[1] : 'images/channels/default.png'}"
+        src="${matchedIcon ? matchedIcon[1] : 'images/channel-icons/default.png'}"
         alt="${safe(game)} icon"
       >
       <h3>${safe(game)}</h3>
