@@ -58,9 +58,9 @@ const games = [
   "Valorant"
 ];
 const channelImages = {
-  "Free Fire": "images/channels/freefire.png"
+  "Free Fire": "images/channels/freefire.png",
+  "BGMI": "images/channels/bgmi.png"
 };
-
 const defaultChannelImage =
   "images/channels/default.png";
 // ==========================================
