@@ -1139,11 +1139,19 @@ loadChannelFeed();
 window.createChannelPost = async function() {
   const messageInput = document.getElementById("channelPostMessage");
   const imageInput = document.getElementById("channelPostImage");
+  const videoInput = document.getElementById("channelPostVideo");
+
   const message = messageInput.value.trim();
   const imageFile = imageInput.files[0];
+  const videoFile = videoInput.files[0];
 
-  if (!message && !imageFile) {
-    alert("Please write something or select an image!");
+  if (!message && !imageFile && !videoFile) {
+    alert("Write something or select an image/video!");
+    return;
+  }
+
+  if (imageFile && videoFile) {
+    alert("Please select either an image or a video, not both.");
     return;
   }
 
@@ -1162,11 +1170,11 @@ window.createChannelPost = async function() {
     .single();
 
   const username = profile?.username || "Gamer";
-
   const params = new URLSearchParams(location.search);
   const selectedGame = params.get("game");
 
   let imageUrl = null;
+  let videoUrl = null;
 
   if (imageFile) {
     if (!imageFile.type.startsWith("image/")) {
@@ -1181,30 +1189,60 @@ window.createChannelPost = async function() {
 
     const fileName = `${user.id}/${Date.now()}-${imageFile.name}`;
 
-    const { error: uploadError } = await sbClient.storage
+    const { error } = await sbClient.storage
       .from("post-images")
       .upload(fileName, imageFile);
 
-    if (uploadError) {
-      alert("Image upload failed: " + uploadError.message);
+    if (error) {
+      alert("Image upload failed: " + error.message);
       return;
     }
 
-    const { data: publicData } = sbClient.storage
+    const { data } = sbClient.storage
       .from("post-images")
       .getPublicUrl(fileName);
 
-    imageUrl = publicData.publicUrl;
+    imageUrl = data.publicUrl;
+  }
+
+  if (videoFile) {
+    if (videoFile.type !== "video/mp4") {
+      alert("Please select an MP4 video.");
+      return;
+    }
+
+    if (videoFile.size > 100 * 1024 * 1024) {
+      alert("Video must be smaller than 100 MB.");
+      return;
+    }
+
+    const fileName = `${user.id}/${Date.now()}-${videoFile.name}`;
+
+    const { error } = await sbClient.storage
+      .from("post-videos")
+      .upload(fileName, videoFile);
+
+    if (error) {
+      alert("Video upload failed: " + error.message);
+      return;
+    }
+
+    const { data } = sbClient.storage
+      .from("post-videos")
+      .getPublicUrl(fileName);
+
+    videoUrl = data.publicUrl;
   }
 
   const { error } = await sbClient
     .from("posts")
     .insert({
       user_id: user.id,
-      username: username,
+      username,
       game: selectedGame,
-      message: message,
-      image_url: imageUrl
+      message,
+      image_url: imageUrl,
+      video_url: videoUrl
     });
 
   if (error) {
@@ -1214,9 +1252,9 @@ window.createChannelPost = async function() {
 
   messageInput.value = "";
   imageInput.value = "";
+  videoInput.value = "";
 
   alert("Your post was published!");
-
   await loadChannelFeed();
 };
 
