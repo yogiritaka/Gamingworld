@@ -59,7 +59,14 @@ const games = [
 ];
 const channelImages = {
   "Free Fire": "images/channels/freefire.png",
-  "BGMI": "images/channels/bgmi.png"
+  "BGMI": "images/channels/bgmi.png",
+  "Roblox": "images/channels/roblox.png",
+  "Fortnite": "images/channels/fortnite.png",
+  "Call of Duty": "images/channels/call of duty.png",
+  "GTA V": "images/channels/gta v.png",
+  "Valorant": "images/channels/valorant.png",
+  "Moba Legend": "images/channels/moba legend.png",
+  "Elden Ring": "images/channels/elden ring.png"
 };
 const defaultChannelImage =
   "images/channels/default.png";
