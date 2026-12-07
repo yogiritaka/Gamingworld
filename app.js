@@ -185,7 +185,20 @@ async function loadProfile() {
     <h2>My Gamer Profile</h2>
 
     <p>${avatarIcon(data?.avatar)} Your avatar</p>
+${data?.avatar_url ? `
+  <img
+    src="${data.avatar_url}"
+    alt="Profile picture"
+    style="width:120px;height:120px;border-radius:50%;object-fit:cover;"
+  >
+` : ""}
 
+<label>Upload Profile Picture</label>
+<input
+  type="file"
+  id="profilePicture"
+  accept="image/*"
+>
     <label>Gamer Name</label>
     <input id="gamerName" value="${safe(data?.username || "")}"
       placeholder="Enter gamer name">
