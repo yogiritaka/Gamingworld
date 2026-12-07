@@ -746,7 +746,6 @@ async function saveNotificationSettings() {
     comments_enabled: document.getElementById("comments_enabled").checked,
     followers_enabled: document.getElementById("followers_enabled").checked,
     channel_posts_enabled: document.getElementById("channel_posts_enabled").checked,
-    updated_at: new Date().toISOString()
   };
 
   const { error } = await sbClient
