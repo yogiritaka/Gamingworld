@@ -497,10 +497,14 @@ footer {
    GAMINGWORLD HOMEPAGE
 ================================= */
 
+
 .gw-home {
-  background:
-    radial-gradient(ellipse at 80% 15%, rgba(91, 55, 190, 0.2), transparent 40%),
-    #0c0b19;
+  background-image: url("images/Monkey%20Warrior%20Before%20Celestial%20Guardians.png");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-color: #10152b;
   color: #fff;
 }
 
@@ -517,20 +521,8 @@ footer {
   overflow: hidden;
   position: relative;
 
-  background:
-    linear-gradient(
-      90deg,
-      rgba(5, 12, 25, 0.88),
-      rgba(5, 12, 25, 0.45),
-      rgba(5, 12, 25, 0.12)
-    ),
-      url("images/Monkey%20Warrior%20Before%20Celestial%20Guardians.png");
-
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-
-  border-bottom: 1px solid #34445f;
+background: transparent;
+border-bottom: none;
 }
 
 /* Use the actual artwork, not the controller emoji */
