@@ -222,6 +222,7 @@ async function saveProfile() {
   const username = document.getElementById("gamerName").value.trim();
   const avatar = document.getElementById("gamerAvatar").value;
   const favorite_game = document.getElementById("favoriteGame").value;
+  const bio = document.getElementById("gamerBio").value.trim();
   const output = document.getElementById("profileMessage");
 
   if (!username) {
