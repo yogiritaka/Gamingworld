@@ -362,7 +362,6 @@ if (bannerFile) {
 async function loadChannels() {
   const grid = document.getElementById("channelGrid");
 
-  // Load and display channels only on the Channels page.
   if (grid) {
     const { data: approvedChannels, error } = await sbClient
       .from("gamingworld_channels")
@@ -375,72 +374,72 @@ async function loadChannels() {
     const allGames = [...games];
 
     (approvedChannels || []).forEach(channel => {
-      const alreadyExists = allGames.some(
-        game => game.toLowerCase() === channel.name.toLowerCase()
-      );
-
-      if (!alreadyExists) {
+      if (
+        channel.name &&
+        !allGames.some(game =>
+          game.toLowerCase() === channel.name.toLowerCase()
+        )
+      ) {
         allGames.push(channel.name);
       }
     });
 
-const gameIcons = {
-  "Minecraft": "images/channel-icons/default.png",
-  "Free Fire": "images/channel-icons/freefire.png",
-  "BGMI": "images/channel-icons/bgmi.png",
-  "Roblox": "images/channel-icons/roblox.png",
-  "Fortnite": "images/channel-icons/fortnite.png",
-  "Call of Duty": "images/channel-icons/call%20of%20duty.png",
-  "GTA V": "images/channel-icons/gta%20v.png",
-  "Valorant": "images/channel-icons/valorant.png",
-  "Moba Legend": "images/channel-icons/moba_legend.png",
-  "Elden Ring": "images/channel-icons/elden_ring.png"
-};
+    const gameIcons = {
+      "Minecraft": "images/channel-icons/default.png",
+      "Free Fire": "images/channel-icons/freefire.png",
+      "BGMI": "images/channel-icons/bgmi.png",
+      "Roblox": "images/channel-icons/roblox.png",
+      "Fortnite": "images/channel-icons/fortnite.png",
+      "Call of Duty": "images/channel-icons/call%20of%20duty.png",
+      "GTA V": "images/channel-icons/gta%20v.png",
+      "Valorant": "images/channel-icons/valorant.png",
+      "Moba Legend": "images/channel-icons/moba_legend.png",
+      "Elden Ring": "images/channel-icons/elden_ring.png"
+    };
 
+    function displayChannels(searchText = "") {
+      const filteredGames = allGames.filter(game =>
+        game.toLowerCase().includes(searchText.toLowerCase())
+      );
 
-function displayChannels(searchText = "") {
-  const filteredGames = allGames.filter(game =>
-    game.toLowerCase().includes(searchText.toLowerCase())
-  );
+      grid.innerHTML = filteredGames.map(game => {
+        const matchedIcon = Object.entries(gameIcons).find(
+          ([name]) =>
+            name.trim().toLowerCase() === game.trim().toLowerCase()
+        );
 
-  grid.innerHTML = filteredGames.map(game => {
-    const matchedIcon = Object.entries(gameIcons).find(
-      ([name]) => name.trim().toLowerCase() === game.trim().toLowerCase()
-    );
+        return `
+          <div class="channel-card">
+            <img
+              class="channel-icon"
+              src="${matchedIcon ? matchedIcon[1] : 'images/channel-icons/default.png'}"
+              alt="${safe(game)} icon"
+            >
+            <h3>${safe(game)}</h3>
+            <p>Join the ${safe(game)} gaming community.</p>
+            <button onclick="openChannel('${safe(game)}')">
+              Open Channel
+            </button>
+          </div>
+        `;
+      }).join("");
 
-    return `
-      <div class="channel-card">
-        <img
-          class="channel-icon"
-          src="${matchedIcon ? matchedIcon[1] : 'images/channel-icons/default.png'}"
-          alt="${safe(game)} icon"
-        >
-        <h3>${safe(game)}</h3>
-        <p>Join the ${safe(game)} gaming community.</p>
-        <button onclick="openChannel('${safe(game)}')">
-          Open Channel
-        </button>
-      </div>
-    `;
-  }).join("");
+      if (filteredGames.length === 0) {
+        grid.innerHTML = "<p>No channels found. Try another game name.</p>";
+      }
+    }
 
-  if (filteredGames.length === 0) {
-    grid.innerHTML = "<p>No channels found. Try another game name.</p>";
+    displayChannels();
+
+    const searchInput = document.getElementById("channelSearch");
+
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        displayChannels(searchInput.value.trim());
+      });
+    }
   }
-}
 
-displayChannels();
-
-const searchInput = document.getElementById("channelSearch");
-
-if (searchInput) {
-  searchInput.addEventListener("input", () => {
-    displayChannels(searchInput.value.trim());
-  });
-}
-
-
-  // Update the selected channel page independently.
   const params = new URLSearchParams(location.search);
   const selectedGame = params.get("game");
 
@@ -456,20 +455,21 @@ if (searchInput) {
         "Welcome to the " + selectedGame + " channel!";
     }
 
-   if (image) {
-  const matchedImage = Object.entries(channelImages).find(
-    ([name]) =>
-      name.trim().toLowerCase() === selectedGame.trim().toLowerCase()
-  );
+    if (image) {
+      const matchedImage = Object.entries(channelImages).find(
+        ([name]) =>
+          name.trim().toLowerCase() === selectedGame.trim().toLowerCase()
+      );
 
-  image.src = matchedImage
-    ? matchedImage[1]
-    : defaultChannelImage;
+      image.src = matchedImage
+        ? matchedImage[1]
+        : defaultChannelImage;
 
-  image.alt = selectedGame + " channel cover";
-}
+      image.alt = selectedGame + " channel cover";
+    }
   }
 }
+
 
 
 function openChannel(game) {
