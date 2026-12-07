@@ -162,6 +162,7 @@ async function logout() {
 // PROFILE
 // ==========================================
 
+
 async function loadProfile() {
   if (!currentUser) return;
 
@@ -183,28 +184,46 @@ async function loadProfile() {
 
   area.innerHTML = `
     <h2>My Gamer Profile</h2>
-${data?.banner_url ? `
-  <img
-    src="${data.banner_url}"
-    alt="Gaming profile banner"
-    style="width:100%;height:220px;object-fit:cover;border-radius:12px;margin:15px 0;"
-  >
-` : ""}
 
-<label>Upload Profile Banner</label>
-<input
-  type="file"
-  id="profileBanner"
-  accept="image/*"
->
-    <p>${avatarIcon(data?.avatar)} Your avatar</p>
-${data?.avatar_url ? `
-  <img
-    src="${data.avatar_url}"
-    alt="Profile picture"
-    style="width:120px;height:120px;border-radius:50%;object-fit:cover;display:block;margin-bottom:12px;"
-  >
-` : ""}
+    <div style="position:relative; margin:15px 0 65px;">
+      <div style="
+        width:100%;
+        height:220px;
+        border-radius:12px;
+        background-image:url('${data?.banner_url || ""}');
+        background-size:cover;
+        background-position:center;
+        background-color:#252545;
+      "></div>
+
+      <div style="
+        position:absolute;
+        left:24px;
+        bottom:-50px;
+        width:120px;
+        height:120px;
+        border-radius:50%;
+        border:5px solid #fff;
+        background:#252545;
+        overflow:hidden;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+      ">
+        ${data?.avatar_url ? `
+          <img
+            src="${data.avatar_url}"
+            alt="Profile picture"
+            style="width:100%;height:100%;object-fit:cover;"
+          >
+        ` : `
+          <span style="font-size:45px;">${avatarIcon(data?.avatar)}</span>
+        `}
+      </div>
+    </div>
+
+    <label>Upload Profile Banner</label>
+    <input type="file" id="profileBanner" accept="image/*">
 
     <label>Gamer Name</label>
     <input id="gamerName" value="${safe(data?.username || "")}"
@@ -223,14 +242,14 @@ ${data?.avatar_url ? `
         `<option value="${g}" ${data?.favorite_game === g ? "selected" : ""}>${g}</option>`
       ).join("")}
     </select>
-    
-<label>About Me</label>
-<textarea
-  id="gamerBio"
-  placeholder="Tell other gamers about yourself..."
-  rows="4"
->${safe(data?.bio || "")}</textarea>
-    
+
+    <label>About Me</label>
+    <textarea
+      id="gamerBio"
+      placeholder="Tell other gamers about yourself..."
+      rows="4"
+    >${safe(data?.bio || "")}</textarea>
+
     <button id="saveProfileButton">Save Profile</button>
     <p id="profileMessage"></p>
   `;
