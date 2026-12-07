@@ -4,11 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GamingWorld - Home</title>
+  <title>GamingWorld - Enter the Arena</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 
-<body>
+<body class="gw-home">
+
   <header>
     <div class="logo">🎮 GamingWorld</div>
     <nav>
@@ -21,32 +22,93 @@
     </nav>
   </header>
 
-  <section class="hero">
-    <h1>WELCOME TO <span>GamingWorld</span></h1>
-    <p>One world. Thousands of gamers. Your favourite games.</p>
-  </section>
+  <main>
 
-  <div class="container">
-    <section class="panel">
-      <h2>🎮 Welcome, Gamer!</h2>
-      <p>
-        Discover games, meet other players, share your moments
-        and build your gaming community.
-      </p>
+    <!-- HERO SECTION -->
+    <section class="gw-home-hero">
+      <div class="gw-home-hero-content">
+        <span class="gw-home-tag">🎮 YOUR WORLD. YOUR GAME.</span>
 
-      <div class="row">
-        <a href="channels.html"><button>Explore Channels</button></a>
-        <a href="community.html">
-          <button class="secondary">Visit Community</button>
-        </a>
+        <h1>
+          ENTER THE<br>
+          <span>WORLD OF GAMING</span>
+        </h1>
+
+        <p>
+          Meet gamers, discover your favourite games,
+          share epic moments and build your legacy.
+        </p>
+
+        <div class="gw-home-buttons">
+          <a href="channels.html" class="gw-home-primary">
+            Explore Games ⚔️
+          </a>
+
+          <a href="community.html" class="gw-home-secondary">
+            Join Community
+          </a>
+        </div>
+      </div>
+
+      <div class="gw-home-hero-decoration">
+        <div class="gw-home-controller">🎮</div>
+        <div class="gw-home-glow"></div>
       </div>
     </section>
 
-    <section class="panel">
-      <h2>🔥 Popular Games</h2>
+    <!-- FEATURES -->
+    <section class="gw-home-features">
+      <a href="channels.html" class="gw-home-feature">
+        <span>⚔️</span>
+        <h3>Game Channels</h3>
+        <p>Find players who love your games.</p>
+      </a>
+
+      <a href="community.html" class="gw-home-feature">
+        <span>🌐</span>
+        <h3>Community</h3>
+        <p>Share posts, pictures and videos.</p>
+      </a>
+
+      <a href="gamers.html" class="gw-home-feature">
+        <span>🏆</span>
+        <h3>Meet Gamers</h3>
+        <p>Discover other gaming players.</p>
+      </a>
+    </section>
+
+    <!-- POPULAR GAMES -->
+    <section class="gw-home-section">
+      <div class="gw-home-heading">
+        <div>
+          <span class="gw-home-tag">CHOOSE YOUR BATTLE</span>
+          <h2>🔥 Popular Games</h2>
+          <p>Discover your next gaming destination.</p>
+        </div>
+
+        <a href="channels.html">View All Games →</a>
+      </div>
+
       <div class="channel-grid" id="channelGrid"></div>
     </section>
-  </div>
+
+    <!-- COMMUNITY BANNER -->
+    <section class="gw-home-community">
+      <div>
+        <span class="gw-home-tag">PLAY TOGETHER</span>
+        <h2>Your Gaming Community Awaits</h2>
+        <p>
+          Share your victories, meet new teammates
+          and become part of GamingWorld.
+        </p>
+      </div>
+
+      <a href="community.html" class="gw-home-primary">
+        Enter Community →
+      </a>
+    </section>
+
+  </main>
 
   <footer>
     © 2026 GamingWorld Community | Made for Gamers 🎮
@@ -54,5 +116,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
+
 </body>
 </html>
