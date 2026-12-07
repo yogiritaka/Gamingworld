@@ -237,6 +237,7 @@ async function saveProfile() {
       username,
       avatar,
       favorite_game,
+      bio,
       updated_at: new Date().toISOString()
     });
 
