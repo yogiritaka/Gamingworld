@@ -784,3 +784,21 @@ border-bottom: none;
 .channel-stats span {
   white-space: nowrap;
 }
+.channel-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 5px;
+  font-size: 11px;
+  text-align: center;
+}
+
+.channel-stats span {
+  white-space: normal;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
