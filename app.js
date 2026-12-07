@@ -689,12 +689,15 @@ async function renderPost(post) {
           Your browser does not support video playback.
         </video>
       ` : ""}
+<div class="post-reactions" id="reactions-${post.id}">
+  <button onclick="reactToPost('${post.id}', 'like')">
+    ❤️ Like
+  </button>
 
-      <p>❤️ ${Number(post.likes) || 0} Likes</p>
-
-      ${currentUser
-        ? `<button onclick="likePost('${post.id}')">Like</button>`
-        : `<p>Log in to like this post.</p>`}
+  <button onclick="reactToPost('${post.id}', 'dislike')">
+    👎 Dislike
+  </button>
+</div>
 
       ${isOwner
         ? `<button onclick="deletePost('${post.id}')">Delete Post</button>`
