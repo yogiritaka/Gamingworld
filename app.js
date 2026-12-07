@@ -705,12 +705,18 @@ async function renderPost(post) {
         </video>
       ` : ""}
 <div class="post-reactions" id="reactions-${post.id}">
-  <button onclick="reactToPost('${post.id}', 'like')">
-    ❤️ Like
+  <button
+    onclick="reactToPost('${post.id}', 'like')"
+    style="${myReaction === 'like' ? 'background:#276b45;' : ''}"
+  >
+    ❤️ ${likeCount}
   </button>
 
-  <button onclick="reactToPost('${post.id}', 'dislike')">
-    👎 Dislike
+  <button
+    onclick="reactToPost('${post.id}', 'dislike')"
+    style="${myReaction === 'dislike' ? 'background:#853b45;' : ''}"
+  >
+    👎 ${dislikeCount}
   </button>
 </div>
 
