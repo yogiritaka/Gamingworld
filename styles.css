@@ -1006,3 +1006,42 @@ border-bottom: none;
     font-size: 26px;
   }
 }
+/* GAMINGWORLD COMMUNITY DESIGN */
+
+.gw-community main.container {
+  max-width: 1200px;
+  margin: 35px auto;
+  padding: 25px;
+  background: rgba(15, 18, 42, 0.94);
+  border: 1px solid rgba(140, 115, 255, 0.35);
+  border-radius: 18px;
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.5);
+}
+
+.gw-community .panel {
+  background: rgba(25, 29, 60, 0.9);
+  border: 1px solid rgba(140, 115, 255, 0.3);
+  border-radius: 16px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+.gw-community .panel h1,
+.gw-community .panel h2 {
+  color: #c7baff;
+}
+
+.gw-community .panel p {
+  color: #d0d3e8;
+}
+
+@media (max-width: 650px) {
+  .gw-community main.container {
+    margin: 15px 8px;
+    padding: 12px;
+  }
+
+  .gw-community .panel {
+    padding: 16px;
+  }
+}
