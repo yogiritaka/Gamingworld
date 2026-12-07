@@ -802,3 +802,99 @@ border-bottom: none;
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+/* GAMINGWORLD CHANNELS - ESPORTS DESIGN */
+
+.gw-channels main.container {
+  max-width: 1250px;
+  margin: 35px auto;
+  padding: 30px;
+  background: rgba(15, 18, 42, 0.94);
+  border: 1px solid rgba(140, 115, 255, 0.35);
+  border-radius: 18px;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.55);
+}
+
+.gw-channels .panel {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.gw-channels .request-channel-banner {
+  background: linear-gradient(135deg, #202653, #171a38);
+  border: 1px solid #7564e8;
+  border-radius: 16px;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(112, 85, 255, 0.15);
+}
+
+.gw-channels .channel-tools {
+  display: flex;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.gw-channels #channelSearch,
+.gw-channels #channelSort {
+  background: #101329;
+  color: white;
+  border: 1px solid #514b86;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.gw-channels .channel-grid {
+  gap: 22px;
+}
+
+.gw-channels .channel-card {
+  background: linear-gradient(145deg, #25294b, #171a35);
+  border: 1px solid rgba(137, 116, 255, 0.4);
+  border-radius: 16px;
+  padding: 22px 15px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gw-channels .channel-card:hover {
+  transform: translateY(-7px);
+  border-color: #a18aff;
+  box-shadow: 0 0 24px rgba(125, 95, 255, 0.35);
+}
+
+.gw-channels .channel-icon {
+  border-radius: 16px;
+  box-shadow: 0 0 14px rgba(130, 100, 255, 0.4);
+}
+
+.gw-channels .channel-card h3 {
+  color: #c2b5ff;
+}
+
+.gw-channels .channel-stats {
+  background: rgba(9, 12, 31, 0.9);
+  border-color: #514b86;
+  border-radius: 10px;
+}
+
+.gw-channels .channel-card button {
+  border-radius: 9px;
+  transition: 0.2s ease;
+}
+
+.gw-channels .channel-card button:hover {
+  box-shadow: 0 0 15px rgba(130, 100, 255, 0.6);
+  transform: scale(1.04);
+}
+
+@media (max-width: 650px) {
+  .gw-channels main.container {
+    margin: 15px 10px;
+    padding: 15px;
+  }
+
+  .gw-channels .channel-tools {
+    flex-direction: column;
+  }
+}
