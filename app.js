@@ -283,6 +283,7 @@ if (pictureFile) {
       avatar,
       favorite_game,
       bio,
+      avatar_url: avatarUrl
     });
 
   if (error) {
