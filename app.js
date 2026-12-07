@@ -189,7 +189,7 @@ ${data?.avatar_url ? `
   <img
     src="${data.avatar_url}"
     alt="Profile picture"
-    style="width:120px;height:120px;border-radius:50%;object-fit:cover;"
+    style="width:120px;height:120px;border-radius:50%;object-fit:cover;display:block;margin-bottom:12px;"
   >
 ` : ""}
 
