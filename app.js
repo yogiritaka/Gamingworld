@@ -183,7 +183,20 @@ async function loadProfile() {
 
   area.innerHTML = `
     <h2>My Gamer Profile</h2>
+${data?.banner_url ? `
+  <img
+    src="${data.banner_url}"
+    alt="Gaming profile banner"
+    style="width:100%;height:220px;object-fit:cover;border-radius:12px;margin:15px 0;"
+  >
+` : ""}
 
+<label>Upload Profile Banner</label>
+<input
+  type="file"
+  id="profileBanner"
+  accept="image/*"
+>
     <p>${avatarIcon(data?.avatar)} Your avatar</p>
 ${data?.avatar_url ? `
   <img
