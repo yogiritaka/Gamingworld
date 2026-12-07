@@ -203,7 +203,14 @@ async function loadProfile() {
         `<option value="${g}" ${data?.favorite_game === g ? "selected" : ""}>${g}</option>`
       ).join("")}
     </select>
-
+    
+<label>About Me</label>
+<textarea
+  id="gamerBio"
+  placeholder="Tell other gamers about yourself..."
+  rows="4"
+>${safe(data?.bio || "")}</textarea>
+    
     <button id="saveProfileButton">Save Profile</button>
     <p id="profileMessage"></p>
   `;
