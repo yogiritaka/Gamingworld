@@ -245,7 +245,36 @@ async function saveProfile() {
     message(output, "Please enter a gamer name.");
     return;
   }
+let avatarUrl = currentProfile?.avatar_url || null;
 
+if (pictureFile) {
+  if (!pictureFile.type.startsWith("image/")) {
+    message(output, "Please select a valid image.");
+    return;
+  }
+
+  if (pictureFile.size > 5 * 1024 * 1024) {
+    message(output, "Image must be smaller than 5 MB.");
+    return;
+  }
+
+  const fileName = `${currentUser.id}/${Date.now()}-${pictureFile.name}`;
+
+  const { error: uploadError } = await sbClient.storage
+    .from("profile-pictures")
+    .upload(fileName, pictureFile);
+
+  if (uploadError) {
+    message(output, uploadError.message);
+    return;
+  }
+
+  const { data: publicData } = sbClient.storage
+    .from("profile-pictures")
+    .getPublicUrl(fileName);
+
+  avatarUrl = publicData.publicUrl;
+}
   const { error } = await sbClient
     .from("profiles")
     .upsert({
