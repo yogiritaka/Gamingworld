@@ -652,7 +652,22 @@ async function renderPost(post) {
     .select("*")
     .eq("post_id", post.id)
     .order("created_at", { ascending: true });
+  const { data: reactions } = await sbClient
+    .from("post_reactions")
+    .select("reaction, user_id")
+    .eq("post_id", post.id);
 
+  const likeCount = (reactions || []).filter(
+    r => r.reaction === "like"
+  ).length;
+
+  const dislikeCount = (reactions || []).filter(
+    r => r.reaction === "dislike"
+  ).length;
+
+  const myReaction = (reactions || []).find(
+    r => r.user_id === currentUser?.id
+  )?.reaction;
   let commentHTML = (comments || []).map(comment => `
     <p>
       <strong>${safe(comment.username)}</strong>:
@@ -662,7 +677,7 @@ async function renderPost(post) {
         : ""}
     </p>
   `).join("");
-
+  
   return `
     <div class="post-card" id="post-${post.id}">
       <h3>${safe(post.username)}</h3>
