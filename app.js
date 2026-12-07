@@ -397,27 +397,48 @@ const gameIcons = {
   "Elden Ring": "images/channel-icons/elden_ring.png"
 };
 
-grid.innerHTML = allGames.map(game => {
-  const matchedIcon = Object.entries(gameIcons).find(
-    ([name]) => name.trim().toLowerCase() === game.trim().toLowerCase()
+
+function displayChannels(searchText = "") {
+  const filteredGames = allGames.filter(game =>
+    game.toLowerCase().includes(searchText.toLowerCase())
   );
 
-  return `
-    <div class="channel-card">
-      <img
-        class="channel-icon"
-        src="${matchedIcon ? matchedIcon[1] : 'images/channel-icons/default.png'}"
-        alt="${safe(game)} icon"
-      >
-      <h3>${safe(game)}</h3>
-      <p>Join the ${safe(game)} gaming community.</p>
-      <button onclick="openChannel('${safe(game)}')">
-        Open Channel
-      </button>
-    </div>
-  `;
-}).join("");
+  grid.innerHTML = filteredGames.map(game => {
+    const matchedIcon = Object.entries(gameIcons).find(
+      ([name]) => name.trim().toLowerCase() === game.trim().toLowerCase()
+    );
+
+    return `
+      <div class="channel-card">
+        <img
+          class="channel-icon"
+          src="${matchedIcon ? matchedIcon[1] : 'images/channel-icons/default.png'}"
+          alt="${safe(game)} icon"
+        >
+        <h3>${safe(game)}</h3>
+        <p>Join the ${safe(game)} gaming community.</p>
+        <button onclick="openChannel('${safe(game)}')">
+          Open Channel
+        </button>
+      </div>
+    `;
+  }).join("");
+
+  if (filteredGames.length === 0) {
+    grid.innerHTML = "<p>No channels found. Try another game name.</p>";
+  }
 }
+
+displayChannels();
+
+const searchInput = document.getElementById("channelSearch");
+
+if (searchInput) {
+  searchInput.addEventListener("input", () => {
+    displayChannels(searchInput.value.trim());
+  });
+}
+
 
   // Update the selected channel page independently.
   const params = new URLSearchParams(location.search);
