@@ -238,7 +238,6 @@ async function saveProfile() {
       avatar,
       favorite_game,
       bio,
-      updated_at: new Date().toISOString()
     });
 
   if (error) {
