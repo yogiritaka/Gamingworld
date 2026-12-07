@@ -764,3 +764,6 @@ border-bottom: none;
     align-items: flex-start;
   }
 }
+.gw-home-controller {
+  display: none !important;
+}
