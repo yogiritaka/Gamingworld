@@ -239,8 +239,10 @@ ${data?.avatar_url ? `
 }
 
 async function saveProfile() {
-  const pictureInput = document.getElementById("profilePicture");
-  const pictureFile = pictureInput.files[0];
+ const pictureFile = document.getElementById("profilePicture")?.files?.[0];
+
+  const bannerInput = document.getElementById("profileBanner");
+  const bannerFile = bannerInput?.files?.[0];
   
   const username = document.getElementById("gamerName").value.trim();
   const avatar = document.getElementById("gamerAvatar").value;
@@ -282,6 +284,36 @@ if (pictureFile) {
 
   avatarUrl = publicData.publicUrl;
 }
+  let bannerUrl = currentProfile?.banner_url || null;
+
+if (bannerFile) {
+  if (!bannerFile.type.startsWith("image/")) {
+    message(output, "Please select a valid banner image.");
+    return;
+  }
+
+  if (bannerFile.size > 5 * 1024 * 1024) {
+    message(output, "Banner must be smaller than 5 MB.");
+    return;
+  }
+
+  const bannerName = `${currentUser.id}/${Date.now()}-${bannerFile.name}`;
+
+  const { error: bannerError } = await sbClient.storage
+    .from("profile-banners")
+    .upload(bannerName, bannerFile);
+
+  if (bannerError) {
+    message(output, bannerError.message);
+    return;
+  }
+
+  const { data: bannerPublic } = sbClient.storage
+    .from("profile-banners")
+    .getPublicUrl(bannerName);
+
+  bannerUrl = bannerPublic.publicUrl;
+}
   const { error } = await sbClient
     .from("profiles")
     .upsert({
@@ -290,7 +322,8 @@ if (pictureFile) {
       avatar,
       favorite_game,
       bio,
-      avatar_url: avatarUrl
+      avatar_url: avatarUrl,
+      banner_url: bannerUrl
     });
 
   if (error) {
