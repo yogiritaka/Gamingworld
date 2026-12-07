@@ -193,12 +193,6 @@ ${data?.avatar_url ? `
   >
 ` : ""}
 
-<label>Upload Profile Picture</label>
-<input
-  type="file"
-  id="profilePicture"
-  accept="image/*"
->
     <label>Gamer Name</label>
     <input id="gamerName" value="${safe(data?.username || "")}"
       placeholder="Enter gamer name">
