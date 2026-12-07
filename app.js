@@ -477,6 +477,11 @@ async function loadChannels() {
             >
             <h3>${safe(game)}</h3>
             <p>Join the ${safe(game)} gaming community.</p>
+
+            <div class="channel-stats">
+            <span>👥 ${followCounts[game.toLowerCase()] || 0} Followers</span>
+            <span>👁️ ${visitCounts[game.toLowerCase()] || 0} Visits</span>
+        </div>
             <button onclick="openChannel('${safe(game)}')">
               Open Channel
             </button>
