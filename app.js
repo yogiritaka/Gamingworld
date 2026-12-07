@@ -716,23 +716,38 @@ async function renderPost(post) {
   `;
 }
 
-async function likePost(postId) {
-  if (!currentUser) return alert("Please log in first.");
-
-  const { error } = await sbClient
-    .from("post_likes")
-    .insert({
-      post_id: postId,
-      user_id: currentUser.id
-    });
-
-  if (error && error.code !== "23505") {
-    alert(error.message);
+async function reactToPost(postId, reaction) {
+  if (!currentUser) {
+    alert("Please log in first.");
+    return;
   }
 
-  loadPosts();
-}
+  const { error } = await sbClient
+    .from("post_reactions")
+    .upsert(
+      {
+        post_id: postId,
+        user_id: currentUser.id,
+        reaction: reaction
+      },
+      {
+        onConflict: "post_id,user_id"
+      }
+    );
 
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  if (document.getElementById("communityFeed")) {
+    await loadPosts();
+  }
+
+  if (document.getElementById("channelFeed")) {
+    await loadChannelFeed();
+  }
+}
 async function addComment(postId) {
   const input = document.getElementById("comment-" + postId);
   const content = input.value.trim();
