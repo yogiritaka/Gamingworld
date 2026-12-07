@@ -232,6 +232,9 @@ ${data?.avatar_url ? `
 }
 
 async function saveProfile() {
+  const pictureInput = document.getElementById("profilePicture");
+  const pictureFile = pictureInput.files[0];
+  
   const username = document.getElementById("gamerName").value.trim();
   const avatar = document.getElementById("gamerAvatar").value;
   const favorite_game = document.getElementById("favoriteGame").value;
