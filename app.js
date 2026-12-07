@@ -397,10 +397,70 @@ async function loadChannels() {
       "Elden Ring": "images/channel-icons/elden_ring.png"
     };
 
+    // Load visit and follower information
+    const { data: visitData, error: visitError } = await sbClient
+      .from("channel_visits")
+      .select("game");
+
+    const { data: followData, error: followError } = await sbClient
+      .from("channel_follows")
+      .select("user_id, game");
+
+    if (visitError) {
+      console.error("Could not load channel visits:", visitError.message);
+    }
+
+    if (followError) {
+      console.error("Could not load channel follows:", followError.message);
+    }
+
+    const { data: { user } } = await sbClient.auth.getUser();
+
+    const visitCounts = {};
+    const followCounts = {};
+    const myFollows = new Set();
+
+    (visitData || []).forEach(item => {
+      const game = item.game.toLowerCase();
+      visitCounts[game] = (visitCounts[game] || 0) + 1;
+    });
+
+    (followData || []).forEach(item => {
+      const game = item.game.toLowerCase();
+      followCounts[game] = (followCounts[game] || 0) + 1;
+
+      if (user && item.user_id === user.id) {
+        myFollows.add(game);
+      }
+    });
+
     function displayChannels(searchText = "") {
-      const filteredGames = allGames.filter(game =>
+      let filteredGames = allGames.filter(game =>
         game.toLowerCase().includes(searchText.toLowerCase())
       );
+
+      const sortOption =
+        document.getElementById("channelSort")?.value || "all";
+
+      if (sortOption === "visited") {
+        filteredGames.sort((a, b) =>
+          (visitCounts[b.toLowerCase()] || 0) -
+          (visitCounts[a.toLowerCase()] || 0)
+        );
+      }
+
+      if (sortOption === "followers") {
+        filteredGames.sort((a, b) =>
+          (followCounts[b.toLowerCase()] || 0) -
+          (followCounts[a.toLowerCase()] || 0)
+        );
+      }
+
+      if (sortOption === "following") {
+        filteredGames = filteredGames.filter(game =>
+          myFollows.has(game.toLowerCase())
+        );
+      }
 
       grid.innerHTML = filteredGames.map(game => {
         const matchedIcon = Object.entries(gameIcons).find(
@@ -425,19 +485,27 @@ async function loadChannels() {
       }).join("");
 
       if (filteredGames.length === 0) {
-        grid.innerHTML = "<p>No channels found. Try another game name.</p>";
+        grid.innerHTML =
+          "<p>No channels found. Try another search or follow a game first.</p>";
       }
     }
 
-    displayChannels();
-
     const searchInput = document.getElementById("channelSearch");
+    const sortSelect = document.getElementById("channelSort");
 
     if (searchInput) {
       searchInput.addEventListener("input", () => {
         displayChannels(searchInput.value.trim());
       });
     }
+
+    if (sortSelect) {
+      sortSelect.addEventListener("change", () => {
+        displayChannels(searchInput?.value.trim() || "");
+      });
+    }
+
+    displayChannels(searchInput?.value.trim() || "");
   }
 
   const params = new URLSearchParams(location.search);
