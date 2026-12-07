@@ -470,12 +470,24 @@ async function loadChannels() {
   }
 }
 
+async function openChannel(game) {
+  if (sbClient) {
+    const { data: { user } } = await sbClient.auth.getUser();
 
+    const { error } = await sbClient
+      .from("channel_visits")
+      .insert({
+        user_id: user?.id || null,
+        game: game
+      });
 
-function openChannel(game) {
+    if (error) {
+      console.error("Could not record channel visit:", error.message);
+    }
+  }
+
   location.href = "channel.html?game=" + encodeURIComponent(game);
 }
-
 // ==========================================
 // COMMUNITY POSTS
 // ==========================================
