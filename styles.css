@@ -506,8 +506,9 @@ footer {
 
 /* HERO */
 
+
 .gw-home-hero {
-  min-height: 460px;
+  min-height: 500px;
   padding: 75px 7%;
   display: flex;
   align-items: center;
@@ -515,11 +516,28 @@ footer {
   gap: 30px;
   overflow: hidden;
   position: relative;
+
   background:
-    linear-gradient(90deg, rgba(12,11,25,0.98), rgba(19,15,45,0.88), rgba(12,11,25,0.55)),
-    radial-gradient(circle at 75% 50%, #5635a8, #17132f 55%, #0c0b19);
-  border-bottom: 1px solid #34275e;
+    linear-gradient(
+      90deg,
+      rgba(5, 12, 25, 0.88),
+      rgba(5, 12, 25, 0.45),
+      rgba(5, 12, 25, 0.12)
+    ),
+    url("images/home-background.webp");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border-bottom: 1px solid #34445f;
 }
+
+/* Use the actual artwork, not the controller emoji */
+.gw-home-hero-decoration {
+  display: none;
+}
+
 
 .gw-home-hero-content {
   max-width: 650px;
