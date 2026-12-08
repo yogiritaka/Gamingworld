@@ -961,6 +961,7 @@ async function deletePost(postId) {
 // COMMUNITY GAMERS AND FOLLOWING
 // ==========================================
 
+
 async function loadCommunityGamers() {
   const area = document.getElementById("gamersList");
   if (!area) return;
@@ -984,14 +985,16 @@ async function loadCommunityGamers() {
 
   for (const gamer of profiles) {
     if (currentUser && gamer.id === currentUser.id) continue;
-    
-const { data: counts, error: countError } = await sbClient.rpc("get_follow_counts", {
-  target_user_id: gamer.id
-});
 
-if (countError) {
-  console.error("Follower count error:", countError);
-}
+    const { data: counts, error: countError } = await sbClient.rpc(
+      "get_follow_counts",
+      { target_user_id: gamer.id }
+    );
+
+    if (countError) {
+      console.error("Follower count error:", countError);
+    }
+
     const followerCount = counts?.[0]?.followers_count ?? 0;
     const followingCount = counts?.[0]?.following_count ?? 0;
 
@@ -1009,14 +1012,20 @@ if (countError) {
     }
 
     html += `
-      <div class="gamer-card">
+      <div class="gamer-card"
+        onclick="location.href='gamer-profile.html?user=${encodeURIComponent(gamer.id)}'"
+        style="cursor:pointer;">
+
         <h3>${avatarIcon(gamer.avatar)} ${safe(gamer.username)}</h3>
+
         <p>Favourite game: ${safe(gamer.favorite_game || "Not selected")}</p>
         <p>Followers: ${followerCount}</p>
         <p>Following: ${followingCount}</p>
 
+        <p>👤 View Gamer Profile →</p>
+
         ${currentUser ? `
-          <button onclick="toggleFollow('${gamer.id}', ${following})">
+          <button onclick="event.stopPropagation(); toggleFollow('${gamer.id}', ${following})">
             ${following ? "Unfollow" : "Follow"}
           </button>
         ` : `<p>Log in to follow gamers.</p>`}
