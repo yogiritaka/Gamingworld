@@ -13,7 +13,7 @@ const sbClient = window.supabase.createClient(
   SUPABASE_KEY,
   {
     auth: {
-      storage: window.sessionStorage,
+      storage: window.localStorage,
       persistSession: true,
       autoRefreshToken: true,
       detectSessionInUrl: true
