@@ -185,7 +185,12 @@ async function loadProfile() {
   area.innerHTML = `
     <h2>My Gamer Profile</h2>
 
-    <div style="position:relative; margin:15px 0 65px;">
+    <div style="
+      position:relative;
+      margin:15px 0 75px;
+    ">
+
+      <!-- Banner -->
       <div style="
         width:100%;
         height:220px;
@@ -196,14 +201,15 @@ async function loadProfile() {
         background-color:#252545;
       "></div>
 
+      <!-- Profile Picture -->
       <div style="
         position:absolute;
         left:24px;
-        bottom:-50px;
+        bottom:-55px;
         width:120px;
         height:120px;
         border-radius:50%;
-        border:5px solid #fff;
+        border:5px solid #191d3b;
         background:#252545;
         overflow:hidden;
         display:flex;
@@ -212,7 +218,7 @@ async function loadProfile() {
       ">
         ${data?.avatar_url ? `
           <img
-            src="${data.avatar_url}"
+            src="${safe(data.avatar_url)}"
             alt="Profile picture"
             style="width:100%;height:100%;object-fit:cover;"
           >
@@ -220,14 +226,65 @@ async function loadProfile() {
           <span style="font-size:45px;">${avatarIcon(data?.avatar)}</span>
         `}
       </div>
+
+      <!-- Upload Buttons -->
+      <div style="
+        position:absolute;
+        right:15px;
+        bottom:15px;
+        display:flex;
+        gap:8px;
+        flex-wrap:wrap;
+        justify-content:flex-end;
+      ">
+
+        <label for="profilePicture" style="
+          background:#7655ee;
+          color:white;
+          padding:9px 13px;
+          border-radius:8px;
+          font-size:12px;
+          cursor:pointer;
+        ">
+          📷 Change Photo
+        </label>
+
+        <label for="profileBanner" style="
+          background:#7655ee;
+          color:white;
+          padding:9px 13px;
+          border-radius:8px;
+          font-size:12px;
+          cursor:pointer;
+        ">
+          🖼️ Change Banner
+        </label>
+
+      </div>
+
+      <!-- Hidden File Inputs -->
+      <input
+        type="file"
+        id="profilePicture"
+        accept="image/*"
+        style="display:none;"
+      >
+
+      <input
+        type="file"
+        id="profileBanner"
+        accept="image/*"
+        style="display:none;"
+      >
+
     </div>
 
-    <label>Upload Profile Banner</label>
-    <input type="file" id="profileBanner" accept="image/*">
-
     <label>Gamer Name</label>
-    <input id="gamerName" value="${safe(data?.username || "")}"
-      placeholder="Enter gamer name">
+    <input
+      id="gamerName"
+      value="${safe(data?.username || "")}"
+      placeholder="Enter gamer name"
+    >
 
     <label>Choose Avatar</label>
     <select id="gamerAvatar">
@@ -256,6 +313,7 @@ async function loadProfile() {
 
   document.getElementById("saveProfileButton").onclick = saveProfile;
 }
+
 
 async function saveProfile() {
  const pictureFile = document.getElementById("profilePicture")?.files?.[0];
