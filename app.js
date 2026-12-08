@@ -2114,7 +2114,9 @@ ${currentUser && currentUser.id !== gamer.id ? `
     ${isFollowing ? "Unfollow" : "➕ Follow"}
   </button>
 ` : ""}
-
+<button onclick="openPrivateChat('${gamer.id}')">
+  💬 Message
+</button>
       <h3>About Me</h3>
       <p>${safe(gamer.bio || "This gamer hasn't added a bio yet.")}</p>
     </div>
@@ -2124,3 +2126,17 @@ ${currentUser && currentUser.id !== gamer.id ? `
 if (document.getElementById("gamerProfile")) {
   loadGamerProfile();
 }
+
+window.openPrivateChat = function(gamerId) {
+  if (!currentUser) {
+    alert("Please log in to send private messages.");
+    return;
+  }
+
+  if (currentUser.id === gamerId) {
+    alert("You cannot message yourself.");
+    return;
+  }
+
+  location.href = "chat.html?user=" + encodeURIComponent(gamerId);
+};
