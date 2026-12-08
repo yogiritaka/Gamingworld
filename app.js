@@ -801,6 +801,12 @@ async function reactToPost(postId, reaction) {
     return;
   }
 
+  const buttons = document.querySelectorAll(
+    `#reactions-${postId} button`
+  );
+
+  buttons.forEach(button => button.disabled = true);
+
   const { error } = await sbClient
     .from("post_reactions")
     .upsert(
@@ -816,17 +822,51 @@ async function reactToPost(postId, reaction) {
 
   if (error) {
     alert(error.message);
+    buttons.forEach(button => button.disabled = false);
     return;
   }
 
-  if (document.getElementById("communityFeed")) {
-    await loadPosts();
+  // Refresh only the selected post's reaction buttons.
+  const { data: reactions, error: fetchError } = await sbClient
+    .from("post_reactions")
+    .select("reaction, user_id")
+    .eq("post_id", postId);
+
+  if (fetchError) {
+    console.error(fetchError.message);
+    buttons.forEach(button => button.disabled = false);
+    return;
   }
 
-  if (document.getElementById("channelFeed")) {
-    await loadChannelFeed();
+  const likeCount = reactions.filter(r => r.reaction === "like").length;
+  const dislikeCount = reactions.filter(r => r.reaction === "dislike").length;
+
+  const myReaction = reactions.find(
+    r => r.user_id === currentUser.id
+  )?.reaction;
+
+  const container = document.getElementById(`reactions-${postId}`);
+
+  if (container) {
+    container.innerHTML = `
+      <button
+        onclick="reactToPost('${postId}', 'like')"
+        style="${myReaction === 'like' ? 'background:#276b45;' : ''}"
+      >
+        ❤️ ${likeCount}
+      </button>
+
+      <button
+        onclick="reactToPost('${postId}', 'dislike')"
+        style="${myReaction === 'dislike' ? 'background:#853b45;' : ''}"
+      >
+        👎 ${dislikeCount}
+      </button>
+    `;
   }
 }
+
+
 async function addComment(postId) {
   const input = document.getElementById("comment-" + postId);
   const content = input.value.trim();
