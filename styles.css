@@ -1045,3 +1045,192 @@ border-bottom: none;
     padding: 16px;
   }
 }
+
+/* =====================================
+   GAMINGWORLD - PROFESSIONAL COMMUNITY
+===================================== */
+
+.gw-community main.container {
+  max-width: 1180px;
+  margin: 40px auto;
+  padding: 28px;
+  background: rgba(13, 17, 42, 0.96);
+  border: 1px solid rgba(145, 120, 255, 0.4);
+  border-radius: 22px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.55);
+}
+
+.gw-community .panel {
+  background: transparent;
+  border: none;
+  padding: 12px;
+}
+
+.gw-community .panel h1 {
+  font-size: 32px;
+  color: #d5caff;
+  margin-bottom: 12px;
+}
+
+.gw-community .panel > p {
+  color: #c4c8df;
+  margin-bottom: 25px;
+}
+
+/* Trending section */
+
+.gw-community .community-trending {
+  margin: 25px 0;
+}
+
+.gw-community .community-trending h2 {
+  color: #d5caff;
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+.gw-community #communitySort {
+  width: 100%;
+  padding: 14px;
+  background: #10142c;
+  color: white;
+  border: 1px solid #514b86;
+  border-radius: 10px;
+}
+
+/* Post cards */
+
+.gw-community .post-card {
+  background: linear-gradient(145deg, #252a4b, #191d39);
+  border: 1px solid rgba(145, 120, 255, 0.3);
+  border-radius: 17px;
+  padding: 25px;
+  margin: 20px 0;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.22);
+  transition: border-color 0.25s, transform 0.25s;
+}
+
+.gw-community .post-card:hover {
+  border-color: #8974ff;
+  transform: translateY(-3px);
+}
+
+.gw-community .post-card h3 {
+  color: #d5caff;
+  font-size: 19px;
+}
+
+.gw-community .post-card p {
+  color: #e0e2f2;
+  line-height: 1.7;
+}
+
+/* Create post area */
+
+.gw-community #postGame,
+.gw-community #postMessage,
+.gw-community .post-card input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #10142c;
+  color: white;
+  border: 1px solid #484b75;
+  border-radius: 10px;
+  padding: 14px;
+  margin: 10px 0;
+}
+
+.gw-community #postMessage {
+  min-height: 115px;
+  resize: vertical;
+}
+
+.gw-community #postGame:focus,
+.gw-community #postMessage:focus,
+.gw-community .post-card input:focus {
+  outline: none;
+  border-color: #947dff;
+  box-shadow: 0 0 12px rgba(145, 120, 255, 0.2);
+}
+
+/* Buttons */
+
+.gw-community .post-card button {
+  background: linear-gradient(135deg, #7655ed, #9869ff);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 10px 17px;
+  margin: 5px 5px 5px 0;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.gw-community .post-card button:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+
+/* Reactions */
+
+.gw-community .post-reactions {
+  display: flex;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.gw-community .post-reactions button {
+  min-width: 75px;
+  padding: 11px 17px;
+}
+
+/* Comments */
+
+.gw-community .comments {
+  border-top: 1px solid rgba(160, 150, 220, 0.2);
+  margin-top: 20px;
+  padding-top: 16px;
+}
+
+.gw-community .comments h4 {
+  color: #d5caff;
+  margin-bottom: 14px;
+}
+
+.gw-community .comments p {
+  background: rgba(12, 15, 36, 0.7);
+  padding: 11px 13px;
+  border-radius: 9px;
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+}
+
+.gw-community .comments strong {
+  color: #b9a8ff;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .gw-community main.container {
+    margin: 12px 8px;
+    padding: 12px;
+  }
+
+  .gw-community .panel {
+    padding: 5px;
+  }
+
+  .gw-community .post-card {
+    padding: 16px;
+  }
+
+  .gw-community .panel h1 {
+    font-size: 25px;
+  }
+
+  .gw-community .community-trending h2 {
+    font-size: 19px;
+  }
+}
