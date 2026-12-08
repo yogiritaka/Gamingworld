@@ -1957,3 +1957,63 @@ window.toggleChannelFollow = async function() {
 if (document.getElementById("followChannelBtn")) {
   loadChannelFollowStatus();
 }
+
+async function loadGamerProfile() {
+  const area = document.getElementById("gamerProfile");
+  if (!area) return;
+
+  const params = new URLSearchParams(location.search);
+  const gamerId = params.get("user");
+
+  if (!gamerId) {
+    area.textContent = "Gamer not found.";
+    return;
+  }
+
+  const { data: gamer, error } = await sbClient
+    .from("profiles")
+    .select("*")
+    .eq("id", gamerId)
+    .single();
+
+  if (error || !gamer) {
+    area.textContent = "Could not load this gamer profile.";
+    return;
+  }
+
+  const { data: counts } = await sbClient.rpc(
+    "get_follow_counts",
+    { target_user_id: gamer.id }
+  );
+
+  const followers = counts?.[0]?.followers_count ?? 0;
+  const following = counts?.[0]?.following_count ?? 0;
+
+  area.innerHTML = `
+    <div class="gamer-profile-banner"
+      style="background-image:url('${gamer.banner_url || ""}')">
+    </div>
+
+    <div class="gamer-profile-card">
+      <div class="gamer-profile-avatar">
+        ${gamer.avatar_url
+          ? `<img src="${safe(gamer.avatar_url)}" alt="Profile picture">`
+          : avatarIcon(gamer.avatar)}
+      </div>
+
+      <h1>${safe(gamer.username || "Gamer")}</h1>
+
+      <p>🎮 Favourite Game: ${safe(gamer.favorite_game || "Not selected")}</p>
+
+      <p>👥 Followers: ${followers}</p>
+      <p>⭐ Following: ${following}</p>
+
+      <h3>About Me</h3>
+      <p>${safe(gamer.bio || "This gamer hasn't added a bio yet.")}</p>
+    </div>
+  `;
+}
+
+if (document.getElementById("gamerProfile")) {
+  loadGamerProfile();
+}
