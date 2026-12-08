@@ -2226,7 +2226,25 @@ async function loadPrivateChat() {
   await loadChatMessages();
 
   document.getElementById("chatForm").onsubmit = sendPrivateMessage;
+const attachButton = document.getElementById("chatAttachButton");
+const chatFile = document.getElementById("chatFile");
 
+attachButton.onclick = () => chatFile.click();
+
+chatFile.onchange = () => {
+  const file = chatFile.files[0];
+
+  if (!file) return;
+
+  if (file.size > 50 * 1024 * 1024) {
+    alert("File size must be 50 MB or less.");
+    chatFile.value = "";
+    return;
+  }
+
+  attachButton.textContent = "✓";
+  attachButton.title = file.name;
+};
   if (chatSubscription) {
     await sbClient.removeChannel(chatSubscription);
   }
