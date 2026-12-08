@@ -1594,7 +1594,9 @@ async function rejectChannelRequest(requestId) {
   loadAdminRequests();
 }
 
-startGamingWorld();
+if (!document.getElementById("chatArea")) {
+  startGamingWorld();
+}
 
 async function loadChannelFeed() {
   const feed = document.getElementById("channelFeed");
