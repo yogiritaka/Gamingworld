@@ -2140,3 +2140,165 @@ window.openPrivateChat = function(gamerId) {
 
   location.href = "chat.html?user=" + encodeURIComponent(gamerId);
 };
+
+let activeChatUser = null;
+let chatSubscription = null;
+
+async function loadPrivateChat() {
+  const area = document.getElementById("chatArea");
+  if (!area) return;
+
+  if (!currentUser) {
+    area.textContent = "Please log in to use private chat.";
+    return;
+  }
+
+  const params = new URLSearchParams(location.search);
+  const otherUserId = params.get("user");
+
+  if (!otherUserId || otherUserId === currentUser.id) {
+    area.textContent = "Invalid chat.";
+    return;
+  }
+
+  activeChatUser = otherUserId;
+
+  const { data: gamer, error } = await sbClient
+    .from("profiles")
+    .select("username, avatar, avatar_url")
+    .eq("id", otherUserId)
+    .single();
+
+  if (error || !gamer) {
+    area.textContent = "Could not find this gamer.";
+    return;
+  }
+
+  area.innerHTML = `
+    <h2>
+      ${gamer.avatar_url
+        ? `<img src="${safe(gamer.avatar_url)}" style="width:40px;height:40px;border-radius:50%;object-fit:cover;vertical-align:middle;">`
+        : avatarIcon(gamer.avatar)}
+      ${safe(gamer.username)}
+    </h2>
+
+    <div id="chatMessages" style="
+      height:400px;
+      overflow-y:auto;
+      padding:15px;
+      background:#101329;
+      border-radius:12px;
+      margin:15px 0;
+    ">
+      Loading messages...
+    </div>
+
+    <form id="chatForm" style="display:flex;gap:10px;">
+      <input
+        id="chatInput"
+        type="text"
+        maxlength="2000"
+        placeholder="Write a private message..."
+        required
+        style="flex:1;"
+      >
+      <button type="submit">Send</button>
+    </form>
+  `;
+
+  await loadChatMessages();
+
+  document.getElementById("chatForm").onsubmit = sendPrivateMessage;
+
+  if (chatSubscription) {
+    await sbClient.removeChannel(chatSubscription);
+  }
+
+  chatSubscription = sbClient
+    .channel("private-chat-" + currentUser.id + "-" + otherUserId)
+    .on("postgres_changes", {
+      event: "*",
+      schema: "public",
+      table: "messages"
+    }, () => {
+      loadChatMessages();
+    })
+    .subscribe();
+}
+
+async function loadChatMessages() {
+  if (!activeChatUser || !currentUser) return;
+
+  const area = document.getElementById("chatMessages");
+  if (!area) return;
+
+  const { data: messages, error } = await sbClient
+    .from("messages")
+    .select("*")
+    .or(
+      `and(sender_id.eq.${currentUser.id},recipient_id.eq.${activeChatUser}),and(sender_id.eq.${activeChatUser},recipient_id.eq.${currentUser.id})`
+    )
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    area.textContent = error.message;
+    return;
+  }
+
+  area.innerHTML = messages.map(message => `
+    <div style="
+      text-align:${message.sender_id === currentUser.id ? "right" : "left"};
+      margin:10px 0;
+    ">
+      <span style="
+        display:inline-block;
+        max-width:80%;
+        padding:10px 14px;
+        border-radius:12px;
+        background:${message.sender_id === currentUser.id ? "#6545cf" : "#292e50"};
+        color:white;
+        overflow-wrap:anywhere;
+      ">${safe(message.content)}</span>
+    </div>
+  `).join("") || "<p>No messages yet. Say hello!</p>";
+
+  area.scrollTop = area.scrollHeight;
+
+  const { error: readError } = await sbClient
+    .from("messages")
+    .update({ read_at: new Date().toISOString() })
+    .eq("sender_id", activeChatUser)
+    .eq("recipient_id", currentUser.id)
+    .is("read_at", null);
+
+  if (readError) console.error(readError);
+}
+
+async function sendPrivateMessage(event) {
+  event.preventDefault();
+
+  const input = document.getElementById("chatInput");
+  const content = input.value.trim();
+
+  if (!content || !activeChatUser) return;
+
+  const { error } = await sbClient
+    .from("messages")
+    .insert({
+      sender_id: currentUser.id,
+      recipient_id: activeChatUser,
+      content
+    });
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  input.value = "";
+  await loadChatMessages();
+}
+
+if (document.getElementById("chatArea")) {
+  loadPrivateChat();
+}
