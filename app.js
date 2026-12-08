@@ -2046,6 +2046,18 @@ async function loadGamerProfile() {
 
   const followers = counts?.[0]?.followers_count ?? 0;
   const following = counts?.[0]?.following_count ?? 0;
+  let isFollowing = false;
+
+if (currentUser && currentUser.id !== gamer.id) {
+  const { data: existingFollow } = await sbClient
+    .from("follows")
+    .select("id")
+    .eq("follower_id", currentUser.id)
+    .eq("following_id", gamer.id)
+    .maybeSingle();
+
+  isFollowing = !!existingFollow;
+}
 
   area.innerHTML = `
     <div class="gamer-profile-banner"
