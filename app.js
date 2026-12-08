@@ -2300,5 +2300,7 @@ async function sendPrivateMessage(event) {
 }
 
 if (document.getElementById("chatArea")) {
-  loadPrivateChat();
+  startGamingWorld().then(() => {
+    loadPrivateChat();
+  });
 }
