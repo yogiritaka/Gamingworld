@@ -873,6 +873,11 @@ async function addComment(postId) {
 
   if (!content) return;
 
+  if (!currentUser) {
+    alert("Please log in first.");
+    return;
+  }
+
   const { error } = await sbClient
     .from("comments")
     .insert({
@@ -887,8 +892,44 @@ async function addComment(postId) {
     return;
   }
 
-  loadPosts();
+  input.value = "";
+
+  // Fetch comments only for this post.
+  const { data: comments, error: fetchError } = await sbClient
+    .from("comments")
+    .select("*")
+    .eq("post_id", postId)
+    .order("created_at", { ascending: true });
+
+  if (fetchError) {
+    console.error(fetchError.message);
+    return;
+  }
+
+  const commentsArea = document.querySelector(
+    `#post-${postId} .comments`
+  );
+
+  if (commentsArea) {
+    const commentHTML = (comments || []).map(comment => `
+      <p>
+        <strong>${safe(comment.username)}</strong>:
+        ${safe(comment.message)}
+        ${currentUser && currentUser.id === comment.user_id
+          ? `<button onclick="deleteComment('${comment.id}')">Delete</button>`
+          : ""}
+      </p>
+    `).join("");
+
+    commentsArea.innerHTML = `
+      <h4>Comments</h4>
+      ${commentHTML}
+      <input id="comment-${postId}" placeholder="Write a comment">
+      <button onclick="addComment('${postId}')">Comment</button>
+    `;
+  }
 }
+
 
 async function deleteComment(commentId) {
   if (!confirm("Delete this comment?")) return;
