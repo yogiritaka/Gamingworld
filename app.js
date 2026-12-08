@@ -2313,29 +2313,88 @@ async function sendPrivateMessage(event) {
   event.preventDefault();
 
   const input = document.getElementById("chatInput");
-  const content = input.value.trim();
+  const fileInput = document.getElementById("chatFile");
+  const attachButton = document.getElementById("chatAttachButton");
 
-  if (!content || !activeChatUser) return;
+  const content = input.value.trim();
+  const file = fileInput?.files[0];
+
+  if (!content && !file) return;
+  if (!activeChatUser || !currentUser) return;
+
+  let attachment = {};
+
+  if (file) {
+    if (file.size > 50 * 1024 * 1024) {
+      alert("File size must be 50 MB or less.");
+      return;
+    }
+
+    const allowedTypes = [
+      "image/",
+      "video/",
+      "application/pdf",
+      "text/plain",
+      "application/msword",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    ];
+
+    const allowed = allowedTypes.some(type =>
+      type.endsWith("/")
+        ? file.type.startsWith(type)
+        : file.type === type
+    );
+
+    if (!allowed) {
+      alert("This file type is not supported.");
+      return;
+    }
+
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const filePath = `${currentUser.id}/${crypto.randomUUID()}-${safeName}`;
+
+    const { error: uploadError } = await sbClient.storage
+      .from("chat-attachments")
+      .upload(filePath, file, {
+        contentType: file.type,
+        upsert: false
+      });
+
+    if (uploadError) {
+      alert("File upload failed: " + uploadError.message);
+      return;
+    }
+
+    attachment = {
+      attachment_path: filePath,
+      attachment_type: file.type,
+      attachment_name: file.name,
+      attachment_size: file.size
+    };
+  }
 
   const { error } = await sbClient
     .from("messages")
     .insert({
       sender_id: currentUser.id,
       recipient_id: activeChatUser,
-      content
+      content: content || null,
+      ...attachment
     });
 
   if (error) {
-    alert(error.message);
+    alert("Message sending failed: " + error.message);
     return;
   }
 
   input.value = "";
+  fileInput.value = "";
+
+  if (attachButton) {
+    attachButton.textContent = "＋";
+    attachButton.title = "Attach photo, video or file";
+  }
+
   await loadChatMessages();
 }
 
-if (document.getElementById("chatArea")) {
-  startGamingWorld().then(() => {
-    loadPrivateChat();
-  });
-}
