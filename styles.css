@@ -1335,3 +1335,111 @@ border-bottom: none;
     font-size: 10px !important;
   }
 }
+
+/* ===== GamingWorld Professional Private Chat ===== */
+
+.gw-chat main.container {
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 20px;
+}
+
+.gw-chat .panel {
+  background: rgba(17, 20, 43, 0.97);
+  border: 1px solid rgba(139, 110, 255, 0.35);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.gw-chat #chatArea h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  font-size: 23px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 0;
+}
+
+.gw-chat #chatMessages {
+  background: rgba(10, 13, 32, 0.95) !important;
+  border: 1px solid rgba(150, 130, 255, 0.15);
+  border-radius: 16px !important;
+  padding: 22px !important;
+}
+
+.gw-chat #chatMessages > div {
+  margin: 16px 0 !important;
+}
+
+.gw-chat #chatMessages span {
+  padding: 12px 17px !important;
+  border-radius: 18px !important;
+  font-size: 15px;
+  line-height: 1.5;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.gw-chat #chatForm {
+  gap: 12px !important;
+  align-items: center;
+}
+
+.gw-chat #chatInput {
+  min-width: 0;
+  padding: 15px 18px;
+  border: 1px solid #51458d;
+  border-radius: 12px;
+  background: #101329;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+.gw-chat #chatInput:focus {
+  border-color: #987cff;
+  box-shadow: 0 0 0 3px rgba(145, 115, 255, 0.15);
+}
+
+.gw-chat #chatForm button {
+  padding: 15px 25px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7955ed, #9b6bff);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.gw-chat #chatForm button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(125, 85, 237, 0.4);
+}
+
+@media (max-width: 600px) {
+  .gw-chat main.container {
+    margin: 12px auto;
+    padding: 10px;
+  }
+
+  .gw-chat .panel {
+    padding: 12px;
+  }
+
+  .gw-chat #chatMessages {
+    height: 55vh !important;
+    padding: 12px !important;
+  }
+
+  .gw-chat #chatInput {
+    padding: 12px;
+  }
+
+  .gw-chat #chatForm button {
+    padding: 12px 16px;
+  }
+}
