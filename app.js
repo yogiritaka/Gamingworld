@@ -2185,7 +2185,7 @@ async function loadPrivateChat() {
     </h2>
 
     <div id="chatMessages" style="
-      height:400px;
+      height:550px;
       overflow-y:auto;
       padding:15px;
       background:#101329;
@@ -2297,12 +2297,12 @@ const renderedMessages = await Promise.all(messages.map(async message => {
         attachmentHTML = `
           <a href="${url}" target="_blank" rel="noopener">
             <img src="${url}" alt="${name}"
-              style="max-width:240px;width:100%;border-radius:12px;margin-top:8px;">
+              style="max-width:100%;max-height:400px;width:auto;height:auto;object-fit:contain;display:block;border-radius:12px;margin-top:8px;">
           </a>`;
       } else if (message.attachment_type?.startsWith("video/")) {
         attachmentHTML = `
           <video controls preload="metadata"
-            style="max-width:280px;width:100%;border-radius:12px;margin-top:8px;">
+            style="max-width:100%;max-height:400px;width:auto;height:auto;object-fit:contain;display:block;border-radius:12px;margin-top:8px;">
             <source src="${url}" type="${safe(message.attachment_type)}">
           </video>`;
       } else {
