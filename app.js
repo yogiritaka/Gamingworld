@@ -1122,6 +1122,37 @@ async function toggleFollow(gamerId, following) {
   loadCommunityGamers();
 }
 
+async function toggleGamerProfileFollow(gamerId, following) {
+  if (!currentUser) {
+    alert("Please log in to follow gamers.");
+    return;
+  }
+
+  let result;
+
+  if (following) {
+    result = await sbClient
+      .from("follows")
+      .delete()
+      .eq("follower_id", currentUser.id)
+      .eq("following_id", gamerId);
+  } else {
+    result = await sbClient
+      .from("follows")
+      .insert({
+        follower_id: currentUser.id,
+        following_id: gamerId
+      });
+  }
+
+  if (result.error) {
+    alert(result.error.message);
+    return;
+  }
+
+  await loadGamerProfile();
+}
+
 // ==========================================
 // NOTIFICATIONS
 // ==========================================
