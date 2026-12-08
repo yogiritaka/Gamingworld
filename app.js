@@ -1122,7 +1122,7 @@ async function toggleFollow(gamerId, following) {
   loadCommunityGamers();
 }
 
-async function toggleGamerProfileFollow(gamerId, following) {
+window.toggleGamerProfileFollow = async function(gamerId, following) {
   if (!currentUser) {
     alert("Please log in to follow gamers.");
     return;
@@ -1151,7 +1151,7 @@ async function toggleGamerProfileFollow(gamerId, following) {
   }
 
   await loadGamerProfile();
-}
+};
 
 // ==========================================
 // NOTIFICATIONS
