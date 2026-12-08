@@ -2195,17 +2195,32 @@ async function loadPrivateChat() {
       Loading messages...
     </div>
 
-    <form id="chatForm" style="display:flex;gap:10px;">
-      <input
-        id="chatInput"
-        type="text"
-        maxlength="2000"
-        placeholder="Write a private message..."
-        required
-        style="flex:1;"
-      >
-      <button type="submit">Send</button>
-    </form>
+<form id="chatForm" style="display:flex;gap:10px;align-items:center;">
+  <button
+    type="button"
+    id="chatAttachButton"
+    title="Attach photo, video or file"
+    style="font-size:24px;padding:10px 15px;"
+  >＋</button>
+
+  <input
+    type="file"
+    id="chatFile"
+    accept="image/*,video/*,.pdf,.doc,.docx,.txt"
+    hidden
+  >
+
+  <input
+    id="chatInput"
+    type="text"
+    maxlength="2000"
+    placeholder="Write a private message..."
+    style="flex:1;"
+  >
+
+  <button type="submit">Send</button>
+</form>
+
   `;
 
   await loadChatMessages();
