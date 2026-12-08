@@ -2078,6 +2078,12 @@ if (currentUser && currentUser.id !== gamer.id) {
       <p>👥 Followers: ${followers}</p>
       <p>⭐ Following: ${following}</p>
 
+${currentUser && currentUser.id !== gamer.id ? `
+  <button onclick="toggleGamerProfileFollow('${gamer.id}', ${isFollowing})">
+    ${isFollowing ? "Unfollow" : "➕ Follow"}
+  </button>
+` : ""}
+
       <h3>About Me</h3>
       <p>${safe(gamer.bio || "This gamer hasn't added a bio yet.")}</p>
     </div>
