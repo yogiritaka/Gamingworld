@@ -7,7 +7,9 @@
   <title>GamingWorld - Gamers</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+
+<body class="gw-gamers">
+
   <header>
     <div class="logo">🎮 GamingWorld</div>
     <nav>
@@ -20,20 +22,53 @@
     </nav>
   </header>
 
-  <main class="container">
-    <section class="panel">
-      <h1>👥 Community Gamers</h1>
-      <p>Discover other gamers, follow them and grow your gaming network.</p>
+  <main class="container gw-gamers-main">
 
-      <div id="gamersList">
+    <section class="gamers-hero">
+      <div>
+        <span class="gamers-tag">🎮 GAMINGWORLD NETWORK</span>
+        <h1>Community <span>Gamers</span></h1>
+        <p>Discover amazing gamers, follow them and grow your gaming network.</p>
+      </div>
+      <div class="gamers-hero-icon">👥</div>
+    </section>
+
+    <section id="featuredGamer" class="featured-gamer">
+      <!-- Your real gamer profile will appear here -->
+    </section>
+
+    <section class="gamers-toolbar">
+      <input
+        type="search"
+        id="gamerSearch"
+        placeholder="🔍 Search gamers by name..."
+      >
+
+      <div class="gamer-filters">
+        <button class="active" data-filter="all">👥 All Gamers</button>
+        <button data-filter="popular">🔥 Popular</button>
+        <button data-filter="followers">⭐ Most Followed</button>
+        <button data-filter="online">🟢 Online Now</button>
+      </div>
+    </section>
+
+    <section class="gamers-section">
+      <div class="gamers-section-heading">
+        <h2>🎮 Discover Gamers</h2>
+        <p>Find your next gaming friends</p>
+      </div>
+
+      <div id="gamersList" class="gamers-grid">
         <p>Loading gamers...</p>
       </div>
     </section>
+
   </main>
 
   <footer>© 2026 GamingWorld Community</footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
+
 </body>
 </html>
