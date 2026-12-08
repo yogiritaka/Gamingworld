@@ -10,8 +10,17 @@ const SUPABASE_KEY = "sb_publishable_RNgTkXKdoUvlU-4gmII9zA_Y5YckBcV";
 
 const sbClient = window.supabase.createClient(
   SUPABASE_URL,
-  SUPABASE_KEY
+  SUPABASE_KEY,
+  {
+    auth: {
+      storage: window.sessionStorage,
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  }
 );
+
 
 const SITE_URL = "https://yogiritaka.github.io/Gamingworld/";
 
