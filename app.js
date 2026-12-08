@@ -565,6 +565,7 @@ async function openChannel(game) {
 // COMMUNITY POSTS
 // ==========================================
 
+
 async function loadPosts() {
   const feed = document.getElementById("communityFeed");
   if (!feed) return;
@@ -590,7 +591,7 @@ async function loadPosts() {
     html += `<p>Please log in to create posts.</p>`;
   }
 
-  const { data, error } = await sbClient
+  const { data: posts, error } = await sbClient
     .from("posts")
     .select("*")
     .order("created_at", { ascending: false });
@@ -600,11 +601,52 @@ async function loadPosts() {
     return;
   }
 
-  if (!data || data.length === 0) {
+  if (!posts || posts.length === 0) {
     html += "<p>No community posts yet. Be the first to post!</p>";
   } else {
-    for (const post of data) {
-      html += await renderPost(post);
+    const postIds = posts.map(post => post.id);
+
+    const [commentsResult, reactionsResult] = await Promise.all([
+      sbClient
+        .from("comments")
+        .select("*")
+        .in("post_id", postIds)
+        .order("created_at", { ascending: true }),
+
+      sbClient
+        .from("post_reactions")
+        .select("post_id, reaction, user_id")
+        .in("post_id", postIds)
+    ]);
+
+    if (commentsResult.error || reactionsResult.error) {
+      feed.innerHTML = html + "<p>Could not load comments or reactions.</p>";
+      return;
+    }
+
+    const commentsByPost = {};
+    const reactionsByPost = {};
+
+    for (const comment of commentsResult.data || []) {
+      if (!commentsByPost[comment.post_id]) {
+        commentsByPost[comment.post_id] = [];
+      }
+      commentsByPost[comment.post_id].push(comment);
+    }
+
+    for (const reaction of reactionsResult.data || []) {
+      if (!reactionsByPost[reaction.post_id]) {
+        reactionsByPost[reaction.post_id] = [];
+      }
+      reactionsByPost[reaction.post_id].push(reaction);
+    }
+
+    for (const post of posts) {
+      html += await renderPost(
+        post,
+        commentsByPost[post.id] || [],
+        reactionsByPost[post.id] || []
+      );
     }
   }
 
@@ -644,31 +686,45 @@ async function createPost() {
 }
 
 
-async function renderPost(post) {
+async function renderPost(post, commentsData = null, reactionsData = null) {
   const isOwner = currentUser && currentUser.id === post.user_id;
 
-  const { data: comments } = await sbClient
-    .from("comments")
-    .select("*")
-    .eq("post_id", post.id)
-    .order("created_at", { ascending: true });
-  const { data: reactions } = await sbClient
-    .from("post_reactions")
-    .select("reaction, user_id")
-    .eq("post_id", post.id);
+  let comments = commentsData;
+  let reactions = reactionsData;
 
-  const likeCount = (reactions || []).filter(
+  // Keep compatibility with individual game channel pages.
+  if (comments === null) {
+    const result = await sbClient
+      .from("comments")
+      .select("*")
+      .eq("post_id", post.id)
+      .order("created_at", { ascending: true });
+
+    comments = result.data || [];
+  }
+
+  if (reactions === null) {
+    const result = await sbClient
+      .from("post_reactions")
+      .select("reaction, user_id")
+      .eq("post_id", post.id);
+
+    reactions = result.data || [];
+  }
+
+  const likeCount = reactions.filter(
     r => r.reaction === "like"
   ).length;
 
-  const dislikeCount = (reactions || []).filter(
+  const dislikeCount = reactions.filter(
     r => r.reaction === "dislike"
   ).length;
 
-  const myReaction = (reactions || []).find(
+  const myReaction = reactions.find(
     r => r.user_id === currentUser?.id
   )?.reaction;
-  let commentHTML = (comments || []).map(comment => `
+
+  let commentHTML = comments.map(comment => `
     <p>
       <strong>${safe(comment.username)}</strong>:
       ${safe(comment.message)}
@@ -677,7 +733,7 @@ async function renderPost(post) {
         : ""}
     </p>
   `).join("");
-  
+
   return `
     <div class="post-card" id="post-${post.id}">
       <h3>${safe(post.username)}</h3>
@@ -704,21 +760,22 @@ async function renderPost(post) {
           Your browser does not support video playback.
         </video>
       ` : ""}
-<div class="post-reactions" id="reactions-${post.id}">
-  <button
-    onclick="reactToPost('${post.id}', 'like')"
-    style="${myReaction === 'like' ? 'background:#276b45;' : ''}"
-  >
-    ❤️ ${likeCount}
-  </button>
 
-  <button
-    onclick="reactToPost('${post.id}', 'dislike')"
-    style="${myReaction === 'dislike' ? 'background:#853b45;' : ''}"
-  >
-    👎 ${dislikeCount}
-  </button>
-</div>
+      <div class="post-reactions" id="reactions-${post.id}">
+        <button
+          onclick="reactToPost('${post.id}', 'like')"
+          style="${myReaction === 'like' ? 'background:#276b45;' : ''}"
+        >
+          ❤️ ${likeCount}
+        </button>
+
+        <button
+          onclick="reactToPost('${post.id}', 'dislike')"
+          style="${myReaction === 'dislike' ? 'background:#853b45;' : ''}"
+        >
+          👎 ${dislikeCount}
+        </button>
+      </div>
 
       ${isOwner
         ? `<button onclick="deletePost('${post.id}')">Delete Post</button>`
@@ -736,6 +793,7 @@ async function renderPost(post) {
     </div>
   `;
 }
+
 
 async function reactToPost(postId, reaction) {
   if (!currentUser) {
