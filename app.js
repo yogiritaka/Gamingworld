@@ -228,16 +228,7 @@ async function loadProfile() {
       </div>
 
       <!-- Upload Buttons -->
-      <div style="
-        position:absolute;
-        right:15px;
-        bottom:15px;
-        display:flex;
-        gap:8px;
-        flex-wrap:wrap;
-        justify-content:flex-end;
-      ">
-
+      <div class="profile-upload-actions">
         <label for="profilePicture" style="
           background:#7655ee;
           color:white;
