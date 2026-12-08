@@ -2280,22 +2280,64 @@ async function loadChatMessages() {
     return;
   }
 
-  area.innerHTML = messages.map(message => `
+
+const renderedMessages = await Promise.all(messages.map(async message => {
+  let attachmentHTML = "";
+
+  if (message.attachment_path) {
+    const { data, error } = await sbClient.storage
+      .from("chat-attachments")
+      .createSignedUrl(message.attachment_path, 3600);
+
+    if (!error && data?.signedUrl) {
+      const url = data.signedUrl;
+      const name = safe(message.attachment_name || "Attachment");
+
+      if (message.attachment_type?.startsWith("image/")) {
+        attachmentHTML = `
+          <a href="${url}" target="_blank" rel="noopener">
+            <img src="${url}" alt="${name}"
+              style="max-width:240px;width:100%;border-radius:12px;margin-top:8px;">
+          </a>`;
+      } else if (message.attachment_type?.startsWith("video/")) {
+        attachmentHTML = `
+          <video controls preload="metadata"
+            style="max-width:280px;width:100%;border-radius:12px;margin-top:8px;">
+            <source src="${url}" type="${safe(message.attachment_type)}">
+          </video>`;
+      } else {
+        attachmentHTML = `
+          <a href="${url}" target="_blank" rel="noopener"
+            style="display:block;margin-top:8px;color:#d5c5ff;">
+            📎 ${name}
+          </a>`;
+      }
+    }
+  }
+
+  return `
     <div style="
       text-align:${message.sender_id === currentUser.id ? "right" : "left"};
-      margin:10px 0;
+      margin:12px 0;
     ">
-      <span style="
+      <div style="
         display:inline-block;
         max-width:80%;
-        padding:10px 14px;
-        border-radius:12px;
+        padding:12px 15px;
+        border-radius:14px;
         background:${message.sender_id === currentUser.id ? "#6545cf" : "#292e50"};
         color:white;
         overflow-wrap:anywhere;
-      ">${safe(message.content)}</span>
-    </div>
-  `).join("") || "<p>No messages yet. Say hello!</p>";
+        text-align:left;
+      ">
+        ${message.content ? safe(message.content) : ""}
+        ${attachmentHTML}
+      </div>
+    </div>`;
+}));
+
+area.innerHTML = renderedMessages.join("") || "<p>No messages yet. Say hello!</p>";
+
 
   area.scrollTop = area.scrollHeight;
 
