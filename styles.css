@@ -2010,3 +2010,43 @@ border-bottom: none;
   visibility: visible !important;
   opacity: 1 !important;
 }
+
+/* FIX: Keep profile edit button inside the dashboard */
+
+.gw-profile .gw-profile-identity {
+  display: grid !important;
+  grid-template-columns: 145px minmax(0, 1fr) !important;
+  grid-template-areas:
+    "avatar name"
+    ". button";
+  align-items: center !important;
+  gap: 12px 22px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 0 28px 28px !important;
+}
+
+.gw-profile .gw-profile-avatar {
+  grid-area: avatar !important;
+}
+
+.gw-profile .gw-profile-name {
+  grid-area: name !important;
+  min-width: 0 !important;
+}
+
+.gw-profile .gw-edit-button {
+  grid-area: button !important;
+  justify-self: start !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 600px) {
+  .gw-profile .gw-profile-identity {
+    grid-template-columns: 90px minmax(0, 1fr) !important;
+    gap: 12px !important;
+    padding: 0 12px 20px !important;
+  }
+}
