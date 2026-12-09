@@ -191,125 +191,159 @@ async function loadProfile() {
   const area = document.getElementById("profileArea");
   if (!area) return;
 
+  // Get real follower and following counts
+  const { count: followers } = await sbClient
+    .from("follows")
+    .select("*", { count: "exact", head: true })
+    .eq("following_id", currentUser.id);
+
+  const { count: following } = await sbClient
+    .from("follows")
+    .select("*", { count: "exact", head: true })
+    .eq("follower_id", currentUser.id);
+
+  const gamerName = safe(data?.username || "New Gamer");
+  const favoriteGame = safe(data?.favorite_game || "Not selected");
+  const bio = safe(data?.bio || "Welcome to my GamingWorld profile!");
+
   area.innerHTML = `
-    <h2>My Gamer Profile</h2>
+    <div class="gw-dashboard">
 
-    <div style="
-      position:relative;
-      margin:15px 0 75px;
-    ">
+      <div class="gw-profile-hero">
+        <div class="gw-profile-cover"
+          style="background-image:url('${safe(data?.banner_url || "")}')">
+        </div>
 
-      <!-- Banner -->
-      <div style="
-        width:100%;
-        height:220px;
-        border-radius:12px;
-        background-image:url('${data?.banner_url || ""}');
-        background-size:cover;
-        background-position:center;
-        background-color:#252545;
-      "></div>
+        <div class="gw-profile-identity">
+          <div class="gw-profile-avatar">
+            ${data?.avatar_url
+              ? `<img src="${safe(data.avatar_url)}" alt="Gamer avatar">`
+              : `<span>${avatarIcon(data?.avatar)}</span>`}
+          </div>
 
-      <!-- Profile Picture -->
-      <div style="
-        position:absolute;
-        left:24px;
-        bottom:-55px;
-        width:120px;
-        height:120px;
-        border-radius:50%;
-        border:5px solid #191d3b;
-        background:#252545;
-        overflow:hidden;
-        display:flex;
-        align-items:center;
-        justify-content:center;
-      ">
-        ${data?.avatar_url ? `
-          <img
-            src="${safe(data.avatar_url)}"
-            alt="Profile picture"
-            style="width:100%;height:100%;object-fit:cover;"
-          >
-        ` : `
-          <span style="font-size:45px;">${avatarIcon(data?.avatar)}</span>
-        `}
+          <div class="gw-profile-name">
+            <h2>${gamerName}</h2>
+            <span class="gw-online-label">● GAMINGWORLD MEMBER</span>
+            <p>${bio}</p>
+          </div>
+
+          <button id="editProfileButton" class="gw-edit-button">
+            ✏️ Edit Profile
+          </button>
+        </div>
       </div>
 
-      <!-- Upload Buttons -->
-      <div class="profile-upload-actions">
-        <label for="profilePicture" style="
-          background:#7655ee;
-          color:white;
-          padding:9px 13px;
-          border-radius:8px;
-          font-size:12px;
-          cursor:pointer;
-        ">
-          📷 Change Photo
-        </label>
+      <div class="gw-profile-stats">
+        <div class="gw-stat-card">
+          <span>👥</span>
+          <strong>${followers || 0}</strong>
+          <small>Followers</small>
+        </div>
 
-        <label for="profileBanner" style="
-          background:#7655ee;
-          color:white;
-          padding:9px 13px;
-          border-radius:8px;
-          font-size:12px;
-          cursor:pointer;
-        ">
-          🖼️ Change Banner
-        </label>
+        <div class="gw-stat-card">
+          <span>🎮</span>
+          <strong>${following || 0}</strong>
+          <small>Following</small>
+        </div>
+
+        <div class="gw-stat-card">
+          <span>🏆</span>
+          <strong>${favoriteGame}</strong>
+          <small>Favourite Game</small>
+        </div>
+      </div>
+
+      <div class="gw-profile-content">
+
+        <section class="gw-dashboard-card">
+          <h3>⚔️ Gaming Identity</h3>
+          <p><strong>Gamer:</strong> ${gamerName}</p>
+          <p><strong>Favourite Game:</strong> ${favoriteGame}</p>
+          <p><strong>About Me:</strong> ${bio}</p>
+        </section>
+
+        <section class="gw-dashboard-card">
+          <h3>🏅 Gamer Achievements</h3>
+          <div class="gw-achievement-list">
+            <div class="gw-achievement">
+              <span>🎮</span>
+              <strong>Gamer</strong>
+              <small>GamingWorld Member</small>
+            </div>
+            <div class="gw-achievement">
+              <span>🌟</span>
+              <strong>Explorer</strong>
+              <small>Profile Created</small>
+            </div>
+            <div class="gw-achievement">
+              <span>🤝</span>
+              <strong>Social Gamer</strong>
+              <small>Connect with gamers</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="gw-dashboard-card gw-favorite-card">
+          <h3>🔥 Favourite Game</h3>
+          <div class="gw-favorite-game">
+            <span>🎯</span>
+            <div>
+              <strong>${favoriteGame}</strong>
+              <small>Your selected favourite game</small>
+            </div>
+          </div>
+        </section>
 
       </div>
 
-      <!-- Hidden File Inputs -->
-      <input
-        type="file"
-        id="profilePicture"
-        accept="image/*"
-        style="display:none;"
-      >
+      <section id="gwEditProfile" class="gw-dashboard-card gw-edit-panel" hidden>
+        <h3>⚙️ Edit Your Gamer Profile</h3>
 
-      <input
-        type="file"
-        id="profileBanner"
-        accept="image/*"
-        style="display:none;"
-      >
+        <div class="gw-edit-cover">
+          <div class="profile-upload-actions">
+            <label for="profilePicture">📷 Change Photo</label>
+            <label for="profileBanner">🖼️ Change Banner</label>
+          </div>
+        </div>
+
+        <input type="file" id="profilePicture" accept="image/*" hidden>
+        <input type="file" id="profileBanner" accept="image/*" hidden>
+
+        <label>Gamer Name</label>
+        <input id="gamerName" value="${gamerName}" placeholder="Enter gamer name">
+
+        <label>Choose Avatar</label>
+        <select id="gamerAvatar">
+          ${["Hero", "Ninja", "King", "Dragon", "Gamer"].map(a =>
+            `<option value="${a}" ${data?.avatar === a ? "selected" : ""}>${a}</option>`
+          ).join("")}
+        </select>
+
+        <label>Favourite Game</label>
+        <select id="favoriteGame">
+          ${games.map(g =>
+            `<option value="${g}" ${data?.favorite_game === g ? "selected" : ""}>${g}</option>`
+          ).join("")}
+        </select>
+
+        <label>About Me</label>
+        <textarea id="gamerBio" rows="4">${safe(data?.bio || "")}</textarea>
+
+        <button id="saveProfileButton">💾 Save Profile</button>
+        <p id="profileMessage"></p>
+      </section>
 
     </div>
-
-    <label>Gamer Name</label>
-    <input
-      id="gamerName"
-      value="${safe(data?.username || "")}"
-      placeholder="Enter gamer name"
-    >
-
-    <label>Choose Avatar</label>
-    <select id="gamerAvatar">
-      ${["Hero", "Ninja", "King", "Dragon", "Gamer"].map(a =>
-        `<option value="${a}" ${data?.avatar === a ? "selected" : ""}>${a}</option>`
-      ).join("")}
-    </select>
-
-    <label>Favourite Game</label>
-    <select id="favoriteGame">
-      ${games.map(g =>
-        `<option value="${g}" ${data?.favorite_game === g ? "selected" : ""}>${g}</option>`
-      ).join("")}
-    </select>
-
-    <label>About Me</label>
-    <textarea
-      id="gamerBio"
-      placeholder="Tell other gamers about yourself..."
-      rows="4"
-    >${safe(data?.bio || "")}</textarea>
-
-    <button id="saveProfileButton">Save Profile</button>
-    <p id="profileMessage"></p>
   `;
+
+  document.getElementById("editProfileButton").onclick = () => {
+    const editor = document.getElementById("gwEditProfile");
+    editor.hidden = !editor.hidden;
+
+    if (!editor.hidden) {
+      editor.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   document.getElementById("saveProfileButton").onclick = saveProfile;
 }
