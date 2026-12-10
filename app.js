@@ -2610,7 +2610,6 @@ async function sendPrivateMessage(event) {
     attachButton.title = "Attach photo, video or file";
   }
 
-  await loadChatMessages();
 }
 
 if (document.getElementById("chatArea")) {
