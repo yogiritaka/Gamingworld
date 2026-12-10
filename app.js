@@ -2516,7 +2516,13 @@ const renderedMessages = await Promise.all(visibleMessages.map(async message => 
         ${message.content ? safe(message.content) : ""}
         ${attachmentHTML}
       </div>
-    </div>`;
+
+      <button
+        type="button"
+        onclick="deletePrivateMessage('${message.id}')"
+        style="margin-top:5px;font-size:12px;padding:4px 10px;"
+      >Delete</button>
+    </div>`; 
 }));
 
 area.innerHTML = renderedMessages.join("") || "<p>No messages yet. Say hello!</p>";
@@ -2551,6 +2557,20 @@ async function clearFullChat() {
 
   await loadChatMessages();
   alert("Chat cleared successfully!");
+}
+async function deletePrivateMessage(messageId) {
+  if (!confirm("Delete this message from your chat only?")) return;
+
+  const { error } = await sbClient.rpc("hide_private_message", {
+    p_message_id: messageId
+  });
+
+  if (error) {
+    alert("Could not delete message: " + error.message);
+    return;
+  }
+
+  await loadChatMessages();
 }
 async function sendPrivateMessage(event) {
   event.preventDefault();
