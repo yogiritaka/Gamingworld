@@ -1191,6 +1191,10 @@ window.toggleGamerProfileFollow = async function(gamerId, following) {
 // NOTIFICATIONS
 // ==========================================
 
+// ==========================================
+// NOTIFICATIONS
+// ==========================================
+
 async function loadNotificationSettings() {
   const area = document.getElementById("notificationSettings");
   if (!area || !currentUser) return;
@@ -1206,60 +1210,92 @@ async function loadNotificationSettings() {
     return;
   }
 
-  const settings = data || {
+  const settings = {
     all_enabled: true,
     likes_enabled: true,
     comments_enabled: true,
     followers_enabled: true,
-    channel_posts_enabled: true
+    channel_posts_enabled: true,
+    private_messages_enabled: true,
+    ...data
   };
 
   area.innerHTML = `
-    <h2>Notification Settings</h2>
-
     <label>
-      <input type="checkbox" id="all_enabled" ${settings.all_enabled ? "checked" : ""}>
+      <input type="checkbox" id="all_enabled"
+        ${settings.all_enabled ? "checked" : ""}>
       All Notifications
     </label>
 
     <label>
-      <input type="checkbox" id="likes_enabled" ${settings.likes_enabled ? "checked" : ""}>
+      <input type="checkbox" id="likes_enabled"
+        ${settings.likes_enabled ? "checked" : ""}>
       Likes
     </label>
 
     <label>
-      <input type="checkbox" id="comments_enabled" ${settings.comments_enabled ? "checked" : ""}>
+      <input type="checkbox" id="comments_enabled"
+        ${settings.comments_enabled ? "checked" : ""}>
       Comments
     </label>
 
     <label>
-      <input type="checkbox" id="followers_enabled" ${settings.followers_enabled ? "checked" : ""}>
+      <input type="checkbox" id="followers_enabled"
+        ${settings.followers_enabled ? "checked" : ""}>
       New Followers
     </label>
 
     <label>
-      <input type="checkbox" id="channel_posts_enabled" ${settings.channel_posts_enabled ? "checked" : ""}>
+      <input type="checkbox" id="channel_posts_enabled"
+        ${settings.channel_posts_enabled ? "checked" : ""}>
       Channel Posts
     </label>
 
-   <div class="save-settings-row">
-  <button id="saveNotificationSettings">Save Settings</button>
-</div>
+    <label>
+      <input type="checkbox" id="private_messages_enabled"
+        ${settings.private_messages_enabled ? "checked" : ""}>
+      Private Messages
+    </label>
+
+    <div class="save-settings-row">
+      <button id="saveNotificationSettings">Save Settings</button>
+    </div>
+
     <p id="settingsMessage"></p>
   `;
 
   document.getElementById("all_enabled").onchange = event => {
-    ["likes_enabled", "comments_enabled", "followers_enabled", "channel_posts_enabled"]
-      .forEach(id => {
-        document.getElementById(id).disabled = !event.target.checked;
-      });
+    [
+      "likes_enabled",
+      "comments_enabled",
+      "followers_enabled",
+      "channel_posts_enabled",
+      "private_messages_enabled"
+    ].forEach(id => {
+      document.getElementById(id).disabled =
+        !event.target.checked;
+    });
   };
+
+  if (!settings.all_enabled) {
+    [
+      "likes_enabled",
+      "comments_enabled",
+      "followers_enabled",
+      "channel_posts_enabled",
+      "private_messages_enabled"
+    ].forEach(id => {
+      document.getElementById(id).disabled = true;
+    });
+  }
 
   document.getElementById("saveNotificationSettings").onclick =
     saveNotificationSettings;
 }
 
 async function saveNotificationSettings() {
+  if (!currentUser) return;
+
   const settings = {
     user_id: currentUser.id,
     all_enabled: document.getElementById("all_enabled").checked,
@@ -1267,70 +1303,145 @@ async function saveNotificationSettings() {
     comments_enabled: document.getElementById("comments_enabled").checked,
     followers_enabled: document.getElementById("followers_enabled").checked,
     channel_posts_enabled: document.getElementById("channel_posts_enabled").checked,
+    private_messages_enabled: document.getElementById("private_messages_enabled").checked
   };
 
   const { error } = await sbClient
     .from("notification_settings")
-    .upsert(settings);
+    .upsert(settings, { onConflict: "user_id" });
 
   message(
     document.getElementById("settingsMessage"),
     error ? error.message : "Notification settings saved!"
   );
 }
+
+function getNotificationCategory(notification) {
+  const type = String(notification.type || "").toLowerCase();
+  const text = String(notification.message || "").toLowerCase();
+
+  if (
+    type === "private_message" ||
+    type === "message" ||
+    text.includes("private message") ||
+    text.includes("sent you a message")
+  ) {
+    return "privateMessages";
+  }
+
+  if (type.includes("like") || text.includes("liked")) {
+    return "likes";
+  }
+
+  if (type.includes("comment") || text.includes("commented")) {
+    return "comments";
+  }
+
+  if (type.includes("follow") || text.includes("followed you")) {
+    return "followers";
+  }
+
+  return "channelPosts";
+}
+
 async function loadNotifications() {
   const area = document.getElementById("notificationsList");
   if (!area) return;
 
   if (!currentUser) {
-    area.textContent = "Please log in to see your notifications.";
+    area.innerHTML = "<p>Please log in to see your notifications.</p>";
     return;
   }
 
   const { data, error } = await sbClient
     .from("notifications")
     .select("*")
+    .eq("user_id", currentUser.id)
     .order("created_at", { ascending: false });
 
   if (error) {
-    area.textContent = error.message;
+    area.innerHTML = "<p>" + safe(error.message) + "</p>";
     return;
   }
 
-  if (!data || data.length === 0) {
-    area.textContent = "You have no notifications yet.";
-    return;
-  }
+  const containers = {
+    likes: document.getElementById("likesNotifications"),
+    comments: document.getElementById("commentsNotifications"),
+    followers: document.getElementById("followersNotifications"),
+    channelPosts: document.getElementById("channelPostsNotifications"),
+    privateMessages: document.getElementById("privateMessagesNotifications")
+  };
 
-  area.innerHTML = data.map(notification => `
-    <div class="notification-card">
-      <p>
-        <a href="#" onclick="openNotification('${notification.id}'); return false;">
-          ${safe(notification.message)}
-        </a>
-      </p>
+  const grouped = {
+    likes: [],
+    comments: [],
+    followers: [],
+    channelPosts: [],
+    privateMessages: []
+  };
 
-      <small>${new Date(notification.created_at).toLocaleString()}</small>
+  (data || []).forEach(notification => {
+    const category = getNotificationCategory(notification);
+    grouped[category].push(notification);
+  });
 
-      ${notification.read_at
-        ? "<p>Read</p>"
-        : `<button onclick="markNotificationRead('${notification.id}')">Mark as Read</button>`}
+  Object.keys(grouped).forEach(category => {
+    const container = containers[category];
+    if (!container) return;
 
-      <button onclick="deleteNotification('${notification.id}')">
-        Delete
-      </button>
-    </div>
-  `).join("");
+    const notifications = grouped[category];
+
+    if (notifications.length === 0) {
+      container.innerHTML = "<p>No notifications yet.</p>";
+      return;
+    }
+
+    container.innerHTML = notifications.map(notification => `
+      <div class="notification-card">
+        <p>
+          <a href="#"
+            onclick="openNotification('${notification.id}'); return false;">
+            ${safe(notification.message)}
+          </a>
+        </p>
+
+        <small>
+          ${new Date(notification.created_at).toLocaleString()}
+        </small>
+
+        ${notification.read_at
+          ? "<p>✓ Read</p>"
+          : `<button onclick="markNotificationRead('${notification.id}')">
+               Mark as Read
+             </button>`}
+
+        <button onclick="deleteNotification('${notification.id}')">
+          Delete
+        </button>
+      </div>
+    `).join("");
+  });
+
+  await updateUnreadNotificationCount();
 }
+
 async function markNotificationRead(id) {
+  if (!currentUser) return;
+
   const { error } = await sbClient
     .from("notifications")
     .update({ read_at: new Date().toISOString() })
-    .eq("id", id);
+    .eq("id", id)
+    .eq("user_id", currentUser.id);
 
-  if (error) alert(error.message);
-  else loadNotifications();
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  await loadNotifications();
 }
+
 async function openNotification(notificationId) {
   if (!currentUser) return;
 
@@ -1346,8 +1457,26 @@ async function openNotification(notificationId) {
     return;
   }
 
+  if (!notification.read_at) {
+    await sbClient
+      .from("notifications")
+      .update({ read_at: new Date().toISOString() })
+      .eq("id", notificationId)
+      .eq("user_id", currentUser.id);
+  }
+
+  if (
+    getNotificationCategory(notification) === "privateMessages" &&
+    notification.sender_id
+  ) {
+    location.href =
+      "chat.html?user=" + encodeURIComponent(notification.sender_id);
+    return;
+  }
+
   if (!notification.post_id) {
     alert("This notification is not linked to a post.");
+    await loadNotifications();
     return;
   }
 
@@ -1359,14 +1488,17 @@ async function openNotification(notificationId) {
 
   if (postError || !post) {
     alert("This post may have been deleted.");
+    await loadNotifications();
     return;
   }
 
-  window.location.href =
+  location.href =
     "channel.html?game=" +
     encodeURIComponent(post.game) +
     "#post-" + post.id;
 }
+
+
 // ==========================================
 // START GAMINGWORLD
 // ==========================================
