@@ -2458,7 +2458,13 @@ async function loadChatMessages() {
   }
 
 
-const renderedMessages = await Promise.all(messages.map(async message => {
+const visibleMessages = (messages || []).filter(message =>
+  message.sender_id === currentUser.id
+    ? !message.deleted_for_sender
+    : !message.deleted_for_recipient
+);
+
+const renderedMessages = await Promise.all(visibleMessages.map(async message => {
   let attachmentHTML = "";
 
   if (message.attachment_path) {
@@ -2527,7 +2533,25 @@ area.innerHTML = renderedMessages.join("") || "<p>No messages yet. Say hello!</p
 
   if (readError) console.error(readError);
 }
+async function clearFullChat() {
+  if (!activeChatUser || !currentUser) return;
 
+  if (!confirm("Clear this entire conversation from your account?")) {
+    return;
+  }
+
+  const { error } = await sbClient.rpc("clear_private_chat", {
+    p_other_user_id: activeChatUser
+  });
+
+  if (error) {
+    alert("Could not clear chat: " + error.message);
+    return;
+  }
+
+  await loadChatMessages();
+  alert("Chat cleared successfully!");
+}
 async function sendPrivateMessage(event) {
   event.preventDefault();
 
