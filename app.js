@@ -2349,7 +2349,11 @@ async function loadPrivateChat() {
         : avatarIcon(gamer.avatar)}
       ${safe(gamer.username)}
     </h2>
-
+<div style="text-align:right;margin:10px 0;">
+  <button type="button" onclick="clearFullChat()">
+    🗑️ Clear Full Chat
+  </button>
+</div>
     <div id="chatMessages" style="
       height:550px;
       overflow-y:auto;
