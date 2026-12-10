@@ -2497,34 +2497,22 @@ const renderedMessages = await Promise.all(visibleMessages.map(async message => 
       }
     }
   }
+return `
+  <div class="chat-message-row ${message.sender_id === currentUser.id ? "own" : "other"}">
+    <div class="chat-message-bubble ${message.sender_id === currentUser.id ? "own-bubble" : "other-bubble"}">
+      ${message.content ? safe(message.content) : ""}
+      ${attachmentHTML}
+    </div>
 
-  return `
-    <div style="
-      text-align:${message.sender_id === currentUser.id ? "right" : "left"};
-      margin:12px 0;
-    ">
-      <div style="
-        display:inline-block;
-        max-width:80%;
-        padding:12px 15px;
-        border-radius:14px;
-        background:${message.sender_id === currentUser.id ? "#6545cf" : "#292e50"};
-        color:white;
-        overflow-wrap:anywhere;
-        text-align:left;
-      ">
-        ${message.content ? safe(message.content) : ""}
-        ${attachmentHTML}
-      </div>
-
-      <button
-        type="button"
-        onclick="deletePrivateMessage('${message.id}')"
-        style="margin-top:5px;font-size:12px;padding:4px 10px;"
-      >Delete</button>
-    </div>`; 
+    <button
+      type="button"
+      class="chat-delete-button"
+      title="Delete message"
+      aria-label="Delete message"
+      onclick="deletePrivateMessage('${message.id}')"
+    >🗑</button>
+  </div>`;
 }));
-
 area.innerHTML = renderedMessages.join("") || "<p>No messages yet. Say hello!</p>";
 
 
