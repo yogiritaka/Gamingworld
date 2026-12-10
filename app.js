@@ -2415,16 +2415,23 @@ chatFile.onchange = () => {
     await sbClient.removeChannel(chatSubscription);
   }
 
-  chatSubscription = sbClient
-    .channel("private-chat-" + currentUser.id + "-" + otherUserId)
-    .on("postgres_changes", {
-      event: "*",
-      schema: "public",
-      table: "messages"
-    }, () => {
+chatSubscription = sbClient
+  .channel("private-chat-" + currentUser.id + "-" + otherUserId)
+  .on("postgres_changes", {
+    event: "INSERT",
+    schema: "public",
+    table: "messages"
+  }, (payload) => {
+    const msg = payload.new;
+
+    if (
+      (msg.sender_id === currentUser.id && msg.recipient_id === activeChatUser) ||
+      (msg.sender_id === activeChatUser && msg.recipient_id === currentUser.id)
+    ) {
       loadChatMessages();
-    })
-    .subscribe();
+    }
+  })
+  .subscribe();
 }
 
 async function loadChatMessages() {
