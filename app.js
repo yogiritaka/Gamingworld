@@ -887,6 +887,7 @@ async function renderPost(post, commentsData = null, reactionsData = null) {
 }
 
 
+
 async function reactToPost(postId, reaction) {
   if (!currentUser) {
     alert("Please log in first.");
@@ -896,21 +897,31 @@ async function reactToPost(postId, reaction) {
   const buttons = document.querySelectorAll(
     `#reactions-${postId} button`
   );
-
   buttons.forEach(button => button.disabled = true);
 
+  // Get the post owner.
+  const { data: post, error: postError } = await sbClient
+    .from("posts")
+    .select("user_id, username")
+    .eq("id", postId)
+    .single();
+
+  if (postError || !post) {
+    alert("Could not find this post.");
+    buttons.forEach(button => button.disabled = false);
+    return;
+  }
+
+  // Save the reaction.
   const { error } = await sbClient
     .from("post_reactions")
-    .upsert(
-      {
-        post_id: postId,
-        user_id: currentUser.id,
-        reaction: reaction
-      },
-      {
-        onConflict: "post_id,user_id"
-      }
-    );
+    .upsert({
+      post_id: postId,
+      user_id: currentUser.id,
+      reaction: reaction
+    }, {
+      onConflict: "post_id,user_id"
+    });
 
   if (error) {
     alert(error.message);
@@ -918,46 +929,31 @@ async function reactToPost(postId, reaction) {
     return;
   }
 
-  // Refresh only the selected post's reaction buttons.
-  const { data: reactions, error: fetchError } = await sbClient
-    .from("post_reactions")
-    .select("reaction, user_id")
-    .eq("post_id", postId);
+  // Notify the post owner, but not when reacting to your own post.
+  if (post.user_id !== currentUser.id) {
+    const username = currentProfile?.username || "A gamer";
+    const isLike = reaction === "like";
 
-  if (fetchError) {
-    console.error(fetchError.message);
-    buttons.forEach(button => button.disabled = false);
-    return;
+    const { error: notificationError } = await sbClient
+      .from("notifications")
+      .insert({
+        user_id: post.user_id,
+        sender_id: currentUser.id,
+        post_id: postId,
+        type: isLike ? "like" : "dislike",
+        message: isLike
+          ? `${username} liked your post.`
+          : `${username} disliked your post.`
+      });
+
+    if (notificationError) {
+      console.error("Reaction notification error:", notificationError);
+    }
   }
 
-  const likeCount = reactions.filter(r => r.reaction === "like").length;
-  const dislikeCount = reactions.filter(r => r.reaction === "dislike").length;
-
-  const myReaction = reactions.find(
-    r => r.user_id === currentUser.id
-  )?.reaction;
-
-  const container = document.getElementById(`reactions-${postId}`);
-
-  if (container) {
-    container.innerHTML = `
-      <button
-        onclick="reactToPost('${postId}', 'like')"
-        style="${myReaction === 'like' ? 'background:#276b45;' : ''}"
-      >
-        ❤️ ${likeCount}
-      </button>
-
-      <button
-        onclick="reactToPost('${postId}', 'dislike')"
-        style="${myReaction === 'dislike' ? 'background:#853b45;' : ''}"
-      >
-        👎 ${dislikeCount}
-      </button>
-    `;
-  }
+  await loadChannelFeed();
+  await loadPosts();
 }
-
 
 async function addComment(postId) {
   const input = document.getElementById("comment-" + postId);
