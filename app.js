@@ -1121,19 +1121,16 @@ async function loadCommunityGamers() {
   for (const gamer of profiles) {
     if (currentUser && gamer.id === currentUser.id) continue;
 
-    const { data: counts, error: countError } = await sbClient.rpc(
+    const { data: counts } = await sbClient.rpc(
       "get_follow_counts",
       { target_user_id: gamer.id }
     );
-
-    if (countError) {
-      console.error("Follower count error:", countError);
-    }
 
     const followerCount = counts?.[0]?.followers_count ?? 0;
     const followingCount = counts?.[0]?.following_count ?? 0;
 
     let following = false;
+    let blocked = false;
 
     if (currentUser) {
       const { data: existing } = await sbClient
@@ -1144,6 +1141,15 @@ async function loadCommunityGamers() {
         .maybeSingle();
 
       following = !!existing;
+
+      const { data: blockRecord } = await sbClient
+        .from("user_blocks")
+        .select("blocker_id")
+        .eq("blocker_id", currentUser.id)
+        .eq("blocked_id", gamer.id)
+        .maybeSingle();
+
+      blocked = !!blockRecord;
     }
 
     html += `
@@ -1163,7 +1169,11 @@ async function loadCommunityGamers() {
           <button onclick="event.stopPropagation(); toggleFollow('${gamer.id}', ${following})">
             ${following ? "Unfollow" : "Follow"}
           </button>
-        ` : `<p>Log in to follow gamers.</p>`}
+
+          <button onclick="event.stopPropagation(); toggleBlock('${gamer.id}', ${blocked})">
+            ${blocked ? "Unblock" : "Block"}
+          </button>
+        ` : `<p>Log in to follow or block gamers.</p>`}
       </div>
     `;
   }
@@ -1198,7 +1208,33 @@ async function toggleFollow(gamerId, following) {
 
   loadCommunityGamers();
 }
+async function toggleBlock(gamerId, blocked) {
+  if (!currentUser) return;
 
+  let result;
+
+  if (blocked) {
+    result = await sbClient
+      .from("user_blocks")
+      .delete()
+      .eq("blocker_id", currentUser.id)
+      .eq("blocked_id", gamerId);
+  } else {
+    result = await sbClient
+      .from("user_blocks")
+      .insert({
+        blocker_id: currentUser.id,
+        blocked_id: gamerId
+      });
+  }
+
+  if (result.error) {
+    alert(result.error.message);
+    return;
+  }
+
+  loadCommunityGamers();
+}
 window.toggleGamerProfileFollow = async function(gamerId, following) {
   if (!currentUser) {
     alert("Please log in to follow gamers.");
