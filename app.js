@@ -106,12 +106,33 @@ async function renderAuthentication() {
 
     <button id="loginButton">Login</button>
     <button id="signupButton" class="secondary">Create Account</button>
-
+    <button id="forgotPasswordButton" type="button">Forgot Password?</button>
     <p id="authMessage"></p>
   `;
 
   document.getElementById("loginButton").onclick = login;
   document.getElementById("signupButton").onclick = signup;
+  document.getElementById("forgotPasswordButton").onclick = forgotPassword;
+}
+
+async function forgotPassword() {
+  const email = document.getElementById("authEmail").value.trim();
+  const output = document.getElementById("authMessage");
+
+  if (!email) {
+    message(output, "Please enter your email address first.");
+    return;
+  }
+
+  const { error } = await sbClient.auth.resetPasswordForEmail(email, {
+    redirectTo: SITE_URL + "reset-password.html"
+  });
+
+  if (error) {
+    message(output, error.message);
+  } else {
+    message(output, "Password reset email sent! Check your Gmail inbox and Spam folder.");
+  }
 }
 
 async function login() {
@@ -137,17 +158,25 @@ async function login() {
   location.reload();
 }
 
+
 async function signup() {
   const email = document.getElementById("authEmail").value.trim();
   const password = document.getElementById("authPassword").value;
   const output = document.getElementById("authMessage");
 
   if (!email || !password) {
-    message(output, "Enter your email and password.");
+    message(output, "Please enter your email and password.");
     return;
   }
 
-  const { error } = await sbClient.auth.signUp({
+  if (password.length < 6) {
+    message(output, "Password must be at least 6 characters.");
+    return;
+  }
+
+  message(output, "Creating your GamingWorld account...");
+
+  const { data, error } = await sbClient.auth.signUp({
     email,
     password,
     options: {
@@ -157,8 +186,26 @@ async function signup() {
 
   if (error) {
     message(output, error.message);
+    return;
+  }
+
+  if (data.user && !data.session) {
+    output.innerHTML = `
+      <div style="background:#202b42;padding:18px;border-radius:12px;margin-top:15px;color:white;">
+        <h3>📧 Check your email!</h3>
+        <p>Your GamingWorld account has been created.</p>
+        <p>We sent a verification email to:</p>
+        <strong>${safe(email)}</strong>
+        <p>Follow these steps:</p>
+        <p>1. Open your Gmail inbox.</p>
+        <p>2. Find the GamingWorld verification email.</p>
+        <p>3. Click the Verify Email link.</p>
+        <p>4. Return to GamingWorld and log in.</p>
+        <p>Don't see it? Check your Spam folder.</p>
+      </div>
+    `;
   } else {
-    message(output, "Check your email to confirm your account.");
+    message(output, "Your account was created successfully!");
   }
 }
 
