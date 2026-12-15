@@ -2732,3 +2732,59 @@ if (document.getElementById("chatArea")) {
     loadPrivateChat();
   });
 }
+
+async function loadAdminUsers() {
+  const area = document.getElementById("adminUsers");
+  if (!area) return;
+
+  const { data: isAdmin, error: adminError } =
+    await sbClient.rpc("is_gamingworld_admin");
+
+  if (adminError || !isAdmin) {
+    area.textContent = "Access denied. Admins only.";
+    return;
+  }
+
+  const { data: users, error } =
+    await sbClient.rpc("admin_list_users");
+
+  if (error) {
+    area.textContent = error.message;
+    return;
+  }
+
+  if (!users || users.length === 0) {
+    area.textContent = "No users found.";
+    return;
+  }
+
+  area.innerHTML = users.map(user => `
+    <div class="gamer-card">
+      <h3>${escapeHTML(user.username || "Gamer")}</h3>
+      <p>Game: ${escapeHTML(user.favorite_game || "Not selected")}</p>
+      <p>Status: ${user.is_banned ? "Banned" : "Active"}</p>
+      <button onclick="adminToggleBan('${user.user_id}', ${!user.is_banned})">
+        ${user.is_banned ? "Unban Player" : "Ban Player"}
+      </button>
+    </div>
+  `).join("");
+}
+
+async function adminToggleBan(userId, banStatus) {
+  const action = banStatus ? "ban" : "unban";
+
+  if (!confirm(`Are you sure you want to ${action} this player?`)) return;
+
+  const { error } = await sbClient.rpc("admin_set_user_ban", {
+    target_user: userId,
+    ban_status: banStatus
+  });
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  alert(`Player ${action}ned successfully.`);
+  loadAdminUsers();
+}
