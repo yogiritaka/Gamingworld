@@ -9,25 +9,82 @@
 </head>
 <body>
 
-  <header class="site-header">
-    <h1>🎮 GamingWorld Admin</h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="channels.html">Channels</a>
-      <a href="community.html">Community</a>
-    </nav>
-  </header>
+<header class="site-header">
+  <h1>🎮 GamingWorld Admin</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="channels.html">Channels</a>
+    <a href="community.html">Community</a>
+  </nav>
+</header>
 
-  <main class="container">
+<main class="container">
+  <h2>Admin Dashboard 🛡️</h2>
+  <p>Manage your GamingWorld community.</p>
+
+  <div class="admin-menu">
+    <button onclick="showAdminSection('requests')">Channel Requests</button>
+    <button onclick="showAdminSection('users')">User Management</button>
+    <button onclick="showAdminSection('moderation')">Post & Comment Moderation</button>
+    <button onclick="showAdminSection('reports')">Player Reports</button>
+    <button onclick="showAdminSection('announcements')">Announcements</button>
+    <button onclick="showAdminSection('stats')">Website Statistics</button>
+    <button onclick="showAdminSection('moderators')">Moderators</button>
+  </div>
+
+  <section id="requests" class="admin-section">
     <h2>Channel Requests</h2>
     <p>Review player requests and approve or reject them.</p>
+    <div id="adminRequests">Loading requests...</div>
+  </section>
 
-    <div id="adminRequests">
-      <p>Loading requests...</p>
-    </div>
-  </main>
+  <section id="users" class="admin-section" hidden>
+    <h2>👥 User Management</h2>
+    <div id="adminUsers">Loading users...</div>
+  </section>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js"></script>
+  <section id="moderation" class="admin-section" hidden>
+    <h2>🛡️ Post & Comment Moderation</h2>
+    <div id="adminModeration">Coming next...</div>
+  </section>
+
+  <section id="reports" class="admin-section" hidden>
+    <h2>🚨 Player Reports</h2>
+    <div id="adminReports">Coming next...</div>
+  </section>
+
+  <section id="announcements" class="admin-section" hidden>
+    <h2>📢 Announcements</h2>
+    <div id="adminAnnouncements">Coming next...</div>
+  </section>
+
+  <section id="stats" class="admin-section" hidden>
+    <h2>📊 Website Statistics</h2>
+    <div id="adminStats">Coming next...</div>
+  </section>
+
+  <section id="moderators" class="admin-section" hidden>
+    <h2>⭐ Moderator Management</h2>
+    <div id="adminModerators">Coming next...</div>
+  </section>
+</main>
+
+<script>
+function showAdminSection(sectionId) {
+  document.querySelectorAll(".admin-section").forEach(section => {
+    section.hidden = true;
+  });
+
+  document.getElementById(sectionId).hidden = false;
+
+  if (sectionId === "users" && typeof loadAdminUsers === "function") {
+    loadAdminUsers();
+  }
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+
 </body>
 </html>
