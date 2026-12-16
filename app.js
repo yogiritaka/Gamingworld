@@ -1001,7 +1001,7 @@ async function renderPost(post, commentsData = null, reactionsData = null) {
   return `
     <div class="post-card" id="post-${post.id}">
       <h3>${safe(post.username)}</h3>
-      <p>🎮 ${safe(post.game)}</p>
+      ${post.game ? `<p>🎮 ${safe(post.game)}</p>` : ""}
       <p>${safe(post.message)}</p>
 
       ${post.image_url ? `
