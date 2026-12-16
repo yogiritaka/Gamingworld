@@ -412,6 +412,22 @@ async function saveProfile() {
     message(output, "Please enter a gamer name.");
     return;
   }
+  const { data: existingUser, error: checkError } = await sbClient
+  .from("profiles")
+  .select("id")
+  .ilike("username", username)
+  .neq("id", currentUser.id)
+  .maybeSingle();
+
+if (checkError) {
+  message(output, checkError.message);
+  return;
+}
+
+if (existingUser) {
+  message(output, "Username already taken. Please choose another.");
+  return;
+}
 let avatarUrl = currentProfile?.avatar_url || null;
 
 if (pictureFile) {
