@@ -2788,3 +2788,87 @@ async function adminToggleBan(userId, banStatus) {
   alert(`Player ${action}ned successfully.`);
   loadAdminUsers();
 }
+async function loadAdminAnnouncements() {
+  const area = document.getElementById("adminAnnouncements");
+  if (!area) return;
+
+  const { data: isAdmin, error: adminError } =
+    await sbClient.rpc("is_gamingworld_admin");
+
+  if (adminError || !isAdmin) {
+    area.textContent = "Access denied. Admins only.";
+    return;
+  }
+
+  area.innerHTML = `
+    <h3>📢 Publish Announcement</h3>
+    <input id="announcementTitle" placeholder="Announcement title">
+    <textarea id="announcementMessage" placeholder="Write your announcement"></textarea>
+    <button onclick="publishAnnouncement()">Publish</button>
+    <hr>
+    <h3>Published Announcements</h3>
+    <div id="announcementList">Loading...</div>
+  `;
+
+  const { data, error } = await sbClient
+    .from("announcements")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  const list = document.getElementById("announcementList");
+
+  if (error) {
+    list.textContent = error.message;
+    return;
+  }
+
+  list.innerHTML = data.length
+    ? data.map(a => `
+        <div class="gamer-card">
+          <h3>${safe(a.title)}</h3>
+          <p>${safe(a.message)}</p>
+          <button onclick="deleteAnnouncement(${a.id})">Delete</button>
+        </div>
+      `).join("")
+    : "No announcements yet.";
+}
+
+async function publishAnnouncement() {
+  const title = document.getElementById("announcementTitle").value.trim();
+  const messageText = document.getElementById("announcementMessage").value.trim();
+
+  if (!title || !messageText) {
+    alert("Enter a title and message.");
+    return;
+  }
+
+  const { error } = await sbClient.from("announcements").insert({
+    title,
+    message: messageText,
+    created_by: currentUser.id
+  });
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  alert("Announcement published!");
+  loadAdminAnnouncements();
+}
+
+async function deleteAnnouncement(id) {
+  if (!confirm("Delete this announcement?")) return;
+
+  const { error } = await sbClient
+    .from("announcements")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  loadAdminAnnouncements();
+}
