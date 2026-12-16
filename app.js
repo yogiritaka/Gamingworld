@@ -3114,3 +3114,61 @@ async function removeModerator(userId) {
   alert("Moderator removed.");
   loadAdminModerators();
 }
+async function loadAdminModeration() {
+  const area = document.getElementById("adminModeration");
+  if (!area) return;
+
+  const { data, error } = await sbClient.rpc("admin_get_moderation");
+
+  if (error) {
+    area.textContent = error.message;
+    return;
+  }
+
+  area.innerHTML = `
+    <h3>📰 Community Posts (${data.posts.length})</h3>
+    ${data.posts.map(p => `
+      <div class="gamer-card">
+        <h3>${safe(p.username || "Gamer")}</h3>
+        <p>${safe(p.message || "")}</p>
+        <p>Game: ${safe(p.game || "Not selected")}</p>
+        <button onclick="adminDeletePost(${p.id})">Delete Post</button>
+      </div>
+    `).join("")}
+
+    <h3>💬 Comments (${data.comments.length})</h3>
+    ${data.comments.map(c => `
+      <div class="gamer-card">
+        <h3>${safe(c.username || "Gamer")}</h3>
+        <p>${safe(c.message || "")}</p>
+        <button onclick="adminDeleteComment(${c.id})">Delete Comment</button>
+      </div>
+    `).join("")}
+  `;
+}
+
+async function adminDeletePost(id) {
+  if (!confirm("Delete this post and its comments?")) return;
+
+  const { error } = await sbClient.rpc("admin_delete_post", {
+    target_post: id
+  });
+
+  if (error) return alert(error.message);
+
+  alert("Post deleted.");
+  loadAdminModeration();
+}
+
+async function adminDeleteComment(id) {
+  if (!confirm("Delete this comment?")) return;
+
+  const { error } = await sbClient.rpc("admin_delete_comment", {
+    target_comment: id
+  });
+
+  if (error) return alert(error.message);
+
+  alert("Comment deleted.");
+  loadAdminModeration();
+}
