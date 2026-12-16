@@ -3042,3 +3042,75 @@ async function loadAdminStats() {
     </div>
   `;
 }
+async function loadAdminModerators() {
+  const area = document.getElementById("adminModerators");
+  if (!area) return;
+
+  const { data: isAdmin } = await sbClient.rpc("is_gamingworld_admin");
+
+  if (!isAdmin) {
+    area.textContent = "Access denied. Admins only.";
+    return;
+  }
+
+  const { data: moderators, error } = await sbClient
+    .from("gamingworld_moderators")
+    .select("user_id, created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    area.textContent = error.message;
+    return;
+  }
+
+  const ids = moderators.map(m => m.user_id);
+  const { data: profiles } = ids.length
+    ? await sbClient.from("profiles").select("id, username").in("id", ids)
+    : { data: [] };
+
+  const names = Object.fromEntries(
+    (profiles || []).map(p => [p.id, p.username])
+  );
+
+  area.innerHTML = `
+    <h3>Appoint a Moderator</h3>
+    <input id="moderatorUserId" placeholder="Enter player's user ID">
+    <button onclick="setModerator()">Appoint</button>
+    <h3>Current Moderators</h3>
+    ${moderators.length ? moderators.map(m => `
+      <div class="gamer-card">
+        <p>${safe(names[m.user_id] || "Unknown Gamer")}</p>
+        <button onclick="removeModerator('${m.user_id}')">Remove Moderator</button>
+      </div>
+    `).join("") : "No moderators yet."}
+  `;
+}
+
+async function setModerator() {
+  const userId = document.getElementById("moderatorUserId").value.trim();
+  if (!userId) return alert("Enter the player's user ID.");
+
+  const { error } = await sbClient.rpc("admin_set_moderator", {
+    target_user: userId,
+    make_moderator: true
+  });
+
+  if (error) return alert(error.message);
+
+  alert("Moderator appointed!");
+  loadAdminModerators();
+}
+
+async function removeModerator(userId) {
+  if (!confirm("Remove this moderator?")) return;
+
+  const { error } = await sbClient.rpc("admin_set_moderator", {
+    target_user: userId,
+    make_moderator: false
+  });
+
+  if (error) return alert(error.message);
+
+  alert("Moderator removed.");
+  loadAdminModerators();
+}
