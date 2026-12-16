@@ -2379,6 +2379,11 @@ ${currentUser && currentUser.id !== gamer.id ? `
 <button onclick="openPrivateChat('${gamer.id}')">
   💬 Message
 </button>
+${currentUser && currentUser.id !== gamer.id ? `
+  <button onclick="reportPlayer('${gamer.id}')">
+    🚩 Report Player
+  </button>
+` : ""}
       <h3>About Me</h3>
       <p>${safe(gamer.bio || "This gamer hasn't added a bio yet.")}</p>
     </div>
