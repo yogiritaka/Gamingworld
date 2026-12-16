@@ -710,7 +710,22 @@ async function loadPosts() {
   if (!feed) return;
 
   let html = "";
+const { data: announcements } = await sbClient
+  .from("announcements")
+  .select("id, title, message, created_at")
+  .order("created_at", { ascending: false });
 
+if (announcements && announcements.length > 0) {
+  html += `<div class="post-card">
+    <h2>📢 GamingWorld Announcements</h2>
+    ${announcements.map(a => `
+      <div>
+        <h3>${safe(a.title)}</h3>
+        <p>${safe(a.message)}</p>
+      </div>
+    `).join("")}
+  </div>`;
+}
   if (currentUser) {
     html += `
       <div class="post-card">
