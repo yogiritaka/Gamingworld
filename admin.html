@@ -80,6 +80,9 @@ function showAdminSection(sectionId) {
   if (sectionId === "users" && typeof loadAdminUsers === "function") {
     loadAdminUsers();
   }
+  if (sectionId === "announcements") {
+  loadAdminAnnouncements();
+}
 }
 </script>
 
