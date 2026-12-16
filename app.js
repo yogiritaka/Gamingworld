@@ -2887,3 +2887,51 @@ async function deleteAnnouncement(id) {
 
   loadAdminAnnouncements();
 }
+async function loadAdminReports() {
+  const area = document.getElementById("adminReports");
+  if (!area) return;
+
+  const { data: isAdmin } = await sbClient.rpc("is_gamingworld_admin");
+
+  if (!isAdmin) {
+    area.textContent = "Access denied. Admins only.";
+    return;
+  }
+
+  const { data, error } = await sbClient
+    .from("player_reports")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    area.textContent = error.message;
+    return;
+  }
+
+  area.innerHTML = data.length
+    ? data.map(r => `
+        <div class="gamer-card">
+          <h3>Report #${r.id}</h3>
+          <p>Reason: ${safe(r.reason)}</p>
+          <p>Details: ${safe(r.details || "None")}</p>
+          <p>Status: ${safe(r.status)}</p>
+          <button onclick="updateReportStatus(${r.id}, 'reviewed')">Mark Reviewed</button>
+          <button onclick="updateReportStatus(${r.id}, 'resolved')">Resolve</button>
+        </div>
+      `).join("")
+    : "No reports yet.";
+}
+
+async function updateReportStatus(id, status) {
+  const { error } = await sbClient
+    .from("player_reports")
+    .update({ status })
+    .eq("id", id);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  loadAdminReports();
+}
