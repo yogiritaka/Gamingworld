@@ -3004,3 +3004,41 @@ async function reportPlayer(gamerId) {
 
   alert("Report submitted successfully. Thank you.");
 }
+async function loadAdminStats() {
+  const area = document.getElementById("adminStats");
+  if (!area) return;
+
+  const { data, error } = await sbClient.rpc("admin_get_statistics");
+
+  if (error) {
+    area.textContent = error.message;
+    return;
+  }
+
+  area.innerHTML = `
+    <div class="gamer-card">
+      <h3>🎮 Registered Gamers</h3>
+      <h2>${data.gamers}</h2>
+    </div>
+    <div class="gamer-card">
+      <h3>📰 Total Posts</h3>
+      <h2>${data.posts}</h2>
+    </div>
+    <div class="gamer-card">
+      <h3>💬 Total Comments</h3>
+      <h2>${data.comments}</h2>
+    </div>
+    <div class="gamer-card">
+      <h3>🚩 Total Reports</h3>
+      <h2>${data.reports}</h2>
+    </div>
+    <div class="gamer-card">
+      <h3>🚫 Banned Players</h3>
+      <h2>${data.banned}</h2>
+    </div>
+    <div class="gamer-card">
+      <h3>📢 Announcements</h3>
+      <h2>${data.announcements}</h2>
+    </div>
+  `;
+}
