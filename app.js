@@ -745,13 +745,23 @@ if (announcements && announcements.length > 0) {
   if (currentUser) {
     html += `
       <div class="post-card">
-        <h3>Create a Post</h3>
+        <h3>🎮 Create a Community Post</h3>
 
         <select id="postGame">
           ${games.map(g => `<option value="${g}">${safe(g)}</option>`).join("")}
         </select>
 
-        <textarea id="postMessage" placeholder="Share your gaming moment..."></textarea>
+        <textarea id="postMessage" maxlength="5000"
+          placeholder="Share your gaming moment, tips, clips, or news..."></textarea>
+
+        <label for="postAttachment">📎 Add one photo, MP4 video, or PDF guide</label>
+        <input id="postAttachment" type="file"
+          accept="image/jpeg,image/png,image/webp,video/mp4,application/pdf">
+
+        <small>Photo: up to 5 MB · MP4 video: up to 100 MB · PDF: up to 10 MB</small>
+
+        <label for="postLink">🔗 Or share a website / YouTube / Twitch link</label>
+        <input id="postLink" type="url" placeholder="https://...">
 
         <button id="publishPostButton">Publish Post</button>
         <p id="postMessageStatus"></p>
@@ -827,32 +837,120 @@ if (announcements && announcements.length > 0) {
 }
 
 async function createPost() {
-  const game = document.getElementById("postGame").value;
-  const content = document.getElementById("postMessage").value.trim();
-  const output = document.getElementById("postMessageStatus");
-
-  if (!content) {
-    message(output, "Write something first.");
+  if (!currentUser) {
+    alert("Please log in first.");
     return;
   }
 
-  const username = currentProfile?.username || currentUser.email;
+  const game = document.getElementById("postGame")?.value;
+  const content = document.getElementById("postMessage")?.value.trim() || "";
+  const file = document.getElementById("postAttachment")?.files?.[0] || null;
+  const linkInput = document.getElementById("postLink");
+  const rawLink = linkInput?.value.trim() || "";
+  const output = document.getElementById("postMessageStatus");
+
+  if (!content && !file && !rawLink) {
+    message(output, "Write something or add an attachment/link first.");
+    return;
+  }
+
+  if (file && rawLink) {
+    message(output, "Please add either one file or one link, not both.");
+    return;
+  }
+
+  let linkUrl = null;
+  if (rawLink) {
+    try {
+      const parsed = new URL(rawLink);
+      if (!["http:", "https:"].includes(parsed.protocol)) throw new Error();
+      linkUrl = parsed.href;
+    } catch {
+      message(output, "Enter a valid website link beginning with https://");
+      return;
+    }
+  }
+
+  let imageUrl = null;
+  let videoUrl = null;
+  let docUrl = null;
+  let docName = null;
+
+  if (file) {
+    let bucket = "";
+    let maxSize = 0;
+
+    if (["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      bucket = "post-images";
+      maxSize = 5 * 1024 * 1024;
+    } else if (file.type === "video/mp4") {
+      bucket = "post-videos";
+      maxSize = 100 * 1024 * 1024;
+    } else if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) {
+      bucket = "post-files";
+      maxSize = 10 * 1024 * 1024;
+    } else {
+      message(output, "Choose a JPG, PNG, WEBP image, MP4 video, or PDF file.");
+      return;
+    }
+
+    if (file.size > maxSize) {
+      message(output, `This file is too large. Maximum size: ${Math.round(maxSize / 1024 / 1024)} MB.`);
+      return;
+    }
+
+    const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const fileName = `${currentUser.id}/${Date.now()}-${cleanName}`;
+
+    message(output, "Uploading your attachment...");
+    const { error: uploadError } = await sbClient.storage
+      .from(bucket)
+      .upload(fileName, file, { contentType: file.type, upsert: false });
+
+    if (uploadError) {
+      message(output, "Upload failed: " + uploadError.message);
+      return;
+    }
+
+    const { data: publicData } = sbClient.storage
+      .from(bucket)
+      .getPublicUrl(fileName);
+
+    if (bucket === "post-images") imageUrl = publicData.publicUrl;
+    if (bucket === "post-videos") videoUrl = publicData.publicUrl;
+    if (bucket === "post-files") {
+      docUrl = publicData.publicUrl;
+      docName = file.name;
+    }
+  }
+
+  message(output, "Publishing your post...");
 
   const { error } = await sbClient
     .from("posts")
     .insert({
       user_id: currentUser.id,
-      username,
+      username: currentProfile?.username || currentUser.email,
       game,
-      message: content
+      message: content,
+      image_url: imageUrl,
+      video_url: videoUrl,
+      doc_url: docUrl,
+      doc_name: docName,
+      link_url: linkUrl
     });
 
   if (error) {
-    message(output, error.message);
+    message(output, "Could not publish post: " + error.message);
     return;
   }
 
-  loadPosts();
+  document.getElementById("postMessage").value = "";
+  document.getElementById("postAttachment").value = "";
+  document.getElementById("postLink").value = "";
+
+  message(output, "Your post was published!");
+  await loadPosts();
 }
 
 
@@ -912,7 +1010,7 @@ async function renderPost(post, commentsData = null, reactionsData = null) {
 
       ${post.image_url ? `
         <img
-          src="${post.image_url}"
+          src="${safe(post.image_url)}"
           alt="Gaming screenshot"
           class="channel-post-image"
           style="width:100%; max-width:500px; height:auto; border-radius:12px; margin:12px 0;"
@@ -926,9 +1024,22 @@ async function renderPost(post, commentsData = null, reactionsData = null) {
           playsinline
           style="width:100%; max-width:500px; border-radius:12px; margin:12px 0;"
         >
-          <source src="${post.video_url}" type="video/mp4">
+          <source src="${safe(post.video_url)}" type="video/mp4">
           Your browser does not support video playback.
         </video>
+      ` : ""}
+
+      ${post.doc_url ? `
+        <div class="post-attachment" style="margin:12px 0;padding:12px;border:1px solid #526da8;border-radius:10px;">
+          📄 <strong>${safe(post.doc_name || "PDF guide")}</strong>
+          <a href="${safe(post.doc_url)}" target="_blank" rel="noopener noreferrer">Open PDF</a>
+        </div>
+      ` : ""}
+
+      ${post.link_url ? `
+        <p class="post-shared-link" style="margin:12px 0;">
+          🔗 <a href="${safe(post.link_url)}" target="_blank" rel="noopener noreferrer">${safe(post.link_url)}</a>
+        </p>
       ` : ""}
 
       <div class="post-reactions" id="reactions-${post.id}">
@@ -3143,6 +3254,8 @@ async function loadAdminModeration() {
         <source src="${safe(p.video_url)}" type="video/mp4">
         </video>
           ` : ""}
+       ${p.doc_url ? `<p>📄 <a href="${safe(p.doc_url)}" target="_blank" rel="noopener noreferrer">${safe(p.doc_name || "PDF guide")}</a></p>` : ""}
+       ${p.link_url ? `<p>🔗 <a href="${safe(p.link_url)}" target="_blank" rel="noopener noreferrer">${safe(p.link_url)}</a></p>` : ""}
         <button onclick="adminDeletePost(${p.id})">Delete Post</button>
       </div>
     `).join("")}
