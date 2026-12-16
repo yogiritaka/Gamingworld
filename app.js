@@ -2903,7 +2903,7 @@ async function loadAdminReports() {
     return;
   }
 
-  const { data, error } = await sbClient
+  const { data: reports, error } = await sbClient
     .from("player_reports")
     .select("*")
     .order("created_at", { ascending: false });
@@ -2913,18 +2913,36 @@ async function loadAdminReports() {
     return;
   }
 
-  area.innerHTML = data.length
-    ? data.map(r => `
-        <div class="gamer-card">
-          <h3>Report #${r.id}</h3>
-          <p>Reason: ${safe(r.reason)}</p>
-          <p>Details: ${safe(r.details || "None")}</p>
-          <p>Status: ${safe(r.status)}</p>
-          <button onclick="updateReportStatus(${r.id}, 'reviewed')">Mark Reviewed</button>
-          <button onclick="updateReportStatus(${r.id}, 'resolved')">Resolve</button>
-        </div>
-      `).join("")
-    : "No reports yet.";
+  if (!reports.length) {
+    area.textContent = "No reports yet.";
+    return;
+  }
+
+  const userIds = [...new Set(
+    reports.flatMap(r => [r.reporter_id, r.reported_user_id]).filter(Boolean)
+  )];
+
+  const { data: profiles } = await sbClient
+    .from("profiles")
+    .select("id, username")
+    .in("id", userIds);
+
+  const names = Object.fromEntries(
+    (profiles || []).map(p => [p.id, p.username])
+  );
+
+  area.innerHTML = reports.map(r => `
+    <div class="gamer-card">
+      <h3>Report #${r.id}</h3>
+      <p>Reported by: ${safe(names[r.reporter_id] || "Unknown")}</p>
+      <p>Reported player: ${safe(names[r.reported_user_id] || "Unknown")}</p>
+      <p>Reason: ${safe(r.reason)}</p>
+      <p>Details: ${safe(r.details || "None")}</p>
+      <p>Status: ${safe(r.status)}</p>
+      <button onclick="updateReportStatus(${r.id}, 'reviewed')">Mark Reviewed</button>
+      <button onclick="updateReportStatus(${r.id}, 'resolved')">Resolve</button>
+    </div>
+  `).join("");
 }
 
 async function updateReportStatus(id, status) {
