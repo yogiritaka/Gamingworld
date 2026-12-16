@@ -3130,8 +3130,19 @@ async function loadAdminModeration() {
     ${data.posts.map(p => `
       <div class="gamer-card">
         <h3>${safe(p.username || "Gamer")}</h3>
-        <p>${safe(p.message || "")}</p>
-        <p>Game: ${safe(p.game || "Not selected")}</p>
+      <p>${safe(p.message || "")}</p>
+      <p>Game: ${safe(p.game || "Not selected")}</p>
+
+       ${p.image_url ? `
+         <img src="${safe(p.image_url)}"
+            style="max-width:300px;width:100%;border-radius:10px;">
+        ` : ""}
+
+       ${p.video_url ? `
+       <video controls style="max-width:300px;width:100%;border-radius:10px;">
+        <source src="${safe(p.video_url)}" type="video/mp4">
+        </video>
+          ` : ""}
         <button onclick="adminDeletePost(${p.id})">Delete Post</button>
       </div>
     `).join("")}
