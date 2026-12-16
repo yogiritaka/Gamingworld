@@ -747,11 +747,7 @@ if (announcements && announcements.length > 0) {
       <div class="post-card">
         <h3>🎮 Create a Community Post</h3>
 
-        <select id="postGame">
-          ${games.map(g => `<option value="${g}">${safe(g)}</option>`).join("")}
-        </select>
-
-        <textarea id="postMessage" maxlength="5000"
+       <textarea id="postMessage" maxlength="5000"
           placeholder="Share your gaming moment, tips, clips, or news..."></textarea>
 
         <label for="postAttachment">📎 Add one photo, MP4 video, or PDF guide</label>
@@ -842,7 +838,7 @@ async function createPost() {
     return;
   }
 
-  const game = document.getElementById("postGame")?.value;
+  const game = null;
   const content = document.getElementById("postMessage")?.value.trim() || "";
   const file = document.getElementById("postAttachment")?.files?.[0] || null;
   const linkInput = document.getElementById("postLink");
