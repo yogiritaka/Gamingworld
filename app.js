@@ -2940,3 +2940,33 @@ async function updateReportStatus(id, status) {
 
   loadAdminReports();
 }
+async function reportPlayer(gamerId) {
+  if (!currentUser) {
+    alert("Please log in first.");
+    return;
+  }
+
+  const reason = prompt(
+    "Why are you reporting this player?\n\n1. Harassment\n2. Abuse\n3. Spam\n4. Inappropriate behaviour\n5. Other"
+  );
+
+  if (!reason) return;
+
+  const details = prompt("Add more details (optional):") || "";
+
+  const { error } = await sbClient
+    .from("player_reports")
+    .insert({
+      reporter_id: currentUser.id,
+      reported_user_id: gamerId,
+      reason,
+      details
+    });
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  alert("Report submitted successfully. Thank you.");
+}
