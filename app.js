@@ -45,6 +45,44 @@ function message(element, text) {
   if (element) element.textContent = text;
 }
 
+// Attachment helpers: preserve the original display name while using a safe storage name.
+function safeStorageFilename(name) {
+  const cleaned = String(name || "attachment")
+    .normalize("NFKD")
+    .replace(/[^a-zA-Z0-9._-]+/g, "_")
+    .replace(/^\.+|\.+$/g, "")
+    .slice(-120);
+  return cleaned || "attachment";
+}
+
+function setupAttachmentPicker(inputId, previewId, maxBytes, allowedMessage) {
+  const input = document.getElementById(inputId);
+  const preview = document.getElementById(previewId);
+  if (!input || !preview || input.dataset.gwPickerReady) return;
+  input.dataset.gwPickerReady = "1";
+  input.addEventListener("change", () => {
+    const file = input.files?.[0];
+    preview.replaceChildren();
+    if (!file) return;
+    if (file.size > maxBytes) {
+      alert(`File is too large. Maximum size: ${Math.round(maxBytes / 1024 / 1024)} MB.`);
+      input.value = "";
+      return;
+    }
+    const label = document.createElement("span");
+    label.textContent = `Selected: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "Remove / choose another";
+    remove.addEventListener("click", () => {
+      input.value = "";
+      preview.replaceChildren();
+      input.click();
+    });
+    preview.append(label, document.createTextNode(" "), remove);
+  });
+}
+
 function avatarIcon(avatar) {
   const avatars = {
     Hero: "🦸",
@@ -753,6 +791,7 @@ if (announcements && announcements.length > 0) {
         <label for="postAttachment">📎 Add one photo, MP4 video, or PDF guide</label>
         <input id="postAttachment" type="file"
           accept="image/jpeg,image/png,image/webp,video/mp4,application/pdf">
+        <div id="postAttachmentPreview" class="gw-attachment-preview" aria-live="polite"></div>
 
         <small>Photo: up to 5 MB · MP4 video: up to 100 MB · PDF: up to 10 MB</small>
 
@@ -828,6 +867,7 @@ if (announcements && announcements.length > 0) {
 
   feed.innerHTML = html;
 
+  setupAttachmentPicker("postAttachment", "postAttachmentPreview", 100 * 1024 * 1024);
   const publishButton = document.getElementById("publishPostButton");
   if (publishButton) publishButton.onclick = createPost;
 }
@@ -895,8 +935,8 @@ async function createPost() {
       return;
     }
 
-    const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const fileName = `${currentUser.id}/${Date.now()}-${cleanName}`;
+    const cleanName = safeStorageFilename(file.name);
+    const fileName = `${currentUser.id}/${crypto.randomUUID()}-${cleanName}`;
 
     message(output, "Uploading your attachment...");
     const { error: uploadError } = await sbClient.storage
@@ -1558,6 +1598,11 @@ function getNotificationCategory(notification) {
     return "followers";
   }
 
+  // Customer Care alerts are displayed in the general notifications feed.
+  if (type.includes("customer_care") || text.includes("support ticket")) {
+    return "channelPosts";
+  }
+
   return "channelPosts";
 }
 
@@ -1680,6 +1725,11 @@ async function openNotification(notificationId) {
       .update({ read_at: new Date().toISOString() })
       .eq("id", notificationId)
       .eq("user_id", currentUser.id);
+  }
+
+  if (String(notification.type || "").toLowerCase() === "customer_care") {
+    location.href = "customer-care.html";
+    return;
   }
 
   if (
@@ -2080,7 +2130,7 @@ window.createChannelPost = async function() {
       return;
     }
 
-    const fileName = `${user.id}/${Date.now()}-${imageFile.name}`;
+    const fileName = `${user.id}/${crypto.randomUUID()}-${safeStorageFilename(imageFile.name)}`;
 
     const { error } = await sbClient.storage
       .from("post-images")
@@ -2109,7 +2159,7 @@ window.createChannelPost = async function() {
       return;
     }
 
-    const fileName = `${user.id}/${Date.now()}-${videoFile.name}`;
+    const fileName = `${user.id}/${crypto.randomUUID()}-${safeStorageFilename(videoFile.name)}`;
 
     const { error } = await sbClient.storage
       .from("post-videos")
@@ -2151,6 +2201,19 @@ window.createChannelPost = async function() {
   await loadChannelFeed();
 };
 
+// Add removable selection controls to the channel composer when it is present.
+if (document.getElementById("channelPostImage")) {
+  const image = document.getElementById("channelPostImage");
+  const video = document.getElementById("channelPostVideo");
+  if (image && !document.getElementById("channelImagePreview")) {
+    const box = document.createElement("div"); box.id = "channelImagePreview"; image.insertAdjacentElement("afterend", box);
+  }
+  if (video && !document.getElementById("channelVideoPreview")) {
+    const box = document.createElement("div"); box.id = "channelVideoPreview"; video.insertAdjacentElement("afterend", box);
+  }
+  setupAttachmentPicker("channelPostImage", "channelImagePreview", 5 * 1024 * 1024);
+  setupAttachmentPicker("channelPostVideo", "channelVideoPreview", 100 * 1024 * 1024);
+}
 
 if (document.getElementById("adminRequests")) {
   loadAdminRequests();
@@ -2601,6 +2664,7 @@ async function loadPrivateChat() {
     accept="image/*,video/*,.pdf,.doc,.docx,.txt"
     hidden
   >
+  <div id="chatAttachmentPreview" class="gw-attachment-preview" aria-live="polite" style="flex-basis:100%;"></div>
 
   <input
     id="chatInput"
@@ -2625,17 +2689,24 @@ attachButton.onclick = () => chatFile.click();
 
 chatFile.onchange = () => {
   const file = chatFile.files[0];
-
-  if (!file) return;
-
+  const preview = document.getElementById("chatAttachmentPreview");
+  if (preview) preview.replaceChildren();
+  if (!file) { attachButton.textContent = "＋"; return; }
   if (file.size > 50 * 1024 * 1024) {
     alert("File size must be 50 MB or less.");
     chatFile.value = "";
     return;
   }
-
   attachButton.textContent = "✓";
   attachButton.title = file.name;
+  if (preview) {
+    const label = document.createElement("span");
+    label.textContent = `Selected: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+    const remove = document.createElement("button");
+    remove.type = "button"; remove.textContent = "Remove / choose another";
+    remove.onclick = () => { chatFile.value = ""; preview.replaceChildren(); attachButton.textContent = "＋"; attachButton.title = "Attach photo, video or file"; chatFile.click(); };
+    preview.append(label, document.createTextNode(" "), remove);
+  }
 };
   if (chatSubscription) {
     await sbClient.removeChannel(chatSubscription);
@@ -2823,7 +2894,7 @@ async function sendPrivateMessage(event) {
       return;
     }
 
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const safeName = safeStorageFilename(file.name);
     const filePath = `${currentUser.id}/${crypto.randomUUID()}-${safeName}`;
 
     const { error: uploadError } = await sbClient.storage
@@ -2862,6 +2933,7 @@ async function sendPrivateMessage(event) {
 
   input.value = "";
   fileInput.value = "";
+  document.getElementById("chatAttachmentPreview")?.replaceChildren();
 
   if (attachButton) {
     attachButton.textContent = "＋";
