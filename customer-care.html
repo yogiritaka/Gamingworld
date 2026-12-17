@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   GamingWorld - Customer Care
+  </title>
+  <link href="styles.css" rel="stylesheet"/>
+  <style>
+   .gw-support-wrap{max-width:950px;margin:30px auto;padding:20px}.gw-support-panel,.gw-ticket{background:#171b32;color:#f5f5ff;border:1px solid #343b60;border-radius:14px;padding:20px;margin:18px 0}.gw-support-panel input,.gw-support-panel select,.gw-support-panel textarea,.gw-ticket textarea,.gw-ticket select{display:block;width:100%;box-sizing:border-box;margin:8px 0 16px;padding:11px;border-radius:8px}.gw-ticket header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.gw-status{background:#333d63;border-radius:20px;padding:5px 12px}.gw-reply{border-left:3px solid #8a72ff;padding:8px 14px;margin:12px 0;background:#202642;border-radius:5px}.gw-attachment-preview{margin:8px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  </style>
+ </head>
+ <body>
+  <header>
+   <div class="logo">
+    🎮 GamingWorld
+   </div>
+   <nav>
+    <a href="index.html">
+     Home
+    </a>
+    <a href="channels.html">
+     Channels
+    </a>
+    <a href="community.html">
+     Community
+    </a>
+    <a href="gamers.html">
+     Gamers
+    </a>
+    <a href="profile.html">
+     My Profile
+    </a>
+    <a href="notifications.html">
+     Notifications
+    </a>
+    <a href="customer-care.html">
+     Customer Care
+    </a>
+   </nav>
+  </header>
+  <main class="gw-support-wrap">
+   <h1>
+    🎧 GamingWorld Customer Care
+   </h1>
+   <p>
+    Report a bug, account issue, complaint or other problem. Our team will reply in your ticket history.
+   </p>
+   <section class="gw-support-panel">
+    <h2>
+     Submit a support ticket
+    </h2>
+    <form id="ticketForm">
+     <label for="ticketSubject">
+      Subject
+     </label>
+     <input id="ticketSubject" maxlength="150" placeholder="Briefly describe the issue" required=""/>
+     <label for="ticketCategory">
+      Category
+     </label>
+     <select id="ticketCategory">
+      <option>
+       Bug / Technical issue
+      </option>
+      <option>
+       Account / Login
+      </option>
+      <option>
+       Harassment / Safety
+      </option>
+      <option>
+       Community / Content
+      </option>
+      <option>
+       Payment / Other
+      </option>
+     </select>
+     <label for="ticketDescription">
+      Details
+     </label>
+     <textarea id="ticketDescription" maxlength="6000" placeholder="What happened? Include steps to reproduce a bug if possible." required="" rows="6"></textarea>
+     <label for="ticketScreenshot">
+      Screenshot (optional, JPG/PNG/WEBP, max 5 MB)
+     </label>
+     <input accept="image/jpeg,image/png,image/webp" id="ticketScreenshot" type="file"/>
+     <div class="gw-attachment-preview" id="ticketPreview">
+     </div>
+     <button type="submit">
+      Submit ticket
+     </button>
+     <p aria-live="polite" id="ticketMessage">
+     </p>
+    </form>
+   </section>
+   <section>
+    <h2>
+     My support tickets
+    </h2>
+    <div id="myTickets">
+     Loading your tickets&hellip;
+    </div>
+   </section>
+  </main>
+  <footer>
+   &copy; 2026 GamingWorld Community
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+  </script>
+  <script src="app.js">
+  </script>
+  <script src="customer-care.js">
+  </script>
+  <script>
+   document.getElementById('ticketScreenshot').addEventListener('change',function(){const f=this.files[0],p=document.getElementById('ticketPreview');p.replaceChildren();if(!f)return;if(f.size>5*1024*1024||!['image/jpeg','image/png','image/webp'].includes(f.type)){alert('Choose JPG, PNG or WEBP up to 5 MB.');this.value='';return;}const n=document.createElement('span');n.textContent='Selected: '+f.name;const b=document.createElement('button');b.type='button';b.textContent='Remove / choose another';b.onclick=()=>{this.value='';p.replaceChildren();this.click();};p.append(n,b);});
+  </script>
+ </body>
+</html>
+
