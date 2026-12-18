@@ -1,2 +1,2 @@
-# gaming/world
+gaming/world
 my gaming world
