@@ -1,121 +1,77 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GamingWorld - Enter the Arena</title>
+  <meta name="theme-color" content="#080b1d">
+  <meta name="description" content="Meet gamers, discover your favourite games, share epic moments and build your legacy on GamingWorld.">
+  <title>GamingWorld — Your World. Your Game.</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-
-<body class="gw-home">
-
-  <header>
-    <div class="logo">🎮 GamingWorld</div>
-    <nav>
-      <a class="active" href="index.html">Home</a>
-      <a href="channels.html">Channels</a>
-      <a href="community.html">Community</a>
-      <a href="gamers.html">Gamers</a>
-      <a href="profile.html">My Profile</a>
-      <a href="notifications.html">Notifications</a>
+<body class="gw-home gw-home-redesign">
+  <header class="gw-topbar">
+    <a class="gw-brand" href="index.html" aria-label="GamingWorld home"><span class="gw-brand-icon">🎮</span><span>Gaming<span>World</span></span></a>
+    <button class="gw-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="gwNavigation">☰</button>
+    <nav class="gw-navigation" id="gwNavigation" aria-label="Main navigation">
+      <a class="active" href="index.html">⌂ <span>Home</span></a>
+      <a href="channels.html">▶ <span>Channels</span></a>
+      <a href="community.html">☷ <span>Community</span></a>
+      <a href="gamers.html">🏆 <span>Gamers</span></a>
+      <a href="profile.html">♟ <span>My Profile</span></a>
+      <a href="notifications.html">♢ <span>Notifications</span></a>
+      <a class="gw-nav-join" href="channels.html">🚀 Join Now</a>
     </nav>
   </header>
 
   <main>
-
-    <!-- HERO SECTION -->
-    <section class="gw-home-hero">
-      <div class="gw-home-hero-content">
-        <span class="gw-home-tag">🎮 YOUR WORLD. YOUR GAME.</span>
-
-        <h1>
-          ENTER THE<br>
-          <span>WORLD OF GAMING</span>
-        </h1>
-
-        <p>
-          Meet gamers, discover your favourite games,
-          share epic moments and build your legacy.
-        </p>
-
-        <div class="gw-home-buttons">
-          <a href="channels.html" class="gw-home-primary">
-            Explore Games ⚔️
-          </a>
-
-          <a href="community.html" class="gw-home-secondary">
-            Join Community
-          </a>
+    <section class="gw-hero" aria-labelledby="gwHeroTitle">
+      <div class="gw-hero-art" aria-hidden="true"></div>
+      <div class="gw-hero-shade" aria-hidden="true"></div>
+      <div class="gw-hero-copy">
+        <span class="gw-eyebrow">YOUR WORLD. YOUR GAME.</span>
+        <h1 id="gwHeroTitle">ENTER THE WORLD<br><span>OF GAMING</span></h1>
+        <p>Meet gamers, discover your favourite games, share epic moments and build your legacy.</p>
+        <div class="gw-hero-actions">
+          <a class="gw-button gw-button-primary" href="channels.html">🎮 Explore Games <span>→</span></a>
+          <a class="gw-button gw-button-outline" href="community.html">👥 Join Community</a>
         </div>
+        <div class="gw-hero-benefits"><span>♟ Game communities</span><i></i><span>ϟ Find your squad</span><i></i><span>♧ Share your moments</span></div>
       </div>
-
-      <div class="gw-home-hero-decoration">
-        <div class="gw-home-controller">🎮</div>
-        <div class="gw-home-glow"></div>
-      </div>
+      <div class="gw-hero-pagination" aria-hidden="true"><b></b><span></span><span></span><span></span></div>
     </section>
 
-    <!-- FEATURES -->
-    <section class="gw-home-features">
-      <a href="channels.html" class="gw-home-feature">
-        <span>⚔️</span>
-        <h3>Game Channels</h3>
-        <p>Find players who love your games.</p>
-      </a>
-
-      <a href="community.html" class="gw-home-feature">
-        <span>🌐</span>
-        <h3>Community</h3>
-        <p>Share posts, pictures and videos.</p>
-      </a>
-
-      <a href="gamers.html" class="gw-home-feature">
-        <span>🏆</span>
-        <h3>Meet Gamers</h3>
-        <p>Discover other gaming players.</p>
-      </a>
+    <section class="gw-feature-strip" aria-label="Explore GamingWorld">
+      <a class="gw-feature-tile gw-feature-channels" href="channels.html"><span class="gw-feature-icon">🎮</span><span><strong>Game Channels</strong><small>Explore dedicated channels for your favourite games and genres.</small></span><b>➜</b></a>
+      <a class="gw-feature-tile gw-feature-community" href="community.html"><span class="gw-feature-icon">▣</span><span><strong>Community Feed</strong><small>Share posts, discuss strategies and connect with gamers worldwide.</small></span><b>➜</b></a>
+      <a class="gw-feature-tile gw-feature-gamers" href="gamers.html"><span class="gw-feature-icon">♟</span><span><strong>Meet Gamers</strong><small>Find friends, build squads and grow together.</small></span><b>➜</b></a>
     </section>
 
-    <!-- POPULAR GAMES -->
-    <section class="gw-home-section">
-      <div class="gw-home-heading">
-        <div>
-          <span class="gw-home-tag">CHOOSE YOUR BATTLE</span>
-          <h2>🔥 Popular Games</h2>
-          <p>Discover your next gaming destination.</p>
-        </div>
-
-        <a href="channels.html">View All Games →</a>
-      </div>
-
-      <div class="channel-grid" id="channelGrid"></div>
+    <section class="gw-popular-section" aria-labelledby="gwPopularTitle">
+      <div class="gw-section-heading"><div><span class="gw-section-kicker">CHOOSE YOUR NEXT ADVENTURE</span><h2 id="gwPopularTitle"><span></span> POPULAR GAME CHANNELS</h2><p>Find your people. Join the conversation. Play together.</p></div><a href="channels.html">View all channels <b>→</b></a></div>
+      <div class="channel-grid gw-home-channel-grid" id="channelGrid" aria-live="polite"><p class="gw-loading">Loading game channels…</p></div>
     </section>
 
-    <!-- COMMUNITY BANNER -->
-    <section class="gw-home-community">
-      <div>
-        <span class="gw-home-tag">PLAY TOGETHER</span>
-        <h2>Your Gaming Community Awaits</h2>
-        <p>
-          Share your victories, meet new teammates
-          and become part of GamingWorld.
-        </p>
-      </div>
-
-      <a href="community.html" class="gw-home-primary">
-        Enter Community →
-      </a>
+    <section class="gw-community-banner">
+      <div class="gw-squad-art" aria-hidden="true"><span>⚔</span><span>🎮</span><span>🛡</span></div>
+      <div class="gw-squad-copy"><span class="gw-section-kicker">PLAY TOGETHER. LEVEL UP TOGETHER.</span><h2>YOUR NEXT SQUAD IS <em>WAITING</em></h2><p>Join GamingWorld today and be part of a growing gaming community!</p></div>
+      <a class="gw-button gw-button-primary" href="community.html">👥 Enter Community <span>→</span></a>
     </section>
-
   </main>
 
-  <footer>
-    © 2026 GamingWorld Community | Made for Gamers 🎮
-  </footer>
+  <footer class="gw-footer"><a class="gw-brand" href="index.html"><span class="gw-brand-icon">🎮</span><span>Gaming<span>World</span></span></a><div class="gw-footer-links"><a href="community.html">Community Guidelines</a><a href="customer-care.html">Customer Care</a></div><div class="gw-social-links" aria-label="Social links"><a href="https://www.youtube.com/" aria-label="YouTube">▶</a><a href="https://discord.com/" aria-label="Discord">◉</a><a href="https://twitter.com/" aria-label="X">𝕏</a><a href="https://www.instagram.com/" aria-label="Instagram">◎</a></div></footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
-
+  <script>
+    (() => {
+      const toggle = document.querySelector('.gw-menu-toggle');
+      const nav = document.getElementById('gwNavigation');
+      if (toggle && nav) toggle.addEventListener('click', () => {
+        const open = nav.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      });
+    })();
+  </script>
 </body>
 </html>
