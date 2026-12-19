@@ -2205,3 +2205,193 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
     padding: 112px 20px 270px !important;
   }
 }
+
+/* =========================================
+   GAMINGWORLD FINAL HERO RESPONSIVE FIX
+   DESKTOP + MOBILE
+========================================= */
+
+/* ---------- DESKTOP ---------- */
+
+@media screen and (min-width: 761px) {
+
+    .gw-hero {
+        position: relative !important;
+        isolation: isolate !important;
+        overflow: visible !important;
+        height: auto !important;
+        min-height: 56.25vw !important;
+    }
+
+    /* Show the complete desktop image */
+    .gw-hero-art {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        background-size: 100% 100% !important;
+        background-position: center center !important;
+        background-repeat: no-repeat !important;
+    }
+
+    /* Dark gradient, without blurring the image or text */
+    .gw-hero-shade {
+        position: absolute !important;
+        inset: 0 !important;
+        z-index: 1 !important;
+        pointer-events: none !important;
+
+        background:
+            linear-gradient(
+                to top,
+                rgba(4, 7, 25, 0.65) 0%,
+                rgba(4, 7, 25, 0.15) 35%,
+                transparent 65%
+            ),
+            linear-gradient(
+                to right,
+                rgba(4, 7, 25, 0.82) 0%,
+                rgba(4, 7, 25, 0.40) 35%,
+                transparent 75%
+            ) !important;
+
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        mask-image: none !important;
+        -webkit-mask-image: none !important;
+    }
+
+    .gw-hero > :not(.gw-hero-art):not(.gw-hero-shade) {
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Put all three cards ON the hero image */
+    .gw-feature-strip {
+        position: relative !important;
+        z-index: 10 !important;
+        margin-top: -110px !important;
+        margin-bottom: 0 !important;
+        padding: 0 36px 10px !important;
+        transform: none !important;
+        background: transparent !important;
+    }
+
+    /* 50% transparent cards */
+    .gw-feature-tile {
+        position: relative !important;
+        background: rgba(15, 13, 48, 0.50) !important;
+        border: 1px solid rgba(174, 103, 255, 0.75) !important;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.30) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+    }
+}
+
+
+/* ---------- MOBILE ---------- */
+
+@media screen and (max-width: 760px) {
+
+    .gw-hero {
+        position: relative !important;
+        isolation: isolate !important;
+        height: 100svh !important;
+        min-height: 680px !important;
+        max-height: 900px !important;
+        overflow: hidden !important;
+    }
+
+    /* Focus the image on the three central warriors */
+    .gw-hero-art {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+
+        background-size: cover !important;
+        background-position: center center !important;
+        background-repeat: no-repeat !important;
+    }
+
+    .gw-hero-shade {
+        position: absolute !important;
+        inset: 0 !important;
+        z-index: 1 !important;
+        pointer-events: none !important;
+
+        background:
+            linear-gradient(
+                to bottom,
+                rgba(4, 7, 25, 0.38) 0%,
+                rgba(4, 7, 25, 0.12) 40%,
+                rgba(4, 7, 25, 0.68) 100%
+            ),
+            linear-gradient(
+                to right,
+                rgba(4, 7, 25, 0.50) 0%,
+                rgba(4, 7, 25, 0.12) 100%
+            ) !important;
+
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        mask-image: none !important;
+        -webkit-mask-image: none !important;
+    }
+
+    .gw-hero > :not(.gw-hero-art):not(.gw-hero-shade) {
+        position: relative;
+        z-index: 2;
+    }
+
+    /* Keep mobile feature cards below the hero */
+    .gw-feature-strip {
+        position: relative !important;
+        z-index: 5 !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        padding: 16px !important;
+        transform: none !important;
+        background: #08091b !important;
+    }
+
+    .gw-feature-tile {
+        background: rgba(15, 13, 48, 0.50) !important;
+        border: 1px solid rgba(174, 103, 255, 0.75) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+    }
+}
+
+
+/* ---------- REMOVE HEADER BACKGROUND ---------- */
+
+.gw-home-redesign header.gw-topbar {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-bottom: none !important;
+}
+
+.gw-header,
+.gw-navbar,
+.gw-header-inner {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-bottom: none !important;
+}
+
+.gw-home-redesign .gw-navigation .gw-nav-join {
+    background: linear-gradient(
+        110deg,
+        #7c25ff,
+        #bb24f5
+    ) !important;
+    box-shadow: 0 0 20px #8b27ff66 !important;
+}
+
+.gw-home-redesign .gw-menu-toggle {
+    background: rgba(20, 15, 48, 0.65) !important;
+    border: 1px solid #7144bd !important;
+}
