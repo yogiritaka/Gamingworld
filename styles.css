@@ -2259,3 +2259,97 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
     padding: 125px 20px 0 !important;
   }
 }
+
+/* ==========================================
+   GAMINGWORLD — FINAL HERO + GLASS CARD FIX
+   DESKTOP AND MOBILE
+========================================== */
+
+/* DESKTOP HERO IMAGE */
+@media (min-width: 761px) {
+    .gw-hero {
+        position: relative !important;
+        overflow: hidden !important;
+    }
+
+    .gw-hero-art {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        background-size: 100% 100% !important;
+        background-position: center center !important;
+        background-repeat: no-repeat !important;
+    }
+
+    /* Keep text above the image */
+    .gw-hero-shade {
+        pointer-events: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    /* Put all three cards over the hero image */
+    .gw-feature-strip {
+        position: relative !important;
+        z-index: 20 !important;
+        margin-top: -110px !important;
+        margin-bottom: 0 !important;
+        padding: 0 36px 12px !important;
+        background: transparent !important;
+    }
+
+    /* 50% transparent glass cards */
+    .gw-feature-tile {
+        background: rgba(15, 13, 48, 0.50) !important;
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+        border: 1px solid rgba(174, 103, 255, 0.75) !important;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.20) !important;
+    }
+}
+
+/* MOBILE HERO IMAGE */
+@media (max-width: 760px) {
+    .gw-hero {
+        position: relative !important;
+        min-height: 900px !important;
+        height: auto !important;
+        overflow: hidden !important;
+    }
+
+    .gw-hero-art {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        background-size: cover !important;
+        background-position: center center !important;
+        background-repeat: no-repeat !important;
+    }
+
+    /* Keep the middle three warriors visible */
+    .gw-hero-art {
+        background-position: 50% center !important;
+    }
+
+    .gw-hero-shade {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    .gw-feature-strip {
+        position: relative !important;
+        z-index: 20 !important;
+        margin-top: -100px !important;
+        padding: 0 16px 16px !important;
+        background: transparent !important;
+    }
+
+    .gw-feature-tile {
+        background: rgba(15, 13, 48, 0.50) !important;
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+        border: 1px solid rgba(174, 103, 255, 0.75) !important;
+    }
+}
