@@ -2049,3 +2049,81 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
     }
 }
 
+
+/* =========================================
+   GAMINGWORLD - MOBILE HERO FIX ONLY
+   Desktop design remains unchanged
+========================================= */
+
+@media screen and (max-width: 760px) {
+
+    /* Mobile hero size */
+    .gw-hero {
+        position: relative !important;
+        height: 680px !important;
+        min-height: 680px !important;
+        max-height: 760px !important;
+        overflow: hidden !important;
+    }
+
+    /* Show image naturally without stretching */
+    .gw-hero-art {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+
+        background-size: cover !important;
+        background-position: center center !important;
+        background-repeat: no-repeat !important;
+    }
+
+    /* Mobile dark overlay - NO BLUR */
+    .gw-hero-shade {
+        position: absolute !important;
+        inset: 0 !important;
+        z-index: 1 !important;
+
+        background:
+            linear-gradient(
+                to bottom,
+                rgba(4, 7, 25, 0.58) 0%,
+                rgba(4, 7, 25, 0.18) 45%,
+                rgba(4, 7, 25, 0.75) 100%
+            ),
+            linear-gradient(
+                to right,
+                rgba(4, 7, 25, 0.72) 0%,
+                rgba(4, 7, 25, 0.25) 100%
+            ) !important;
+
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+
+        mask-image: none !important;
+        -webkit-mask-image: none !important;
+
+        pointer-events: none !important;
+    }
+
+    /* Keep hero content above the image and overlay */
+    .gw-hero > *:not(.gw-hero-art):not(.gw-hero-shade) {
+        z-index: 2;
+    }
+
+    /* Feature cards move below the hero on mobile */
+    .gw-feature-strip {
+        position: relative !important;
+        z-index: 5 !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        padding: 16px !important;
+        transform: none !important;
+        background: #08091b !important;
+    }
+
+    .gw-feature-tile {
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+}
