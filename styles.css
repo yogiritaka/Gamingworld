@@ -2299,13 +2299,21 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
         background: transparent !important;
     }
 
-    /* 50% transparent glass cards */
+/* GAMINGWORLD — 80% TRANSPARENT FEATURE CARDS */
+
+.gw-feature-tile {
+    background: rgba(15, 13, 48, 0.20) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(174, 103, 255, 0.75) !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+@media (max-width: 760px) {
     .gw-feature-tile {
-        background: rgba(15, 13, 48, 0.50) !important;
+        background: rgba(15, 13, 48, 0.20) !important;
         backdrop-filter: blur(10px) !important;
         -webkit-backdrop-filter: blur(10px) !important;
-        border: 1px solid rgba(174, 103, 255, 0.75) !important;
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.20) !important;
     }
 }
 
