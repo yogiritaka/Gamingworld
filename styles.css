@@ -2007,10 +2007,10 @@ border-bottom: none;
   z-index: 1 !important;
   min-width: 0 !important;
   min-height: 106px !important;
-  background: rgba(15, 13, 48, .20) !important;
+  background: rgba(15, 13, 48, .20) !important; /* 80% transparent */
   border: 1px solid rgba(190, 125, 255, .82) !important;
-  -webkit-backdrop-filter: blur(5px) !important;
-  backdrop-filter: blur(5px) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, .14) !important;
 }
 
@@ -2197,10 +2197,10 @@ border-bottom: none;
   .gw-home-redesign .gw-feature-tile {
     min-height: 88px !important;
     padding: 14px !important;
-    background: rgba(15, 13, 48, .20) !important;
+    background: rgba(15, 13, 48, .20) !important; /* 80% transparent */
     border: 1px solid rgba(190, 125, 255, .82) !important;
-    -webkit-backdrop-filter: blur(5px) !important;
-    backdrop-filter: blur(5px) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 
   .gw-home-redesign .gw-popular-section {
@@ -2234,4 +2234,19 @@ border-bottom: none;
     transition: none !important;
     animation: none !important;
   }
+}
+
+
+/* FINAL OVERRIDE: the three hero feature cards are transparent, NOT blurred. */
+.gw-home-redesign .gw-feature-strip .gw-feature-tile {
+  background: rgba(15, 13, 48, .20) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.gw-home-redesign .gw-feature-strip .gw-feature-tile::before,
+.gw-home-redesign .gw-feature-strip .gw-feature-tile::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  filter: none !important;
 }
