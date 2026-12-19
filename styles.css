@@ -1891,112 +1891,56 @@ border-bottom: none;
 @media(max-width:420px){.gw-brand{font-size:19px}.gw-brand-icon{font-size:26px}.gw-hero{min-height:500px}.gw-hero-copy{padding-top:54px}.gw-hero-actions{gap:9px}.gw-button{min-height:44px;padding:0 15px;font-size:12px}.gw-home-channel-grid .channel-card h3{font-size:15px}.gw-home-channel-grid .channel-card p{font-size:11px}.gw-home-channel-grid .channel-stats{font-size:10px}.gw-section-heading{flex-direction:column;gap:9px}}
 @media(prefers-reduced-motion:reduce){.gw-home-redesign *{scroll-behavior:auto!important;transition:none!important}}
 
-/* =========================================================
-   GAMINGWORLD SITE-WIDE VISUAL REFRESH
-   Shared styling for all existing pages; app logic untouched.
-========================================================= */
-:root{--gw-bg:#070a18;--gw-panel:#10152d;--gw-panel2:#151b38;--gw-line:rgba(157,104,255,.32);--gw-purple:#a33cff;--gw-blue:#4b78ff;--gw-text:#f7f5ff;--gw-muted:#b9bdd7}
-html{scroll-behavior:smooth;background:var(--gw-bg)}
-body:not(.gw-home-redesign){font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 0%,rgba(91,48,177,.22),transparent 38%),radial-gradient(ellipse at 90% 18%,rgba(34,77,177,.16),transparent 34%),#070a18;color:var(--gw-text);min-height:100vh}
-body:not(.gw-home-redesign)>header{position:relative;background:rgba(8,11,29,.96);border-bottom:1px solid var(--gw-line);box-shadow:0 8px 30px #0006;backdrop-filter:blur(14px)}
-body:not(.gw-home-redesign) .logo{color:#fff;text-shadow:0 0 18px #9c45ff75}
-body:not(.gw-home-redesign) nav a{padding:8px 10px;border-radius:9px;transition:.2s}
-body:not(.gw-home-redesign) nav a:hover,body:not(.gw-home-redesign) nav a.active{background:#8d39ff20;color:#d8aaff}
-body:not(.gw-home-redesign) .container,body:not(.gw-home-redesign) .gw-admin-wrap,body:not(.gw-home-redesign) .gw-support-wrap{max-width:1240px;width:min(94%,1240px);margin:32px auto}
-body:not(.gw-home-redesign) .panel,body:not(.gw-home-redesign) main>section,body:not(.gw-home-redesign) .gw-admin-card,body:not(.gw-home-redesign) .gw-support-card{background:linear-gradient(145deg,rgba(20,25,54,.97),rgba(10,14,34,.98));border:1px solid var(--gw-line);border-radius:18px;box-shadow:0 14px 38px #0005,inset 0 1px #ffffff0b;padding:clamp(17px,2.4vw,28px);margin-bottom:22px}
-body:not(.gw-home-redesign) h1,body:not(.gw-home-redesign) h2,body:not(.gw-home-redesign) h3{color:#fff;letter-spacing:-.35px}
-body:not(.gw-home-redesign) h1{font-size:clamp(25px,3vw,36px);margin-bottom:12px}
-body:not(.gw-home-redesign) h2{font-size:clamp(19px,2.2vw,25px);margin:18px 0 12px}
-body:not(.gw-home-redesign) p,body:not(.gw-home-redesign) label{color:#d0d2e7}
-body:not(.gw-home-redesign) button,body:not(.gw-home-redesign) input[type=submit]{border:1px solid #b77aff;background:linear-gradient(110deg,#7027e8,#a32de9);color:#fff;border-radius:24px;padding:10px 17px;font-weight:800;box-shadow:0 5px 18px #842cff35;cursor:pointer;transition:.2s}
-body:not(.gw-home-redesign) button:hover{filter:brightness(1.13);transform:translateY(-1px)}
-body:not(.gw-home-redesign) input,body:not(.gw-home-redesign) textarea,body:not(.gw-home-redesign) select{background:#090f27!important;color:#f8f6ff!important;border:1px solid #484477!important;border-radius:11px!important;padding:11px 13px;max-width:100%}
-body:not(.gw-home-redesign) input::placeholder,body:not(.gw-home-redesign) textarea::placeholder{color:#969ab9}
-body:not(.gw-home-redesign) a{color:#c89aff}
-body:not(.gw-home-redesign) .channel-card,body:not(.gw-home-redesign) .gamer-card,body:not(.gw-home-redesign) .post-card,body:not(.gw-home-redesign) .notification-card{background:linear-gradient(145deg,#171d3c,#0d122b)!important;border:1px solid #38356b!important;border-radius:16px!important;box-shadow:0 9px 25px #0005}
-body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;background:#080b1c;border-top:1px solid var(--gw-line)}
-/* Distinct page accents and layout character */
-.gw-channels main .panel{background:radial-gradient(ellipse at 100% 0%,#4c2a8a30,transparent 38%),linear-gradient(145deg,#111832,#090f25)}
-.gw-channels .channel-tools{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
-.gw-channels .channel-tools input{flex:1;min-width:220px}
-.gw-gamers main{max-width:1320px}
-.gw-gamers main>section:first-child{background:radial-gradient(ellipse at 85% 5%,#7130bc35,transparent 42%),linear-gradient(135deg,#111833,#0a1025)}
-.gw-chat main{max-width:1180px}
-.gw-chat #chatArea{min-height:60vh;background:linear-gradient(160deg,#111833,#080d20);border:1px solid var(--gw-line);border-radius:18px;padding:clamp(12px,2vw,24px)}
-.gw-notifications main>section{background:linear-gradient(145deg,#121a37,#0a1025)}
-.gw-profile main>section,.gw-gamer-profile main>section{background:radial-gradient(ellipse at 90% 0%,#6931a82b,transparent 45%),linear-gradient(145deg,#151a38,#0b1025)}
-.gw-support-wrap,.gw-admin-wrap{background:transparent}
-.gw-admin-wrap .gw-archive-section,details{background:#0c122b;border:1px solid var(--gw-line);border-radius:14px;padding:14px;margin:14px 0}
-.gw-admin-wrap summary{cursor:pointer;color:#e4caff;font-weight:800}
-@media(max-width:760px){body:not(.gw-home-redesign)>header{padding:13px 16px;align-items:flex-start}body:not(.gw-home-redesign) nav{gap:6px}body:not(.gw-home-redesign) nav a{font-size:12px;padding:7px}body:not(.gw-home-redesign) .container,body:not(.gw-home-redesign) .gw-admin-wrap,body:not(.gw-home-redesign) .gw-support-wrap{width:94%;margin:18px auto}body:not(.gw-home-redesign) .panel,body:not(.gw-home-redesign) main>section{padding:16px;border-radius:14px}.gw-channels .channel-tools{display:grid;grid-template-columns:1fr}.gw-channels .channel-tools input,.gw-channels .channel-tools select{width:100%;min-width:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body:not(.gw-home-redesign) *{transition:none!important}}
+/* ==========================================================
+   GAMINGWORLD — FINAL HOMEPAGE HERO + GLASS CARD OVERRIDES
+   This block intentionally comes LAST to override older rules.
+   Desktop: complete image, three cards over the image.
+   Mobile: centered crop, text over image, cards overlap bottom.
+========================================================== */
 
-/* =========================================================
-   GAMINGWORLD — FINAL RESPONSIVE HOMEPAGE LAYOUT
-   Replaces the earlier conflicting hero/header/card overrides.
-   All existing non-homepage styles above are preserved.
-========================================================= */
+/* Keep the homepage as the positioning context. */
+.gw-home-redesign {
+  position: relative !important;
+  overflow-x: clip !important;
+  background: #070a19 !important;
+}
 
-/* Transparent navigation over the homepage artwork */
+/* Transparent top navigation over the artwork. */
 .gw-home-redesign header.gw-topbar {
   position: absolute !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
+  inset: 0 0 auto 0 !important;
   z-index: 50 !important;
   width: 100% !important;
   min-height: 60px !important;
-  padding: 9px clamp(18px, 3vw, 48px) !important;
-  background: transparent !important;
-  background-color: transparent !important;
+  background: rgba(5, 7, 22, .16) !important;
   border: 0 !important;
   box-shadow: none !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
 
-.gw-home-redesign header.gw-topbar::before,
-.gw-home-redesign header.gw-topbar::after {
-  display: none !important;
-  content: none !important;
-}
-
-.gw-home-redesign .gw-navigation a {
-  color: #fff !important;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, .75) !important;
-}
-
-.gw-home-redesign .gw-navigation a:hover,
-.gw-home-redesign .gw-navigation a.active {
-  color: #e7b5ff !important;
-}
-
-.gw-home-redesign .gw-navigation .gw-nav-join {
-  color: #fff !important;
-  background: linear-gradient(110deg, #7c25ff, #bb24f5) !important;
-  box-shadow: 0 0 20px #8b27ff66 !important;
-  text-shadow: none !important;
-}
-
-/* HERO: image is a real background layer behind all content */
+/* Hero establishes the image stacking context. */
 .gw-home-redesign .gw-hero {
   position: relative !important;
   isolation: isolate !important;
   display: flex !important;
   align-items: center !important;
-  min-height: clamp(650px, 56.25vw, 900px) !important;
-  height: auto !important;
-  padding-top: 60px !important;
-  padding-bottom: 0 !important;
+  height: clamp(640px, 56.25vw, 850px) !important;
+  min-height: 640px !important;
+  max-height: 850px !important;
+  padding: 70px 0 125px !important;
+  margin: 0 !important;
   overflow: hidden !important;
   background: #070a19 !important;
-  border-bottom: 1px solid rgba(128, 92, 255, .2) !important;
+  border: 0 !important;
 }
 
+/* Full desktop artwork: show the whole source image. */
 .gw-home-redesign .gw-hero-art {
   position: absolute !important;
-  z-index: 0 !important;
   inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
   width: 100% !important;
   height: 100% !important;
   transform: none !important;
@@ -2006,98 +1950,112 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
   background-repeat: no-repeat !important;
 }
 
-/* Darken the left for readable text; leave the right artwork sharp */
+/* Overlay is above the artwork but below all text.
+   The image remains sharp; only dark gradients are applied. */
 .gw-home-redesign .gw-hero-shade {
   position: absolute !important;
-  z-index: 1 !important;
   inset: 0 !important;
+  z-index: 1 !important;
+  display: block !important;
   pointer-events: none !important;
   background:
-    linear-gradient(to top,
-      rgba(4, 7, 25, .60) 0%,
-      rgba(4, 7, 25, .12) 32%,
-      transparent 62%),
-    linear-gradient(to right,
-      rgba(4, 7, 25, .88) 0%,
-      rgba(5, 8, 29, .58) 29%,
+    linear-gradient(
+      to top,
+      rgba(4, 7, 25, .62) 0%,
+      rgba(4, 7, 25, .15) 35%,
+      transparent 68%
+    ),
+    linear-gradient(
+      to right,
+      rgba(4, 7, 25, .86) 0%,
+      rgba(5, 8, 29, .56) 30%,
       rgba(5, 8, 29, .16) 56%,
-      transparent 78%) !important;
+      transparent 82%
+    ) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   -webkit-mask-image: none !important;
   mask-image: none !important;
 }
 
+/* Hero text and controls remain crisp above the image. */
 .gw-home-redesign .gw-hero-copy {
   position: relative !important;
   z-index: 2 !important;
   width: min(660px, 54%) !important;
-  padding: 75px 0 150px clamp(28px, 4.5vw, 76px) !important;
-  text-shadow: 0 3px 18px #02030c !important;
+  max-width: 660px !important;
+  padding: 65px 0 30px clamp(28px, 4.5vw, 76px) !important;
+  text-shadow: 0 3px 18px rgba(2, 3, 12, .85) !important;
 }
 
-.gw-home-redesign .gw-hero-pagination {
-  position: absolute !important;
-  z-index: 2 !important;
-}
-
-/* Three feature cards overlap the bottom of the hero artwork */
+/* Desktop feature cards overlap the lower edge of the hero. */
 .gw-home-redesign .gw-feature-strip {
   position: relative !important;
-  z-index: 8 !important;
+  z-index: 10 !important;
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: 18px !important;
   margin: -112px 0 0 !important;
-  padding: 0 clamp(20px, 2.2vw, 36px) 10px !important;
+  padding: 0 36px 12px !important;
   background: transparent !important;
   transform: none !important;
 }
 
+/* 80% transparent means 20% opaque card fill. */
 .gw-home-redesign .gw-feature-tile {
   position: relative !important;
+  z-index: 1 !important;
   min-width: 0 !important;
   min-height: 106px !important;
-  background: rgba(18, 14, 49, .50) !important;
-  border: 1px solid rgba(174, 103, 255, .78) !important;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, .25) !important;
-  -webkit-backdrop-filter: blur(10px) !important;
-  backdrop-filter: blur(10px) !important;
+  background: rgba(15, 13, 48, .20) !important;
+  border: 1px solid rgba(190, 125, 255, .82) !important;
+  -webkit-backdrop-filter: blur(5px) !important;
+  backdrop-filter: blur(5px) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .14) !important;
 }
 
 .gw-home-redesign .gw-feature-tile::after {
-  background: linear-gradient(90deg,
-    rgba(124, 76, 255, .04),
-    rgba(124, 76, 255, .12)) !important;
+  background: rgba(120, 65, 255, .045) !important;
+  pointer-events: none !important;
 }
 
-/* Keep the section after the cards on the normal page background */
+.gw-home-redesign .gw-feature-tile > span,
+.gw-home-redesign .gw-feature-tile > strong,
+.gw-home-redesign .gw-feature-tile > small,
+.gw-home-redesign .gw-feature-tile > b {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+/* Keep the next section below the overlapping cards. */
 .gw-home-redesign .gw-popular-section {
   position: relative !important;
   z-index: 1 !important;
+  margin-top: 0 !important;
   background: #080b1c !important;
-  padding-top: 34px !important;
 }
 
-/* TABLET */
-@media (max-width: 1050px) and (min-width: 761px) {
-  .gw-home-redesign .gw-hero {
-    min-height: 650px !important;
-  }
-
+/* Tablet adjustments. */
+@media (min-width: 761px) and (max-width: 1050px) {
   .gw-home-redesign .gw-hero-copy {
     width: 58% !important;
+    padding-left: 34px !important;
   }
 
   .gw-home-redesign .gw-feature-strip {
-    margin-top: -100px !important;
     gap: 12px !important;
+    padding-left: 22px !important;
+    padding-right: 22px !important;
+  }
+
+  .gw-home-redesign .gw-feature-tile {
+    gap: 10px !important;
+    padding: 14px !important;
   }
 }
 
-/* MOBILE: keep the artwork behind the text and crop around the central
-   warrior group. The full-width image fills the hero instead of appearing
-   as a separate image strip below the text. */
+/* Mobile: place the image behind the entire hero content.
+   The portrait crop is centered to keep the central warriors visible. */
 @media (max-width: 760px) {
   .gw-home-redesign header.gw-topbar {
     position: absolute !important;
@@ -2106,21 +2064,11 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
     right: 0 !important;
     display: flex !important;
     flex-direction: row !important;
-    flex-wrap: nowrap !important;
     align-items: center !important;
     justify-content: space-between !important;
-    gap: 12px !important;
-    min-height: 76px !important;
-    padding: 12px 18px !important;
-  }
-
-  .gw-home-redesign .gw-brand {
-    flex: 0 1 auto !important;
-    font-size: 20px !important;
-  }
-
-  .gw-home-redesign .gw-brand-icon {
-    font-size: 27px !important;
+    min-height: 72px !important;
+    padding: 10px 17px !important;
+    background: rgba(5, 7, 22, .18) !important;
   }
 
   .gw-home-redesign .gw-menu-toggle {
@@ -2128,61 +2076,60 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
     flex: 0 0 auto !important;
     margin-left: auto !important;
     color: #fff !important;
-    background: rgba(20, 15, 48, .55) !important;
+    background: rgba(20, 15, 48, .58) !important;
     border: 1px solid rgba(174, 103, 255, .8) !important;
-    box-shadow: none !important;
   }
 
   .gw-home-redesign .gw-navigation {
-    position: absolute !important;
     top: 100% !important;
     left: 0 !important;
     right: 0 !important;
-    padding: 12px 18px 18px !important;
     background: rgba(7, 9, 27, .96) !important;
-    border: 1px solid rgba(142, 105, 255, .28) !important;
-    border-top: 0 !important;
-    box-shadow: 0 12px 25px rgba(0, 0, 0, .28) !important;
-  }
-
-  .gw-home-redesign .gw-navigation a {
-    text-shadow: none !important;
   }
 
   .gw-home-redesign .gw-hero {
-    display: flex !important;
-    align-items: flex-start !important;
-    min-height: 980px !important;
+    display: block !important;
+    position: relative !important;
+    isolation: isolate !important;
+    width: 100% !important;
     height: auto !important;
-    padding: 0 0 320px !important;
+    min-height: 900px !important;
+    max-height: none !important;
+    padding: 0 !important;
     overflow: hidden !important;
     background: #070a19 !important;
   }
 
   .gw-home-redesign .gw-hero-art {
     position: absolute !important;
-    z-index: 0 !important;
     inset: 0 !important;
+    z-index: 0 !important;
     width: 100% !important;
     height: 100% !important;
-    background-size: cover !important;
-    background-position: center 48% !important;
+    transform: none !important;
+    /* Portrait crop: zoom to the central group, not the outer figures. */
+    background-size: auto 100% !important;
+    background-position: 50% 50% !important;
     background-repeat: no-repeat !important;
   }
 
   .gw-home-redesign .gw-hero-shade {
     position: absolute !important;
-    z-index: 1 !important;
     inset: 0 !important;
+    z-index: 1 !important;
     background:
-      linear-gradient(to bottom,
+      linear-gradient(
+        to bottom,
         rgba(4, 7, 25, .60) 0%,
-        rgba(4, 7, 25, .24) 38%,
-        rgba(4, 7, 25, .32) 70%,
-        rgba(4, 7, 25, .76) 100%),
-      linear-gradient(to right,
-        rgba(4, 7, 25, .66) 0%,
-        rgba(4, 7, 25, .20) 100%) !important;
+        rgba(4, 7, 25, .20) 35%,
+        rgba(4, 7, 25, .25) 70%,
+        rgba(4, 7, 25, .68) 100%
+      ),
+      linear-gradient(
+        to right,
+        rgba(4, 7, 25, .48) 0%,
+        rgba(4, 7, 25, .16) 100%
+      ) !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     -webkit-mask-image: none !important;
@@ -2192,15 +2139,17 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
   .gw-home-redesign .gw-hero-copy {
     position: relative !important;
     z-index: 2 !important;
+    display: block !important;
     width: 100% !important;
     max-width: 620px !important;
-    padding: 132px 22px 0 !important;
+    box-sizing: border-box !important;
+    padding: 132px 22px 235px !important;
     text-shadow: 0 2px 14px rgba(0, 0, 0, .9) !important;
   }
 
   .gw-home-redesign .gw-hero h1 {
     font-size: clamp(36px, 9vw, 54px) !important;
-    line-height: 1.02 !important;
+    line-height: 1.04 !important;
     letter-spacing: -1.5px !important;
   }
 
@@ -2220,7 +2169,6 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
   .gw-home-redesign .gw-hero-actions .gw-button {
     min-width: 220px !important;
     min-height: 48px !important;
-    font-size: 14px !important;
   }
 
   .gw-home-redesign .gw-hero-benefits {
@@ -2233,151 +2181,57 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
     display: none !important;
   }
 
+  /* Stack all three glass cards and overlap the image at its bottom. */
   .gw-home-redesign .gw-feature-strip {
+    position: relative !important;
+    z-index: 20 !important;
     display: grid !important;
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     gap: 11px !important;
-    margin: -320px 0 0 !important;
-    padding: 0 14px 12px !important;
+    margin: -112px 0 0 !important;
+    padding: 0 15px 18px !important;
     background: transparent !important;
+    transform: none !important;
   }
 
   .gw-home-redesign .gw-feature-tile {
     min-height: 88px !important;
-    background: rgba(18, 14, 49, .50) !important;
-    -webkit-backdrop-filter: blur(9px) !important;
-    backdrop-filter: blur(9px) !important;
+    padding: 14px !important;
+    background: rgba(15, 13, 48, .20) !important;
+    border: 1px solid rgba(190, 125, 255, .82) !important;
+    -webkit-backdrop-filter: blur(5px) !important;
+    backdrop-filter: blur(5px) !important;
   }
 
   .gw-home-redesign .gw-popular-section {
-    padding: 28px 16px 22px !important;
+    padding: 27px 16px 22px !important;
+    background: #080b1c !important;
   }
 }
 
 @media (max-width: 420px) {
+  .gw-home-redesign .gw-hero {
+    min-height: 875px !important;
+  }
+
   .gw-home-redesign .gw-hero-copy {
-    padding: 125px 20px 0 !important;
+    padding: 120px 20px 220px !important;
+  }
+
+  .gw-home-redesign .gw-feature-strip {
+    margin-top: -105px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
   }
 }
 
-/* ==========================================
-   GAMINGWORLD — FINAL HERO + GLASS CARD FIX
-   DESKTOP AND MOBILE
-========================================== */
-
-/* DESKTOP HERO IMAGE */
-@media (min-width: 761px) {
-    .gw-hero {
-        position: relative !important;
-        overflow: hidden !important;
-    }
-
-    .gw-hero-art {
-        position: absolute !important;
-        inset: 0 !important;
-        width: 100% !important;
-        height: 100% !important;
-        background-size: 100% 100% !important;
-        background-position: center center !important;
-        background-repeat: no-repeat !important;
-    }
-
-    /* Keep text above the image */
-    .gw-hero-shade {
-        pointer-events: none !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-    }
-
-    /* Put all three cards over the hero image */
-    .gw-feature-strip {
-        position: relative !important;
-        z-index: 20 !important;
-        margin-top: -110px !important;
-        margin-bottom: 0 !important;
-        padding: 0 36px 12px !important;
-        background: transparent !important;
-    }
-
-
-/* GAMINGWORLD — 80% TRANSPARENT FEATURE CARDS */
-
-.gw-feature-tile {
-    background: rgba(15, 13, 48, 0.20) !important;
-    backdrop-filter: blur(10px) !important;
-    -webkit-backdrop-filter: blur(10px) !important;
-    border: 1px solid rgba(174, 103, 255, 0.75) !important;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
-}
-
-@media (max-width: 760px) {
-    .gw-feature-tile {
-        background: rgba(15, 13, 48, 0.20) !important;
-        backdrop-filter: blur(10px) !important;
-        -webkit-backdrop-filter: blur(10px) !important;
-    }
-}
-
-
-/* MOBILE HERO IMAGE */
-@media (max-width: 760px) {
-    .gw-hero {
-        position: relative !important;
-        min-height: 900px !important;
-        height: auto !important;
-        overflow: hidden !important;
-    }
-
-    .gw-hero-art {
-        position: absolute !important;
-        inset: 0 !important;
-        width: 100% !important;
-        height: 100% !important;
-        background-size: cover !important;
-        background-position: center center !important;
-        background-repeat: no-repeat !important;
-    }
-
-    /* Keep the middle three warriors visible */
-    .gw-hero-art {
-        background-position: 50% center !important;
-    }
-
-    .gw-hero-shade {
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-    }
-
-    .gw-feature-strip {
-        position: relative !important;
-        z-index: 20 !important;
-        margin-top: -100px !important;
-        padding: 0 16px 16px !important;
-        background: transparent !important;
-    }
-
-    .gw-feature-tile {
-        background: rgba(15, 13, 48, 0.50) !important;
-        backdrop-filter: blur(10px) !important;
-        -webkit-backdrop-filter: blur(10px) !important;
-        border: 1px solid rgba(174, 103, 255, 0.75) !important;
-    }
-}
-
-/* GAMINGWORLD — FINAL 80% TRANSPARENT GLASS CARDS */
-
-.gw-feature-tile {
-    background: rgba(15, 13, 48, 0.20) !important;
-    backdrop-filter: blur(4px) !important;
-    -webkit-backdrop-filter: blur(4px) !important;
-    border: 1px solid rgba(174, 103, 255, 0.65) !important;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12) !important;
-}
-
-@media (max-width: 760px) {
-    .gw-feature-tile {
-        background: rgba(15, 13, 48, 0.20) !important;
-        backdrop-filter: blur(4px) !important;
-        -webkit-backdrop-filter: blur(4px) !important;
-    }
+/* Reduced motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  .gw-home-redesign *,
+  .gw-home-redesign *::before,
+  .gw-home-redesign *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
 }
