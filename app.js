@@ -578,16 +578,16 @@ async function loadChannels() {
     });
 
     const gameIcons = {
-      "Minecraft": "images/channel-icons/default.png",
-      "Free Fire": "images/channel-icons/freefire.png",
-      "BGMI": "images/channel-icons/bgmi.png",
-      "Roblox": "images/channel-icons/roblox.png",
-      "Fortnite": "images/channel-icons/fortnite.png",
-      "Call of Duty": "images/channel-icons/call%20of%20duty.png",
-      "GTA V": "images/channel-icons/gta%20v.png",
-      "Valorant": "images/channel-icons/valorant.png",
-      "Moba Legend": "images/channel-icons/moba_legend.png",
-      "Elden Ring": "images/channel-icons/elden_ring.png"
+      "Minecraft": "images/channel-icon/default.png",
+      "Free Fire": "images/channel-icon/freefire.png",
+      "BGMI": "images/channel-icon/bgmi.png",
+      "Roblox": "images/channel-icon/roblox.png",
+      "Fortnite": "images/channel-icon/fortnite.png",
+      "Call of Duty": "images/channel-icon/call%20of%20duty.png",
+      "GTA V": "images/channel-icon/gta%20v.png",
+      "Valorant": "images/channel-icon/valorant.png",
+      "Moba Legend": "images/channel-icon/moba_legend.png",
+      "Elden Ring": "images/channel-icon/elden_ring.png"
     };
 
     // Load visit and follower information
@@ -665,7 +665,7 @@ async function loadChannels() {
           <div class="channel-card">
             <img
               class="channel-icon"
-              src="${matchedIcon ? matchedIcon[1] : 'images/channel-icons/default.png'}"
+              src="${matchedIcon ? matchedIcon[1] : 'images/channel-icon/default.png'}"
               alt="${safe(game)} icon"
             >
             <h3>${safe(game)}</h3>
