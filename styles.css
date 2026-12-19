@@ -2300,23 +2300,24 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
     }
 
 
-/* GAMINGWORLD — FINAL 80% TRANSPARENT GLASS CARDS */
+/* GAMINGWORLD — 80% TRANSPARENT FEATURE CARDS */
 
 .gw-feature-tile {
     background: rgba(15, 13, 48, 0.20) !important;
-    backdrop-filter: blur(4px) !important;
-    -webkit-backdrop-filter: blur(4px) !important;
-    border: 1px solid rgba(174, 103, 255, 0.65) !important;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(174, 103, 255, 0.75) !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
 }
 
 @media (max-width: 760px) {
     .gw-feature-tile {
         background: rgba(15, 13, 48, 0.20) !important;
-        backdrop-filter: blur(4px) !important;
-        -webkit-backdrop-filter: blur(4px) !important;
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
     }
 }
+
 
 /* MOBILE HERO IMAGE */
 @media (max-width: 760px) {
@@ -2360,5 +2361,23 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
         backdrop-filter: blur(10px) !important;
         -webkit-backdrop-filter: blur(10px) !important;
         border: 1px solid rgba(174, 103, 255, 0.75) !important;
+    }
+}
+
+/* GAMINGWORLD — FINAL 80% TRANSPARENT GLASS CARDS */
+
+.gw-feature-tile {
+    background: rgba(15, 13, 48, 0.20) !important;
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+    border: 1px solid rgba(174, 103, 255, 0.65) !important;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12) !important;
+}
+
+@media (max-width: 760px) {
+    .gw-feature-tile {
+        background: rgba(15, 13, 48, 0.20) !important;
+        backdrop-filter: blur(4px) !important;
+        -webkit-backdrop-filter: blur(4px) !important;
     }
 }
