@@ -2127,3 +2127,47 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
         -webkit-backdrop-filter: blur(12px);
     }
 }
+
+/* MOBILE HERO — FULL SCREEN IMAGE */
+@media (max-width: 760px) {
+
+    .gw-hero {
+        min-height: 100svh !important;
+        height: 100svh !important;
+        overflow: hidden !important;
+        position: relative !important;
+    }
+
+    /* Show the complete image area without cover-cropping */
+    .gw-hero-art {
+        background-size: 100% 100% !important;
+        background-position: center center !important;
+        background-repeat: no-repeat !important;
+    }
+
+    /* Keep the text readable and sharp */
+    .gw-hero-shade {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        mask-image: none !important;
+        -webkit-mask-image: none !important;
+    }
+
+    .gw-hero-content {
+        position: relative !important;
+        z-index: 5 !important;
+    }
+
+    /* Keep feature cards visible over the image */
+    .gw-feature-strip {
+        position: relative !important;
+        z-index: 10 !important;
+        margin-top: -85px !important;
+        padding: 0 16px 16px !important;
+    }
+
+    .gw-feature-tile {
+        backdrop-filter: blur(14px) !important;
+        -webkit-backdrop-filter: blur(14px) !important;
+    }
+}
