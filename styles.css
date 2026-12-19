@@ -1933,60 +1933,50 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
 
 
 /* =========================================
-   GAMINGWORLD HERO - COMPLETE DESIGN
-   Full image + blur effects + floating cards
+   GAMINGWORLD HERO — DESKTOP + MOBILE
 ========================================= */
 
-/* HERO SECTION */
 .gw-hero {
     position: relative !important;
     isolation: isolate;
-    min-height: 56.25vw !important;
-    height: auto !important;
     overflow: visible !important;
+    height: auto !important;
+    min-height: 56.25vw !important;
 }
 
-/* FULL IMAGE - NO CROPPING */
-.gw-hero-art {
-    position: absolute;
-    inset: 0;
-    z-index: 0 !important;
+/* DESKTOP: SHOW THE COMPLETE IMAGE */
 
+.gw-hero-art {
     background-size: 100% 100% !important;
     background-position: center center !important;
     background-repeat: no-repeat !important;
 }
 
-/* LEFT-TO-RIGHT BLUR + BOTTOM DARK FADE */
+/* LEFT BLUR + BOTTOM DARK FADE */
+
 .gw-hero-shade {
     position: absolute !important;
-    inset: 0;
+    inset: 0 !important;
     z-index: 1 !important;
     pointer-events: none;
 
     background:
         linear-gradient(
             to top,
-            rgba(4, 7, 25, 0.65) 0%,
-            rgba(4, 7, 25, 0.20) 25%,
-            transparent 55%
+            rgba(4, 7, 25, 0.68) 0%,
+            rgba(4, 7, 25, 0.22) 28%,
+            transparent 60%
         ),
         linear-gradient(
             to right,
-            rgba(4, 7, 25, 0.85) 0%,
-            rgba(5, 8, 29, 0.45) 35%,
-            transparent 75%
+            rgba(4, 7, 25, 0.88) 0%,
+            rgba(5, 8, 29, 0.55) 30%,
+            rgba(5, 8, 29, 0.15) 55%,
+            transparent 78%
         );
 
-    backdrop-filter: blur(7px);
     -webkit-backdrop-filter: blur(7px);
-
-    mask-image: linear-gradient(
-        to right,
-        black 0%,
-        black 20%,
-        transparent 75%
-    );
+    backdrop-filter: blur(7px);
 
     -webkit-mask-image: linear-gradient(
         to right,
@@ -1994,56 +1984,75 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
         black 20%,
         transparent 75%
     );
+
+    mask-image: linear-gradient(
+        to right,
+        black 0%,
+        black 20%,
+        transparent 75%
+    );
 }
 
-/* KEEP HERO TEXT AND BUTTONS CLEAR */
-.gw-hero > *:not(.gw-hero-art):not(.gw-hero-shade) {
-    position: relative;
-    z-index: 2 !important;
-}
+/* KEEP HERO TEXT AND BUTTONS SHARP */
 
-/* FLOATING FEATURE CARDS */
-.gw-feature-strip {
-    position: relative !important;
-    z-index: 10 !important;
-
-    margin-top: -110px !important;
-    margin-bottom: 0 !important;
-
-    padding: 0 36px 10px !important;
-    background: transparent !important;
-    transform: none !important;
-}
-
-/* FEATURE CARD GLASS EFFECT */
-.gw-feature-tile {
-    position: relative;
-    background: rgba(15, 13, 48, 0.85) !important;
-
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-
-    border: 1px solid rgba(174, 103, 255, 0.8);
-
-    box-shadow:
-        0 8px 30px rgba(0, 0, 0, 0.4);
-}
-
-/* POPULAR GAME CHANNELS SECTION */
-.gw-popular-section {
+.gw-hero > :not(.gw-hero-art):not(.gw-hero-shade) {
     position: relative;
     z-index: 2;
 }
 
-/* MOBILE RESPONSIVE */
+/* FEATURE CARDS FLOAT OVER HERO IMAGE */
+
+.gw-feature-strip {
+    position: relative !important;
+    z-index: 10 !important;
+    margin-top: -110px !important;
+    margin-bottom: 0 !important;
+    transform: none !important;
+    background: transparent !important;
+    padding: 0 36px 10px !important;
+}
+
+/* GLASS CARD DESIGN */
+
+.gw-feature-tile {
+    position: relative;
+    background: rgba(15, 13, 48, 0.86) !important;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(174, 103, 255, 0.8) !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* =========================================
+   MOBILE: NATURAL CROPPED HERO IMAGE
+========================================= */
+
 @media (max-width: 760px) {
 
     .gw-hero {
         min-height: 680px !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .gw-hero-art {
+        background-size: cover !important;
+        background-position: center center !important;
+        background-repeat: no-repeat !important;
+    }
+
+    .gw-hero-shade {
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
     }
 
     .gw-feature-strip {
         margin-top: -85px !important;
         padding: 0 16px 10px !important;
     }
+
+    .gw-feature-tile {
+        background: rgba(15, 13, 48, 0.92) !important;
+    }
 }
+
