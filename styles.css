@@ -1932,47 +1932,76 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body:not(.gw-home-redesign) *{transition:none!important}}
 
 
-/* GAMINGWORLD HERO - LEFT TO RIGHT BLUR + BOTTOM FADE */
+/* FULL HERO IMAGE + BOTH BLUR EFFECTS */
+
+.gw-hero-art {
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+
+.gw-hero {
+    min-height: 56.25vw !important;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+/* LEFT TO RIGHT BLUR + BOTTOM TO TOP DARK FADE */
 
 .gw-hero-shade {
     position: absolute;
-    z-index: -1;
     inset: 0;
+    z-index: 1;
     pointer-events: none;
 
-    /* Keep original left-to-right darkening */
     background:
         linear-gradient(
             to top,
             rgba(4, 7, 25, 0.65) 0%,
-            rgba(4, 7, 25, 0.25) 25%,
+            rgba(4, 7, 25, 0.2) 25%,
             transparent 55%
         ),
         linear-gradient(
             to right,
-            rgba(4, 7, 25, 0.98) 0%,
-            rgba(5, 8, 29, 0.85) 25%,
-            rgba(5, 8, 29, 0.45) 45%,
+            rgba(4, 7, 25, 0.85) 0%,
+            rgba(5, 8, 29, 0.45) 35%,
             transparent 75%
         );
 
-    -webkit-backdrop-filter: blur(7px);
     backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
 
-    /* Blur fades from left to right */
     mask-image: linear-gradient(
         to right,
         black 0%,
-        black 25%,
+        black 20%,
         transparent 75%
     );
 
     -webkit-mask-image: linear-gradient(
         to right,
         black 0%,
-        black 25%,
+        black 20%,
         transparent 75%
     );
+}
+
+/* FEATURE CARDS OVER IMAGE */
+
+.gw-feature-strip {
+    position: relative !important;
+    z-index: 10 !important;
+    margin-top: -110px !important;
+}
+
+@media (max-width: 760px) {
+    .gw-hero {
+        min-height: 680px !important;
+    }
+
+    .gw-feature-strip {
+        margin-top: -85px !important;
+    }
 }
 
 /* Keep the image full width inside the hero */
