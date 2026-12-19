@@ -1932,19 +1932,24 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body:not(.gw-home-redesign) *{transition:none!important}}
 
 
-/* =========================================
-   GAMINGWORLD HERO — DESKTOP + MOBILE
-========================================= */
+/* =====================================================
+   GAMINGWORLD — COMPLETE HERO CSS
+   DESKTOP + MOBILE
+===================================================== */
+
+/* ------------------------------
+   HERO MAIN CONTAINER
+------------------------------ */
 
 .gw-hero {
     position: relative !important;
-    isolation: isolate;
+    isolation: isolate !important;
     overflow: visible !important;
     height: auto !important;
     min-height: 56.25vw !important;
 }
 
-/* DESKTOP: SHOW THE COMPLETE IMAGE */
+/* Desktop hero image */
 
 .gw-hero-art {
     background-size: 100% 100% !important;
@@ -1952,8 +1957,10 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
     background-repeat: no-repeat !important;
 }
 
-/* LEFT BLUR + BOTTOM DARK FADE */
-
+/* ------------------------------
+   HERO IMAGE OVERLAY
+   Dark left + bottom fade
+------------------------------ */
 
 .gw-hero-shade {
     position: absolute !important;
@@ -1961,7 +1968,6 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
     z-index: 1 !important;
     pointer-events: none !important;
 
-    /* Dark gradients only — no blur */
     background:
         linear-gradient(
             to top,
@@ -1977,7 +1983,7 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
             transparent 78%
         );
 
-    /* IMPORTANT: never blur the text */
+    /* Never blur the hero text */
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
 
@@ -1985,103 +1991,175 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
     -webkit-mask-image: none !important;
 }
 
-
-/* KEEP HERO TEXT AND BUTTONS SHARP */
+/* ------------------------------
+   HERO TEXT AND BUTTONS
+------------------------------ */
 
 .gw-hero > :not(.gw-hero-art):not(.gw-hero-shade) {
     position: relative;
     z-index: 2;
 }
 
-/* FEATURE CARDS FLOAT OVER HERO IMAGE */
+.gw-hero-content {
+    position: relative !important;
+    z-index: 3 !important;
+}
+
+/* ------------------------------
+   FEATURE CARDS
+------------------------------ */
 
 .gw-feature-strip {
     position: relative !important;
     z-index: 10 !important;
+
     margin-top: -110px !important;
     margin-bottom: 0 !important;
+
+    padding: 0 36px 10px !important;
+
     transform: none !important;
     background: transparent !important;
-    padding: 0 36px 10px !important;
 }
 
-/* GLASS CARD DESIGN */
+/* 50% transparent cards */
 
 .gw-feature-tile {
-    position: relative;
-    background: rgba(15, 13, 48, 0.86) !important;
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-    border: 1px solid rgba(174, 103, 255, 0.8) !important;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    position: relative !important;
+
+    background: rgba(15, 13, 48, 0.50) !important;
+
+    border: 1px solid rgba(174, 103, 255, 0.70) !important;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.30),
+        inset 0 0 20px rgba(130, 60, 255, 0.06) !important;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    opacity: 1 !important;
 }
 
-/* =========================================
-   MOBILE: NATURAL CROPPED HERO IMAGE
-========================================= */
+/* Keep card content fully visible */
 
-@media (max-width: 760px) {
-
-    .gw-hero {
-        min-height: 680px !important;
-        height: auto !important;
-        overflow: visible !important;
-    }
-
-    .gw-hero-art {
-        background-size: cover !important;
-        background-position: center center !important;
-        background-repeat: no-repeat !important;
-    }
-
-    .gw-hero-shade {
-        -webkit-backdrop-filter: blur(4px);
-        backdrop-filter: blur(4px);
-    }
-
-    .gw-feature-strip {
-        margin-top: -85px !important;
-        padding: 0 16px 10px !important;
-    }
-
-    .gw-feature-tile {
-        background: rgba(15, 13, 48, 0.92) !important;
-    }
+.gw-feature-tile h2,
+.gw-feature-tile h3,
+.gw-feature-tile p,
+.gw-feature-tile span,
+.gw-feature-tile a,
+.gw-feature-tile i,
+.gw-feature-tile svg {
+    opacity: 1 !important;
 }
 
+/* Card hover */
 
-/* =========================================
-   GAMINGWORLD - MOBILE HERO FIX ONLY
-   Desktop design remains unchanged
-========================================= */
+.gw-feature-tile:hover {
+    background: rgba(25, 15, 65, 0.65) !important;
+    border-color: rgba(190, 115, 255, 0.95) !important;
+
+    box-shadow:
+        0 10px 35px rgba(120, 40, 255, 0.20) !important;
+
+    transition: 0.25s ease;
+}
+
+/* =====================================================
+   HEADER — TRANSPARENT DESKTOP + MOBILE
+===================================================== */
+
+.gw-home-redesign header.gw-topbar,
+.gw-header,
+.gw-navbar,
+.gw-header-inner {
+    background: transparent !important;
+    background-color: transparent !important;
+
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Remove header decorative backgrounds */
+
+.gw-home-redesign header.gw-topbar::before,
+.gw-home-redesign header.gw-topbar::after {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Navigation text */
+
+.gw-home-redesign .gw-navigation a,
+.gw-header a,
+.gw-navbar a {
+    color: #ffffff;
+}
+
+/* Join button remains purple */
+
+.gw-home-redesign .gw-navigation .gw-nav-join {
+    background: linear-gradient(
+        110deg,
+        #7c25ff,
+        #bb24f5
+    ) !important;
+
+    box-shadow: 0 0 20px #8b27ff66 !important;
+}
+
+/* Mobile menu button */
+
+.gw-home-redesign .gw-menu-toggle {
+    background: rgba(20, 15, 48, 0.65) !important;
+    border: 1px solid #7144bd !important;
+}
+
+/* =====================================================
+   MOBILE HERO
+===================================================== */
 
 @media screen and (max-width: 760px) {
 
-    /* Mobile hero size */
+    /* Full-screen mobile hero */
+
     .gw-hero {
         position: relative !important;
-        height: 680px !important;
-        min-height: 680px !important;
-        max-height: 760px !important;
+
+        width: 100% !important;
+
+        height: 100vh !important;
+        height: 100svh !important;
+
+        min-height: 100vh !important;
+        min-height: 100svh !important;
+
+        max-height: none !important;
+
         overflow: hidden !important;
     }
 
-    /* Show image naturally without stretching */
+    /* Fill mobile screen without cropping */
+
     .gw-hero-art {
         position: absolute !important;
+
         inset: 0 !important;
+
         width: 100% !important;
         height: 100% !important;
 
-        background-size: cover !important;
+        background-size: 100% 100% !important;
         background-position: center center !important;
         background-repeat: no-repeat !important;
     }
 
-    /* Mobile dark overlay - NO BLUR */
+    /* Mobile overlay */
+
     .gw-hero-shade {
         position: absolute !important;
         inset: 0 !important;
+
         z-index: 1 !important;
 
         background:
@@ -2102,55 +2180,13 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
 
         mask-image: none !important;
         -webkit-mask-image: none !important;
-
-        pointer-events: none !important;
     }
 
-    /* Keep hero content above the image and overlay */
-    .gw-hero > *:not(.gw-hero-art):not(.gw-hero-shade) {
-        z-index: 2;
-    }
+    /* Keep mobile hero content visible */
 
-    /* Feature cards move below the hero on mobile */
-    .gw-feature-strip {
+    .gw-hero > :not(.gw-hero-art):not(.gw-hero-shade) {
         position: relative !important;
-        z-index: 5 !important;
-        margin-top: 0 !important;
-        margin-bottom: 0 !important;
-        padding: 16px !important;
-        transform: none !important;
-        background: #08091b !important;
-    }
-
-    .gw-feature-tile {
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-    }
-}
-
-/* MOBILE HERO — FULL SCREEN IMAGE */
-@media (max-width: 760px) {
-
-    .gw-hero {
-        min-height: 100svh !important;
-        height: 100svh !important;
-        overflow: hidden !important;
-        position: relative !important;
-    }
-
-    /* Show the complete image area without cover-cropping */
-    .gw-hero-art {
-        background-size: 100% 100% !important;
-        background-position: center center !important;
-        background-repeat: no-repeat !important;
-    }
-
-    /* Keep the text readable and sharp */
-    .gw-hero-shade {
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-        mask-image: none !important;
-        -webkit-mask-image: none !important;
+        z-index: 3 !important;
     }
 
     .gw-hero-content {
@@ -2158,87 +2194,58 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
         z-index: 5 !important;
     }
 
-    /* Keep feature cards visible over the image */
+    /* Cards below the mobile hero */
+
     .gw-feature-strip {
         position: relative !important;
         z-index: 10 !important;
-        margin-top: -85px !important;
-        padding: 0 16px 16px !important;
+
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+
+        padding: 16px !important;
+
+        transform: none !important;
+        background: #08091b !important;
     }
+
+    /* 50% transparent mobile cards */
 
     .gw-feature-tile {
-        backdrop-filter: blur(14px) !important;
-        -webkit-backdrop-filter: blur(14px) !important;
+        background: rgba(15, 13, 48, 0.50) !important;
+
+        border: 1px solid rgba(174, 103, 255, 0.70) !important;
+
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
     }
-}
 
-/* REMOVE BLACK HEADER BACKGROUND — DESKTOP + MOBILE */
+    /* Transparent mobile header */
 
-.gw-header,
-.gw-navbar,
-.gw-header-inner {
-    background: transparent !important;
-    background-color: transparent !important;
-    box-shadow: none !important;
-    border-bottom: none !important;
-}
-
-/* Keep logo and navigation visible */
-.gw-header a,
-.gw-navbar a {
-    color: #ffffff;
-}
-
-/* Mobile header */
-@media (max-width: 760px) {
+    .gw-home-redesign header.gw-topbar,
     .gw-header,
     .gw-navbar,
     .gw-header-inner {
         background: transparent !important;
-        box-shadow: none !important;
-        border-bottom: none !important;
-    }
-}
-/* REMOVE BLACK BACKGROUND FROM GAMINGWORLD NAVIGATION */
-
-/* Desktop and mobile */
-.gw-home-redesign header.gw-topbar {
-    background: transparent !important;
-    background-color: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-}
-
-/* Remove background from any header inner elements */
-.gw-home-redesign .gw-topbar *,
-.gw-home-redesign .gw-topbar::before,
-.gw-home-redesign .gw-topbar::after {
-    box-shadow: none;
-}
-
-/* Keep navigation text visible */
-.gw-home-redesign .gw-navigation a {
-    color: #ffffff;
-}
-
-/* Keep Join Now button purple */
-.gw-home-redesign .gw-navigation .gw-nav-join {
-    background: linear-gradient(110deg, #7c25ff, #bb24f5) !important;
-    box-shadow: 0 0 20px #8b27ff66 !important;
-}
-
-/* Mobile menu button */
-.gw-home-redesign .gw-menu-toggle {
-    background: rgba(20, 15, 48, 0.65) !important;
-    border: 1px solid #7144bd !important;
-}
-
-/* Mobile header */
-@media (max-width: 760px) {
-    .gw-home-redesign header.gw-topbar {
-        background: transparent !important;
         background-color: transparent !important;
+
         border: none !important;
         box-shadow: none !important;
+    }
+}
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media screen and (max-width: 420px) {
+
+    .gw-feature-strip {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    .gw-feature-tile {
+        border-radius: 16px !important;
     }
 }
