@@ -1954,12 +1954,14 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
 
 /* LEFT BLUR + BOTTOM DARK FADE */
 
+
 .gw-hero-shade {
     position: absolute !important;
     inset: 0 !important;
     z-index: 1 !important;
-    pointer-events: none;
+    pointer-events: none !important;
 
+    /* Dark gradients only — no blur */
     background:
         linear-gradient(
             to top,
@@ -1975,23 +1977,14 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
             transparent 78%
         );
 
-    -webkit-backdrop-filter: blur(7px);
-    backdrop-filter: blur(7px);
+    /* IMPORTANT: never blur the text */
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
 
-    -webkit-mask-image: linear-gradient(
-        to right,
-        black 0%,
-        black 20%,
-        transparent 75%
-    );
-
-    mask-image: linear-gradient(
-        to right,
-        black 0%,
-        black 20%,
-        transparent 75%
-    );
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
 }
+
 
 /* KEEP HERO TEXT AND BUTTONS SHARP */
 
