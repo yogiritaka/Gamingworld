@@ -3364,3 +3364,48 @@ async function adminDeleteComment(id) {
   alert("Comment deleted.");
   loadAdminModeration();
 }
+
+/* HERO IMAGE EXTENDS BEHIND FEATURE CARDS */
+
+.gw-hero {
+    min-height: 680px;
+    padding-bottom: 100px;
+    overflow: hidden;
+}
+
+/* Move the three cards over the hero image */
+.gw-feature-strip {
+    position: relative;
+    z-index: 5;
+    margin-top: -125px;
+    padding-top: 0;
+    background: transparent;
+}
+
+/* Give cards a floating glass appearance */
+.gw-feature-tile {
+    background: rgba(20, 16, 55, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(174, 103, 255, 0.75);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Keep the next section below the cards */
+.gw-popular-section {
+    position: relative;
+    z-index: 2;
+}
+
+/* Mobile adjustment */
+@media (max-width: 760px) {
+    .gw-hero {
+        min-height: 620px;
+        padding-bottom: 100px;
+    }
+
+    .gw-feature-strip {
+        margin-top: -85px;
+        padding-top: 0;
+    }
+}
