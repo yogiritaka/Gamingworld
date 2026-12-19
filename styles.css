@@ -1932,33 +1932,43 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body:not(.gw-home-redesign) *{transition:none!important}}
 
 
-/* FULL HERO IMAGE + BOTH BLUR EFFECTS */
+/* =========================================
+   GAMINGWORLD HERO - COMPLETE DESIGN
+   Full image + blur effects + floating cards
+========================================= */
 
-.gw-hero-art {
-    background-size: 100% 100% !important;
-    background-position: center center !important;
-    background-repeat: no-repeat !important;
-}
-
+/* HERO SECTION */
 .gw-hero {
+    position: relative !important;
+    isolation: isolate;
     min-height: 56.25vw !important;
     height: auto !important;
     overflow: visible !important;
 }
 
-/* LEFT TO RIGHT BLUR + BOTTOM TO TOP DARK FADE */
-
-.gw-hero-shade {
+/* FULL IMAGE - NO CROPPING */
+.gw-hero-art {
     position: absolute;
     inset: 0;
-    z-index: 1;
+    z-index: 0 !important;
+
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+
+/* LEFT-TO-RIGHT BLUR + BOTTOM DARK FADE */
+.gw-hero-shade {
+    position: absolute !important;
+    inset: 0;
+    z-index: 1 !important;
     pointer-events: none;
 
     background:
         linear-gradient(
             to top,
             rgba(4, 7, 25, 0.65) 0%,
-            rgba(4, 7, 25, 0.2) 25%,
+            rgba(4, 7, 25, 0.20) 25%,
             transparent 55%
         ),
         linear-gradient(
@@ -1986,33 +1996,13 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
     );
 }
 
-/* FEATURE CARDS OVER IMAGE */
-
-.gw-feature-strip {
-    position: relative !important;
-    z-index: 10 !important;
-    margin-top: -110px !important;
+/* KEEP HERO TEXT AND BUTTONS CLEAR */
+.gw-hero > *:not(.gw-hero-art):not(.gw-hero-shade) {
+    position: relative;
+    z-index: 2 !important;
 }
 
-@media (max-width: 760px) {
-    .gw-hero {
-        min-height: 680px !important;
-    }
-
-    .gw-feature-strip {
-        margin-top: -85px !important;
-    }
-}
-
-/* Keep the image full width inside the hero */
-.gw-hero-art {
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-}
-
-/* FLOAT FEATURE CARDS OVER HERO IMAGE */
-
+/* FLOATING FEATURE CARDS */
 .gw-feature-strip {
     position: relative !important;
     z-index: 10 !important;
@@ -2020,28 +2010,40 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
     margin-top: -110px !important;
     margin-bottom: 0 !important;
 
-    transform: none !important;
-    background: transparent !important;
-
     padding: 0 36px 10px !important;
+    background: transparent !important;
+    transform: none !important;
 }
 
-/* Glass card appearance */
+/* FEATURE CARD GLASS EFFECT */
 .gw-feature-tile {
     position: relative;
-    background: rgba(15, 13, 48, 0.82) !important;
+    background: rgba(15, 13, 48, 0.85) !important;
+
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
 
     border: 1px solid rgba(174, 103, 255, 0.8);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.4);
 }
 
-/* Mobile */
+/* POPULAR GAME CHANNELS SECTION */
+.gw-popular-section {
+    position: relative;
+    z-index: 2;
+}
+
+/* MOBILE RESPONSIVE */
 @media (max-width: 760px) {
+
+    .gw-hero {
+        min-height: 680px !important;
+    }
+
     .gw-feature-strip {
         margin-top: -85px !important;
         padding: 0 16px 10px !important;
     }
 }
-
