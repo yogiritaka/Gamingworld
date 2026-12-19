@@ -2171,3 +2171,31 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
         -webkit-backdrop-filter: blur(14px) !important;
     }
 }
+
+/* REMOVE BLACK HEADER BACKGROUND — DESKTOP + MOBILE */
+
+.gw-header,
+.gw-navbar,
+.gw-header-inner {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-bottom: none !important;
+}
+
+/* Keep logo and navigation visible */
+.gw-header a,
+.gw-navbar a {
+    color: #ffffff;
+}
+
+/* Mobile header */
+@media (max-width: 760px) {
+    .gw-header,
+    .gw-navbar,
+    .gw-header-inner {
+        background: transparent !important;
+        box-shadow: none !important;
+        border-bottom: none !important;
+    }
+}
