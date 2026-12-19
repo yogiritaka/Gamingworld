@@ -1931,321 +1931,277 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
 @media(max-width:760px){body:not(.gw-home-redesign)>header{padding:13px 16px;align-items:flex-start}body:not(.gw-home-redesign) nav{gap:6px}body:not(.gw-home-redesign) nav a{font-size:12px;padding:7px}body:not(.gw-home-redesign) .container,body:not(.gw-home-redesign) .gw-admin-wrap,body:not(.gw-home-redesign) .gw-support-wrap{width:94%;margin:18px auto}body:not(.gw-home-redesign) .panel,body:not(.gw-home-redesign) main>section{padding:16px;border-radius:14px}.gw-channels .channel-tools{display:grid;grid-template-columns:1fr}.gw-channels .channel-tools input,.gw-channels .channel-tools select{width:100%;min-width:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body:not(.gw-home-redesign) *{transition:none!important}}
 
+/* =========================================================
+   GAMINGWORLD FINAL HERO + HEADER + FEATURE CARD FIX
+   Consolidated overrides — place at the very end of styles.css
+   Desktop layout is preserved; mobile uses a no-distortion image fit.
+========================================================= */
 
-/* =====================================================
-   GAMINGWORLD — COMPLETE HERO CSS
-   DESKTOP + MOBILE
-===================================================== */
-
-/* ------------------------------
-   HERO MAIN CONTAINER
------------------------------- */
-
-.gw-hero {
-    position: relative !important;
-    isolation: isolate !important;
-    overflow: visible !important;
-    height: auto !important;
-    min-height: 56.25vw !important;
+/* HEADER: transparent over the hero image on desktop and mobile */
+.gw-home-redesign header.gw-topbar {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 50 !important;
+  width: 100% !important;
+  min-height: 60px !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
-
-/* Desktop hero image */
-
-.gw-hero-art {
-    background-size: 100% 100% !important;
-    background-position: center center !important;
-    background-repeat: no-repeat !important;
-}
-
-/* ------------------------------
-   HERO IMAGE OVERLAY
-   Dark left + bottom fade
------------------------------- */
-
-.gw-hero-shade {
-    position: absolute !important;
-    inset: 0 !important;
-    z-index: 1 !important;
-    pointer-events: none !important;
-
-    background:
-        linear-gradient(
-            to top,
-            rgba(4, 7, 25, 0.68) 0%,
-            rgba(4, 7, 25, 0.22) 28%,
-            transparent 60%
-        ),
-        linear-gradient(
-            to right,
-            rgba(4, 7, 25, 0.88) 0%,
-            rgba(5, 8, 29, 0.55) 30%,
-            rgba(5, 8, 29, 0.15) 55%,
-            transparent 78%
-        );
-
-    /* Never blur the hero text */
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-
-    mask-image: none !important;
-    -webkit-mask-image: none !important;
-}
-
-/* ------------------------------
-   HERO TEXT AND BUTTONS
------------------------------- */
-
-.gw-hero > :not(.gw-hero-art):not(.gw-hero-shade) {
-    position: relative;
-    z-index: 2;
-}
-
-.gw-hero-content {
-    position: relative !important;
-    z-index: 3 !important;
-}
-
-/* ------------------------------
-   FEATURE CARDS
------------------------------- */
-
-.gw-feature-strip {
-    position: relative !important;
-    z-index: 10 !important;
-
-    margin-top: -110px !important;
-    margin-bottom: 0 !important;
-
-    padding: 0 36px 10px !important;
-
-    transform: none !important;
-    background: transparent !important;
-}
-
-/* 50% transparent cards */
-
-.gw-feature-tile {
-    position: relative !important;
-
-    background: rgba(15, 13, 48, 0.50) !important;
-
-    border: 1px solid rgba(174, 103, 255, 0.70) !important;
-
-    box-shadow:
-        0 8px 30px rgba(0, 0, 0, 0.30),
-        inset 0 0 20px rgba(130, 60, 255, 0.06) !important;
-
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-
-    opacity: 1 !important;
-}
-
-/* Keep card content fully visible */
-
-.gw-feature-tile h2,
-.gw-feature-tile h3,
-.gw-feature-tile p,
-.gw-feature-tile span,
-.gw-feature-tile a,
-.gw-feature-tile i,
-.gw-feature-tile svg {
-    opacity: 1 !important;
-}
-
-/* Card hover */
-
-.gw-feature-tile:hover {
-    background: rgba(25, 15, 65, 0.65) !important;
-    border-color: rgba(190, 115, 255, 0.95) !important;
-
-    box-shadow:
-        0 10px 35px rgba(120, 40, 255, 0.20) !important;
-
-    transition: 0.25s ease;
-}
-
-/* =====================================================
-   HEADER — TRANSPARENT DESKTOP + MOBILE
-===================================================== */
-
-.gw-home-redesign header.gw-topbar,
-.gw-header,
-.gw-navbar,
-.gw-header-inner {
-    background: transparent !important;
-    background-color: transparent !important;
-
-    border: none !important;
-    box-shadow: none !important;
-}
-
-/* Remove header decorative backgrounds */
 
 .gw-home-redesign header.gw-topbar::before,
 .gw-home-redesign header.gw-topbar::after {
-    background: transparent !important;
-    box-shadow: none !important;
+  display: none !important;
+  content: none !important;
 }
 
-/* Navigation text */
-
-.gw-home-redesign .gw-navigation a,
-.gw-header a,
-.gw-navbar a {
-    color: #ffffff;
+.gw-home-redesign .gw-navigation a {
+  color: #fff !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .75);
 }
 
-/* Join button remains purple */
+.gw-home-redesign .gw-navigation a:hover,
+.gw-home-redesign .gw-navigation a.active {
+  color: #e7b5ff !important;
+}
 
 .gw-home-redesign .gw-navigation .gw-nav-join {
-    background: linear-gradient(
-        110deg,
-        #7c25ff,
-        #bb24f5
+  background: linear-gradient(110deg, #7c25ff, #bb24f5) !important;
+  box-shadow: 0 0 20px #8b27ff66 !important;
+  text-shadow: none !important;
+}
+
+/* DESKTOP HERO: keep the original composition and sharp content */
+.gw-home-redesign .gw-hero {
+  position: relative !important;
+  isolation: isolate !important;
+}
+
+.gw-home-redesign .gw-hero-art {
+  transform: none !important;
+  background-repeat: no-repeat !important;
+}
+
+.gw-home-redesign .gw-hero-shade {
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background:
+    linear-gradient(
+      to top,
+      rgba(4, 7, 25, .68) 0%,
+      rgba(4, 7, 25, .22) 28%,
+      transparent 60%
+    ),
+    linear-gradient(
+      to right,
+      rgba(4, 7, 25, .88) 0%,
+      rgba(5, 8, 29, .55) 30%,
+      rgba(5, 8, 29, .15) 55%,
+      transparent 78%
     ) !important;
-
-    box-shadow: 0 0 20px #8b27ff66 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
 }
 
-/* Mobile menu button */
-
-.gw-home-redesign .gw-menu-toggle {
-    background: rgba(20, 15, 48, 0.65) !important;
-    border: 1px solid #7144bd !important;
+.gw-home-redesign .gw-hero-copy {
+  position: relative !important;
+  z-index: 2 !important;
 }
 
-/* =====================================================
-   MOBILE HERO
-===================================================== */
-
-@media screen and (max-width: 760px) {
-
-    /* Full-screen mobile hero */
-
-    .gw-hero {
-        position: relative !important;
-
-        width: 100% !important;
-
-        height: 100vh !important;
-        height: 100svh !important;
-
-        min-height: 100vh !important;
-        min-height: 100svh !important;
-
-        max-height: none !important;
-
-        overflow: hidden !important;
-    }
-
-    /* Fill mobile screen without cropping */
-
-    .gw-hero-art {
-        position: absolute !important;
-
-        inset: 0 !important;
-
-        width: 100% !important;
-        height: 100% !important;
-
-        background-size: 100% 100% !important;
-        background-position: center center !important;
-        background-repeat: no-repeat !important;
-    }
-
-    /* Mobile overlay */
-
-    .gw-hero-shade {
-        position: absolute !important;
-        inset: 0 !important;
-
-        z-index: 1 !important;
-
-        background:
-            linear-gradient(
-                to bottom,
-                rgba(4, 7, 25, 0.58) 0%,
-                rgba(4, 7, 25, 0.18) 45%,
-                rgba(4, 7, 25, 0.75) 100%
-            ),
-            linear-gradient(
-                to right,
-                rgba(4, 7, 25, 0.72) 0%,
-                rgba(4, 7, 25, 0.25) 100%
-            ) !important;
-
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-
-        mask-image: none !important;
-        -webkit-mask-image: none !important;
-    }
-
-    /* Keep mobile hero content visible */
-
-    .gw-hero > :not(.gw-hero-art):not(.gw-hero-shade) {
-        position: relative !important;
-        z-index: 3 !important;
-    }
-
-    .gw-hero-content {
-        position: relative !important;
-        z-index: 5 !important;
-    }
-
-    /* Cards below the mobile hero */
-
-    .gw-feature-strip {
-        position: relative !important;
-        z-index: 10 !important;
-
-        margin-top: 0 !important;
-        margin-bottom: 0 !important;
-
-        padding: 16px !important;
-
-        transform: none !important;
-        background: #08091b !important;
-    }
-
-    /* 50% transparent mobile cards */
-
-    .gw-feature-tile {
-        background: rgba(15, 13, 48, 0.50) !important;
-
-        border: 1px solid rgba(174, 103, 255, 0.70) !important;
-
-        backdrop-filter: blur(10px) !important;
-        -webkit-backdrop-filter: blur(10px) !important;
-    }
-
-    /* Transparent mobile header */
-
-    .gw-home-redesign header.gw-topbar,
-    .gw-header,
-    .gw-navbar,
-    .gw-header-inner {
-        background: transparent !important;
-        background-color: transparent !important;
-
-        border: none !important;
-        box-shadow: none !important;
-    }
+.gw-home-redesign .gw-hero-pagination {
+  z-index: 2 !important;
 }
 
-/* =====================================================
-   SMALL MOBILE
-===================================================== */
+.gw-home-redesign .gw-hero-copy {
+  text-shadow: 0 3px 18px #02030c !important;
+}
 
-@media screen and (max-width: 420px) {
+/* FEATURE CARDS: approximately 50% transparent */
+.gw-home-redesign .gw-feature-strip {
+  position: relative !important;
+  z-index: 10 !important;
+}
 
-    .gw-feature-strip {
-        padding-left: 12px !important;
-        padding-right: 12px !important;
-    }
+.gw-home-redesign .gw-feature-tile {
+  background: rgba(18, 14, 49, .50) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(174, 103, 255, .78) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .25) !important;
+}
 
-    .gw-feature-tile {
-        border-radius: 16px !important;
-    }
+.gw-home-redesign .gw-feature-tile::after {
+  background: linear-gradient(90deg, rgba(124, 76, 255, .04), rgba(124, 76, 255, .12)) !important;
+}
+
+/* MOBILE: full-height opening hero, full image visible without stretching.
+   The image keeps its natural ratio and sits at the bottom of the hero;
+   the remaining space stays dark instead of cropping the artwork. */
+@media (max-width: 760px) {
+  .gw-home-redesign header.gw-topbar {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    min-height: 68px !important;
+    padding: 10px 17px !important;
+  }
+
+  .gw-home-redesign .gw-brand {
+    flex: 0 1 auto !important;
+    font-size: 20px !important;
+  }
+
+  .gw-home-redesign .gw-brand-icon {
+    font-size: 27px !important;
+  }
+
+  .gw-home-redesign .gw-menu-toggle {
+    display: block !important;
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+    color: #fff !important;
+    background: rgba(20, 15, 48, .55) !important;
+    border: 1px solid rgba(174, 103, 255, .8) !important;
+    box-shadow: none !important;
+  }
+
+  .gw-home-redesign .gw-navigation {
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    padding: 12px 18px 18px !important;
+    background: rgba(7, 9, 27, .94) !important;
+    border: 1px solid rgba(142, 105, 255, .28) !important;
+    border-top: 0 !important;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, .28) !important;
+  }
+
+  .gw-home-redesign .gw-navigation a {
+    text-shadow: none !important;
+  }
+
+  .gw-home-redesign .gw-hero {
+    display: flex !important;
+    align-items: flex-start !important;
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+    height: 100vh !important;
+    height: 100svh !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    padding-top: 1px !important;
+    background: #070a19 !important;
+  }
+
+  .gw-home-redesign .gw-hero-art {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    transform: none !important;
+    background-size: 100% auto !important;
+    background-position: center bottom !important;
+    background-repeat: no-repeat !important;
+  }
+
+  .gw-home-redesign .gw-hero-shade {
+    position: absolute !important;
+    inset: 0 !important;
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(4, 7, 25, .62) 0%,
+        rgba(4, 7, 25, .16) 42%,
+        rgba(4, 7, 25, .22) 68%,
+        rgba(4, 7, 25, .70) 100%
+      ) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+
+  .gw-home-redesign .gw-hero-copy {
+    position: relative !important;
+    z-index: 2 !important;
+    width: 100% !important;
+    max-width: 620px !important;
+    box-sizing: border-box !important;
+    padding: 118px 22px 290px !important;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, .9) !important;
+  }
+
+  .gw-home-redesign .gw-hero h1 {
+    font-size: clamp(36px, 9vw, 54px) !important;
+    line-height: 1.02 !important;
+    letter-spacing: -1.5px !important;
+  }
+
+  .gw-home-redesign .gw-hero-copy > p {
+    max-width: 440px !important;
+    font-size: clamp(15px, 4vw, 18px) !important;
+    line-height: 1.55 !important;
+  }
+
+  .gw-home-redesign .gw-hero-actions {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+
+  .gw-home-redesign .gw-hero-actions .gw-button {
+    min-width: 220px !important;
+    min-height: 48px !important;
+    font-size: 14px !important;
+  }
+
+  .gw-home-redesign .gw-hero-benefits {
+    max-width: 390px !important;
+    gap: 10px 13px !important;
+    font-size: 12px !important;
+  }
+
+  .gw-home-redesign .gw-hero-pagination {
+    display: none !important;
+  }
+
+  /* Cards follow the full-screen hero; no overlap on phones. */
+  .gw-home-redesign .gw-feature-strip {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 11px !important;
+    margin: 0 !important;
+    padding: 16px 16px 8px !important;
+    background: #080b1c !important;
+    transform: none !important;
+  }
+
+  .gw-home-redesign .gw-feature-tile {
+    min-height: 88px !important;
+    background: rgba(18, 14, 49, .50) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    backdrop-filter: blur(8px) !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .gw-home-redesign .gw-hero-copy {
+    padding: 112px 20px 270px !important;
+  }
 }
