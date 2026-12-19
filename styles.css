@@ -1931,38 +1931,36 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
 @media(max-width:760px){body:not(.gw-home-redesign)>header{padding:13px 16px;align-items:flex-start}body:not(.gw-home-redesign) nav{gap:6px}body:not(.gw-home-redesign) nav a{font-size:12px;padding:7px}body:not(.gw-home-redesign) .container,body:not(.gw-home-redesign) .gw-admin-wrap,body:not(.gw-home-redesign) .gw-support-wrap{width:94%;margin:18px auto}body:not(.gw-home-redesign) .panel,body:not(.gw-home-redesign) main>section{padding:16px;border-radius:14px}.gw-channels .channel-tools{display:grid;grid-template-columns:1fr}.gw-channels .channel-tools input,.gw-channels .channel-tools select{width:100%;min-width:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body:not(.gw-home-redesign) *{transition:none!important}}
 
-.hero {
-    position: relative;
-    overflow: hidden;
-}
 
-.hero::after {
-    content: "";
+/* GAMINGWORLD HERO - BOTTOM TO TOP BLUR */
+
+.gw-hero-shade {
     position: absolute;
+    z-index: -1;
     inset: 0;
-    z-index: 2;
-    pointer-events: none;
 
+    background: linear-gradient(
+        to top,
+        rgba(4, 7, 25, 0.98) 0%,
+        rgba(5, 8, 29, 0.75) 22%,
+        rgba(5, 8, 29, 0.25) 48%,
+        transparent 75%
+    );
+
+    -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
 
     mask-image: linear-gradient(
         to top,
         black 0%,
-        black 10%,
-        transparent 65%
+        black 12%,
+        transparent 75%
     );
 
     -webkit-mask-image: linear-gradient(
         to top,
         black 0%,
-        black 10%,
-        transparent 65%
-    );
-
-    background: linear-gradient(
-        to top,
-        rgba(5, 5, 20, 0.95) 0%,
-        rgba(5, 5, 20, 0.55) 25%,
-        transparent 65%
+        black 12%,
+        transparent 75%
     );
 }
