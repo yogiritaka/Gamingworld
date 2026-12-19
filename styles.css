@@ -1932,35 +1932,54 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body:not(.gw-home-redesign) *{transition:none!important}}
 
 
-/* GAMINGWORLD HERO - BOTTOM TO TOP BLUR */
+/* GAMINGWORLD HERO - LEFT TO RIGHT BLUR + BOTTOM FADE */
 
 .gw-hero-shade {
     position: absolute;
     z-index: -1;
     inset: 0;
+    pointer-events: none;
 
-    background: linear-gradient(
-        to top,
-        rgba(4, 7, 25, 0.98) 0%,
-        rgba(5, 8, 29, 0.75) 22%,
-        rgba(5, 8, 29, 0.25) 48%,
-        transparent 75%
-    );
+    /* Keep original left-to-right darkening */
+    background:
+        linear-gradient(
+            to top,
+            rgba(4, 7, 25, 0.65) 0%,
+            rgba(4, 7, 25, 0.25) 25%,
+            transparent 55%
+        ),
+        linear-gradient(
+            to right,
+            rgba(4, 7, 25, 0.98) 0%,
+            rgba(5, 8, 29, 0.85) 25%,
+            rgba(5, 8, 29, 0.45) 45%,
+            transparent 75%
+        );
 
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
 
+    /* Blur fades from left to right */
     mask-image: linear-gradient(
-        to top,
+        to right,
         black 0%,
-        black 12%,
+        black 25%,
         transparent 75%
     );
 
     -webkit-mask-image: linear-gradient(
-        to top,
+        to right,
         black 0%,
-        black 12%,
+        black 25%,
         transparent 75%
     );
 }
+
+/* Keep the image full width inside the hero */
+.gw-hero-art {
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+
