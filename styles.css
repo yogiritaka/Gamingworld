@@ -2199,3 +2199,46 @@ body:not(.gw-home-redesign) footer{padding:22px;text-align:center;color:#aeb2d0;
         border-bottom: none !important;
     }
 }
+/* REMOVE BLACK BACKGROUND FROM GAMINGWORLD NAVIGATION */
+
+/* Desktop and mobile */
+.gw-home-redesign header.gw-topbar {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Remove background from any header inner elements */
+.gw-home-redesign .gw-topbar *,
+.gw-home-redesign .gw-topbar::before,
+.gw-home-redesign .gw-topbar::after {
+    box-shadow: none;
+}
+
+/* Keep navigation text visible */
+.gw-home-redesign .gw-navigation a {
+    color: #ffffff;
+}
+
+/* Keep Join Now button purple */
+.gw-home-redesign .gw-navigation .gw-nav-join {
+    background: linear-gradient(110deg, #7c25ff, #bb24f5) !important;
+    box-shadow: 0 0 20px #8b27ff66 !important;
+}
+
+/* Mobile menu button */
+.gw-home-redesign .gw-menu-toggle {
+    background: rgba(20, 15, 48, 0.65) !important;
+    border: 1px solid #7144bd !important;
+}
+
+/* Mobile header */
+@media (max-width: 760px) {
+    .gw-home-redesign header.gw-topbar {
+        background: transparent !important;
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+}
