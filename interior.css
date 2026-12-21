@@ -151,3 +151,66 @@ header.gw-site-header nav.gw-site-nav{display:none!important;position:absolute;t
 header.gw-site-header nav.gw-site-nav.is-open{display:flex!important}
 header.gw-site-header nav.gw-site-nav a{padding:10px}
 }
+
+/* Interior redesign: atmospheric artwork, without blurring the illustration. */
+body.gw-interior {
+  background-color:#080b1a!important;
+  background-image:linear-gradient(90deg,rgba(5,8,24,.79),rgba(8,12,30,.42) 48%,rgba(5,8,24,.73)),linear-gradient(180deg,rgba(5,8,24,.08) 0%,rgba(8,11,26,.30) 42%,#080b1a 100%),url("Monkey Warrior Before Celestial Guardians.png")!important;
+  background-position:center top!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;
+}
+body.gw-interior > header.gw-site-header {
+  background:rgba(7,9,27,.22)!important;
+  border-bottom:1px solid rgba(172,130,255,.22)!important;
+}
+.gw-interior main.container {width:min(94%,1360px);max-width:1360px;margin:clamp(18px,3vw,42px) auto;padding:0}
+.gw-interior main.container > .panel {
+  background:linear-gradient(145deg,rgba(17,22,45,.96),rgba(10,15,34,.96));
+  border:1px solid rgba(148,116,237,.32);
+  border-radius:22px;
+  box-shadow:0 16px 45px rgba(0,0,0,.25);
+  padding:clamp(18px,3vw,40px);
+}
+.gw-interior h1,.gw-interior h2,.gw-interior h3 {font-weight:800;letter-spacing:-.025em}
+.gw-interior p {color:#d2d9ef}
+.gw-interior .channel-grid,.gw-interior .gamers-grid {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px;margin-top:22px;
+}
+.gw-interior .channel-card,.gw-interior .gamer-card,.gw-interior .post-card {
+  background:linear-gradient(145deg,rgba(35,31,72,.95),rgba(15,25,49,.96));
+  border:1px solid rgba(161,118,255,.38);border-radius:16px;
+  padding:20px;box-shadow:0 6px 22px rgba(0,0,0,.16);
+}
+.gw-interior .channel-card,.gw-interior .gamer-card {transition:transform .2s,border-color .2s,box-shadow .2s}
+.gw-interior .channel-card:hover,.gw-interior .gamer-card:hover {
+  transform:translateY(-3px);border-color:#b76aff;box-shadow:0 0 22px rgba(149,63,255,.22);
+}
+.gw-interior .channel-icon {width:72px;height:72px;object-fit:cover;border-radius:15px;border:1px solid #9b6cff;box-shadow:0 0 15px #793dce66}
+.gw-interior .channel-stats {display:flex;gap:8px;flex-wrap:wrap;justify-content:center;color:#c9c5eb}
+.gw-interior .channel-tools {margin:20px 0;display:flex;gap:12px;flex-wrap:wrap}
+.gw-interior .channel-tools input {flex:1;min-width:0}
+.gw-interior .request-channel-banner,.gw-interior .gamers-hero {
+  background:linear-gradient(115deg,rgba(64,37,111,.75),rgba(20,48,78,.8));
+  border:1px solid rgba(172,118,255,.48);
+}
+.gw-interior button:not(.gw-site-toggle),.gw-interior .button {
+  background:linear-gradient(110deg,#7829f6,#b425ed);border:1px solid #ad72ff;color:white;
+}
+.gw-interior button:not(.gw-site-toggle):hover {filter:brightness(1.12)}
+.gw-interior .post-card {margin:16px 0;overflow-wrap:anywhere}
+.gw-interior .gw-dashboard,.gw-interior #chatArea,.gw-interior #profileArea {min-width:0}
+.gw-interior .admin-menu {display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.gw-interior footer {text-align:center;color:#b8c2dc;padding:22px}
+@media(max-width:760px){
+ body.gw-interior {background-attachment:scroll!important;background-size:auto 900px!important;background-position:center top!important}
+ .gw-interior main.container {width:calc(100% - 24px);margin:14px auto}
+ .gw-interior main.container > .panel {padding:16px;border-radius:16px}
+ .gw-interior .channel-grid,.gw-interior .gamers-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px}
+ .gw-interior .channel-card,.gw-interior .gamer-card,.gw-interior .post-card {padding:12px}
+ .gw-interior .channel-tools input,.gw-interior .channel-tools select {width:100%;flex:auto}
+ .gw-interior .channel-icon {width:56px;height:56px}
+}
+@media(prefers-reduced-motion:reduce){.gw-interior .channel-card,.gw-interior .gamer-card{transition:none}}
