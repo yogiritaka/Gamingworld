@@ -2250,3 +2250,19 @@ border-bottom: none;
   backdrop-filter: none !important;
   filter: none !important;
 }
+/* Cinematic background fade — no blur */
+body.gw-interior::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+
+  background: linear-gradient(
+    90deg,
+    rgba(4, 7, 25, 0.80) 0%,
+    rgba(5, 8, 29, 0.64) 18%,
+    rgba(5, 8, 29, 0.36) 38%,
+    rgba(5, 8, 29, 0.12) 65%,
+    rgba(5, 8, 29, 0.03) 100%
+  ) !important;
+}
