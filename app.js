@@ -105,18 +105,18 @@ const games = [
   "Valorant"
 ];
 const channelImages = {
-  "Free Fire": "images/channels/freefire.png",
-  "BGMI": "images/channels/bgmi.png",
-  "Roblox": "images/channels/roblox.png",
-  "Fortnite": "images/channels/fortnite.png",
-  "Call of Duty": "images/channels/call of duty.png",
-  "GTA V": "images/channels/gta v.png",
-  "Valorant": "images/channels/valorant.png",
-  "moba legend": "images/channels/moba_legend.png",
-  "Elden ring": "images/channels/elden_ring.png"
+  "Free Fire": "images/channel-banners/freefire.png",
+  "BGMI": "images/channel-banners/bgmi.png",
+  "Roblox": "images/channel-banners/roblox.png",
+  "Fortnite": "images/channel-banners/fortnite.png",
+  "Call of Duty": "images/channel-banners/call of duty.png",
+  "GTA V": "images/channel-banners/gta v.png",
+  "Valorant": "images/channel-banners/valorant.png",
+  "moba legend": "images/channel-banners/moba_legend.png",
+  "Elden ring": "images/channel-banners/elden_ring.png",
+  "Minecraft": "images/channel-banners/default.png"
 };
-const defaultChannelImage =
-  "images/channels/default.png";
+const defaultChannelImage = "images/channel-banners/default.png";
 // ==========================================
 // AUTHENTICATION
 // ==========================================
