@@ -2108,7 +2108,7 @@ border-bottom: none;
     height: 100% !important;
     transform: none !important;
     /* Portrait crop: zoom to the central group, not the outer figures. */
-    background-size: auto 100% !important;
+    background-size: auto 80% !important;
     background-position: 50% 50% !important;
     background-repeat: no-repeat !important;
   }
