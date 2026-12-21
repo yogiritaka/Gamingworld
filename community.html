@@ -10,33 +10,19 @@
    <link rel="stylesheet" href="interior.css">
 </head>
  <body class="gw-interior">
-  <header>
-   <div class="logo">
-    🎮 GamingWorld
-   </div>
-   <nav>
-    <a href="index.html">
-     Home
-    </a>
-    <a href="channels.html">
-     Channels
-    </a>
-    <a href="community.html">
-     Community
-    </a>
-    <a href="gamers.html">
-     Gamers
-    </a>
-    <a href="profile.html">
-     My Profile
-    </a>
-    <a href="notifications.html">
-     Notifications
-    </a>
-    <a href="customer-care.html">
-     Customer Care
-    </a>
-   </nav>
+  <header class="gw-site-header">
+    <a class="gw-brand" href="index.html" aria-label="GamingWorld home"><span class="gw-brand-icon">🎮</span><span>Gaming<span>World</span></span></a>
+    <button class="gw-site-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="gwSiteNav" onclick="let n=document.getElementById('gwSiteNav');let open=n.classList.toggle('is-open');this.setAttribute('aria-expanded',String(open));this.setAttribute('aria-label',open?'Close navigation':'Open navigation')">☰</button>
+    <nav class="gw-site-nav" id="gwSiteNav" aria-label="Main navigation">
+      <a href="index.html">⌂ <span>Home</span></a>
+      <a href="channels.html">▶ <span>Channels</span></a>
+      <a class="active" aria-current="page" href="community.html">☷ <span>Community</span></a>
+      <a href="gamers.html">🏆 <span>Gamers</span></a>
+      <a href="profile.html">♟ <span>My Profile</span></a>
+      <a href="notifications.html">♢ <span>Notifications</span></a>
+      <a href="customer-care.html">🎧 <span>Customer Care</span></a>
+      <a class="gw-nav-join" href="channels.html">🚀 Join Now</a>
+    </nav>
   </header>
   <main class="container">
    <section class="panel">
