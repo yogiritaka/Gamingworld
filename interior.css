@@ -214,3 +214,28 @@ body.gw-interior > header.gw-site-header {
  .gw-interior .channel-icon {width:56px;height:56px}
 }
 @media(prefers-reduced-motion:reduce){.gw-interior .channel-card,.gw-interior .gamer-card{transition:none}}
+
+/* Dedicated page treatments */
+.gw-interior #channelImage {
+  display:block;width:100%;height:clamp(150px,23vw,310px);
+  max-height:none!important;object-fit:cover;border-radius:16px!important;
+  border:1px solid rgba(177,119,255,.5);margin-bottom:20px;
+}
+.gw-interior #channelFeed,.gw-interior #communityFeed,.gw-interior #gamerProfile {overflow-wrap:anywhere}
+.gw-interior .gamers-hero {display:flex;align-items:center;justify-content:space-between;gap:20px}
+.gw-interior .gamers-toolbar {display:flex;gap:12px;flex-wrap:wrap}
+.gw-interior .gamer-filters {display:flex;gap:8px;flex-wrap:wrap}
+.gw-interior .gamer-filters button.active {box-shadow:0 0 0 2px #e0baff}
+.gw-interior .notification-section,.gw-interior .notification-settings-panel,.gw-interior .notification-toolbar {
+ background:linear-gradient(135deg,#1c2140,#111a30);border-color:#4b3d72;
+}
+.gw-interior .gw-admin-wrap {width:min(94%,1200px);margin:28px auto;padding:clamp(16px,3vw,32px);background:#11172c;border:1px solid #4b3d72;border-radius:20px}
+.gw-interior .gw-archive-section {margin:20px 0;padding:18px;background:#1a203b;border:1px solid #4b3d72;border-radius:14px}
+.gw-interior .gw-archive-section summary {cursor:pointer;font-weight:700}
+.gw-interior .gw-ticket {background:#1a203b;border-color:#4b3d72}
+.gw-interior #chatArea {overflow-wrap:anywhere}
+@media(max-width:760px){
+ .gw-interior .gamers-hero {padding:16px}
+ .gw-interior .gamers-hero-icon {display:none}
+ .gw-interior #channelImage {height:150px}
+}
