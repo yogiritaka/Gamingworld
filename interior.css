@@ -133,3 +133,21 @@ body.gw-interior > header {
     background: rgba(7, 11, 30, .32) !important;
   }
 }
+
+/* Shared navigation matching the homepage; interior pages only */
+header.gw-site-header{position:relative!important;z-index:100!important;display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important;gap:16px!important;padding:10px clamp(16px,3vw,48px)!important;min-height:72px;background:rgba(7,9,27,.82)!important;border-bottom:1px solid rgba(142,105,255,.3)!important;font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;box-sizing:border-box}
+header.gw-site-header .gw-brand{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;color:#fff;text-decoration:none;font-size:clamp(19px,2vw,25px);font-weight:900;letter-spacing:-.8px}
+header.gw-site-header .gw-brand>span:last-child>span{color:#c45bff}
+header.gw-site-header .gw-brand-icon{font-size:30px;filter:drop-shadow(0 0 10px #8e32ff)}
+header.gw-site-header nav.gw-site-nav{display:flex!important;align-items:center;justify-content:flex-end;gap:clamp(8px,1.4vw,23px);flex-wrap:wrap}
+header.gw-site-header nav.gw-site-nav a{display:inline-flex;align-items:center;gap:7px;color:#e9e7fa;text-decoration:none;font-size:13px;font-weight:700;padding:9px 2px;white-space:nowrap;border-radius:0;background:transparent}
+header.gw-site-header nav.gw-site-nav a:hover,header.gw-site-header nav.gw-site-nav a.active{color:#d58aff;background:transparent}
+header.gw-site-header nav.gw-site-nav a.active{border-bottom:2px solid #b34cff}
+header.gw-site-header nav.gw-site-nav a.gw-nav-join{padding:10px 18px;border-radius:30px;background:linear-gradient(110deg,#7c25ff,#bb24f5);box-shadow:0 0 20px #8b27ff66;color:white}
+header.gw-site-header button.gw-site-toggle{display:none;background:#171638;color:white;border:1px solid #7144bd;border-radius:10px;padding:8px 12px;font-size:20px;cursor:pointer}
+@media(max-width:1050px){
+header.gw-site-header button.gw-site-toggle{display:block}
+header.gw-site-header nav.gw-site-nav{display:none!important;position:absolute;top:100%;left:0;right:0;padding:12px 20px;background:#101528;flex-direction:column;align-items:stretch;gap:4px}
+header.gw-site-header nav.gw-site-nav.is-open{display:flex!important}
+header.gw-site-header nav.gw-site-nav a{padding:10px}
+}
