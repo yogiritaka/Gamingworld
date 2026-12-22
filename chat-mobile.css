@@ -98,3 +98,30 @@
     padding: 10px 12px;
   }
 }
+
+/* Composer layout on desktop and mobile */
+body.gw-chat #chatForm {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) auto !important;
+  align-items: center;
+  gap: 10px !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+body.gw-chat #chatForm #chatAttachButton { grid-column: 1; grid-row: 2; }
+body.gw-chat #chatForm #chatInput {
+  grid-column: 2; grid-row: 2;
+  width: 100% !important; min-width: 0 !important;
+  box-sizing: border-box;
+  color: #fff; background: #101329;
+  padding: 10px 12px; font-size: 16px;
+}
+body.gw-chat #chatForm button[type=submit] {
+  grid-column: 3; grid-row: 2;
+  white-space: nowrap; width: auto; min-width: 56px;
+}
+body.gw-chat #chatForm #chatAttachmentPreview:empty { display: none !important; }
+body.gw-chat #chatForm #chatAttachmentPreview:not(:empty) {
+  grid-column: 1 / -1; grid-row: 1;
+  min-width: 0; overflow-wrap: anywhere;
+}
