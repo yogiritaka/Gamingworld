@@ -52,3 +52,10 @@ grant execute on function public.vote_challenge(uuid,uuid) to authenticated;
 -- update public.weekly_challenges set starts_at='2026-12-28 00:00:00+00',
 -- ends_at='2027-01-04 00:00:00+00' where id=(select id from public.weekly_challenges
 -- where starts_at is null and game='Minecraft' order by random() limit 1);
+
+-- Public screenshots, uploads restricted to each signed-in user's folder.
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+values ('challenge-screenshots','challenge-screenshots',true,5242880,array['image/png','image/jpeg','image/webp'])
+on conflict(id) do nothing;
+create policy challenge_screenshot_upload on storage.objects for insert to authenticated
+with check (bucket_id='challenge-screenshots' and (storage.foldername(name))[1]=auth.uid()::text);
