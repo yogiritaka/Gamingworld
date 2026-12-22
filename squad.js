@@ -2,6 +2,9 @@
 (() => {
   const root = document.getElementById("gwSquads");
   if (!root) return;
+  document.getElementById("viewSquads").onclick = () => root.showModal();
+  document.getElementById("closeSquads").onclick = () => root.close();
+  root.addEventListener("click", e => { if (e.target === root) { const r = root.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) root.close(); } });
   const game = (new URLSearchParams(location.search).get("game") || "").trim();
   const status = root.querySelector("#squadStatus");
   const list = root.querySelector("#squadList");
