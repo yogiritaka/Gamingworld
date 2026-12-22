@@ -125,3 +125,31 @@ body.gw-chat #chatForm #chatAttachmentPreview:not(:empty) {
   grid-column: 1 / -1; grid-row: 1;
   min-width: 0; overflow-wrap: anywhere;
 }
+
+/* Allow normal page scrolling and browser pull-to-refresh on phones. */
+@media (max-width: 760px) {
+  body.gw-chat {
+    height: auto !important;
+    min-height: 100dvh;
+    overflow: visible !important;
+    display: block !important;
+    overscroll-behavior: auto;
+  }
+  body.gw-chat main.container {
+    display: block;
+    min-height: 0;
+    margin: 8px auto;
+  }
+  body.gw-chat main.container > .panel,
+  body.gw-chat #chatArea {
+    display: block;
+    min-height: 0;
+  }
+  body.gw-chat #chatMessages {
+    height: min(48vh, 380px) !important;
+    min-height: 120px;
+    overflow-y: auto;
+    overscroll-behavior-y: auto;
+  }
+  body.gw-chat #chatForm { position: relative; }
+}
