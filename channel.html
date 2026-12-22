@@ -8,6 +8,12 @@
   </title>
   <link href="styles.css" rel="stylesheet"/>
    <link rel="stylesheet" href="interior.css">
+<style>
+.gw-squad-card{border:1px solid #5661a0;border-radius:12px;padding:14px;margin:12px 0;background:rgba(95,105,190,.1)}
+#squadForm:not([hidden]){display:grid;gap:10px;margin:16px 0}
+#squadForm label{display:grid;gap:4px}
+#squadForm input,#squadForm select,#squadForm textarea{width:100%;box-sizing:border-box}
+</style>
 </head>
  <body class="gw-interior">
   <header class="gw-site-header">
@@ -35,6 +41,21 @@
     <button id="followChannelBtn" type="button">
      Follow Channel
     </button>
+    <section class="panel gw-squads" id="gwSquads">
+     <h2>🎮 Find a Squad</h2>
+     <p>Find teammates for this game or recruit players for your squad.</p>
+     <button type="button" id="squadToggle">Create squad post</button>
+     <form id="squadForm" hidden>
+      <label>Rank <input name="rank" required maxlength="60" placeholder="e.g. Gold / Any"></label>
+      <label>Language <input name="language" required maxlength="60" placeholder="e.g. Hindi"></label>
+      <label>Availability <input name="availability" required maxlength="120" placeholder="e.g. Evenings IST"></label>
+      <label>Players needed <select name="slots"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+      <label>Message <textarea name="note" maxlength="500" placeholder="Tell teammates about your squad"></textarea></label>
+      <button type="submit">Publish squad</button>
+     </form>
+     <p id="squadStatus" role="status">Loading squads…</p>
+     <div id="squadList"></div>
+    </section>
     <section class="panel">
      <h2>
       Create a channel post
@@ -66,6 +87,7 @@
   </script>
   <script src="app.js">
   </script>
+   <script src="squad.js"></script>
  </body>
 </html>
 
