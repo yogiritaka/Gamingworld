@@ -88,6 +88,7 @@
         };
         card.append(join);
       }
+      card.dataset.squadId=String(p.id);
       list.append(card);
     }
   }
@@ -116,6 +117,13 @@
       } finally { submit.disabled=false; }
     };
     await load();
+    const target=new URLSearchParams(location.search).get("squad");
+    if(target) {
+      root.showModal();
+      const card=Array.from(list.children).find(el=>el.dataset.squadId===target);
+      if(card) { card.style.outline="2px solid #bd50ff"; card.scrollIntoView({block:"center"}); }
+      else say("This squad is no longer available in the current list.");
+    }
   }
   init().catch(() => say("Could not load squads. Please try again."));
 })();
