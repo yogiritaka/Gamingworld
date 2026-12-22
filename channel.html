@@ -17,6 +17,13 @@
 .gw-squads summary{cursor:pointer;font-weight:700;display:list-item;list-style-position:inside}
 .gw-squads summary span{font-size:.8rem;font-weight:400;opacity:.8;margin-left:8px}
 .gw-squad-body{padding-top:6px}
+.gw-channel-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin:14px 0}
+.gw-channel-actions>.panel{margin:0;min-width:0}
+.gw-channel-actions textarea,.gw-channel-actions input{max-width:100%;box-sizing:border-box}
+.gw-squad-dialog{width:min(560px,90vw);max-height:80vh;overflow:auto;border:1px solid #5661a0;border-radius:14px;padding:20px;background:#1b2038;color:#fff}
+.gw-squad-dialog::backdrop{background:rgba(0,0,0,.65)}
+.gw-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+@media(max-width:700px){.gw-channel-actions{grid-template-columns:1fr}}
 </style>
 </head>
  <body class="gw-interior">
@@ -45,8 +52,14 @@
     <button id="followChannelBtn" type="button">
      Follow Channel
     </button>
-    <details class="gw-squads" id="gwSquads">
-     <summary>🎮 Find a Squad <span>View squads</span></summary>
+    <div class="gw-channel-actions">
+    <section class="panel gw-squads">
+     <h2>🎮 Find a Squad</h2>
+     <p>Browse squad posts for this game.</p>
+     <button type="button" id="viewSquads">View Squads</button>
+    </section>
+    <dialog id="gwSquads" class="gw-squad-dialog">
+     <div class="gw-dialog-head"><h2>🎮 Squad posts</h2><button type="button" id="closeSquads" aria-label="Close squads">✕</button></div>
      <div class="gw-squad-body">
      <p>Find teammates for this game or recruit players for your squad.</p>
      <button type="button" id="squadToggle">Create squad post</button>
@@ -61,7 +74,8 @@
      <p id="squadStatus" role="status">Loading squads…</p>
      <div id="squadList"></div>
      </div>
-    </details>
+    
+    </dialog>
     <section class="panel">
      <h2>
       Create a channel post
@@ -79,6 +93,7 @@
       Publish Post
      </button>
     </section>
+    </div>
     <div id="channelFeed">
      <p>
       Loading channel posts&hellip;
