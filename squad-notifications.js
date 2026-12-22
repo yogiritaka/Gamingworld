@@ -16,7 +16,7 @@
     body.replaceChildren();
     for(const q of incoming) {
       const p=document.createElement("p"); p.textContent="New join request for "+q.squad_posts.game+" squad. ";
-      const a=document.createElement("a"); a.href="channel.html?game="+encodeURIComponent(q.squad_posts.game); a.textContent="Open channel and View Squads"; p.append(a); body.append(p);
+      const a=document.createElement("a"); a.href="channel.html?game="+encodeURIComponent(q.squad_posts.game)+"&squad="+encodeURIComponent(q.squad_posts.id); a.textContent="View requested squad"; p.append(a); body.append(p);
     }
     for(const q of outgoing) {
       const p=document.createElement("p"); p.textContent="Your request to join "+q.squad_posts.username+"'s "+q.squad_posts.game+" squad was "+q.status+".";
