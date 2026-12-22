@@ -13,6 +13,10 @@
 #squadForm:not([hidden]){display:grid;gap:10px;margin:16px 0}
 #squadForm label{display:grid;gap:4px}
 #squadForm input,#squadForm select,#squadForm textarea{width:100%;box-sizing:border-box}
+.gw-squads{border:1px solid #5661a0;border-radius:12px;margin:14px 0;padding:10px 14px;background:rgba(95,105,190,.1)}
+.gw-squads summary{cursor:pointer;font-weight:700;display:list-item;list-style-position:inside}
+.gw-squads summary span{font-size:.8rem;font-weight:400;opacity:.8;margin-left:8px}
+.gw-squad-body{padding-top:6px}
 </style>
 </head>
  <body class="gw-interior">
@@ -41,8 +45,9 @@
     <button id="followChannelBtn" type="button">
      Follow Channel
     </button>
-    <section class="panel gw-squads" id="gwSquads">
-     <h2>🎮 Find a Squad</h2>
+    <details class="gw-squads" id="gwSquads">
+     <summary>🎮 Find a Squad <span>View squads</span></summary>
+     <div class="gw-squad-body">
      <p>Find teammates for this game or recruit players for your squad.</p>
      <button type="button" id="squadToggle">Create squad post</button>
      <form id="squadForm" hidden>
@@ -55,7 +60,8 @@
      </form>
      <p id="squadStatus" role="status">Loading squads…</p>
      <div id="squadList"></div>
-    </section>
+     </div>
+    </details>
     <section class="panel">
      <h2>
       Create a channel post
