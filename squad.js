@@ -13,10 +13,34 @@
   let user = null;
   const say = s => { status.textContent = s; };
   const field = name => form.elements.namedItem(name).value.trim();
+  async function requests() {
+    let area = document.getElementById("squadRequests");
+    if (!area) {
+      area = document.createElement("section");
+      area.id = "squadRequests";
+      list.before(area);
+    }
+    area.replaceChildren();
+    if (!user) return;
+    const {data,error} = await sbClient.from("squad_requests").select("id,squad_id,requester_id,status,squad_posts!inner(user_id,game)").eq("squad_posts.user_id",user.id).eq("squad_posts.game",game).eq("status","pending");
+    if(error) { area.textContent="Join requests unavailable. Run squad-requests-setup.sql."; return; }
+    if(!data.length) return;
+    const h=document.createElement("h3"); h.textContent="Incoming join requests"; area.append(h);
+    for(const q of data) {
+      const line=document.createElement("p"); line.textContent="Player "+q.requester_id.slice(0,8)+" · Squad #"+q.squad_id+" ";
+      for(const [label,status] of [["Accept","accepted"],["Reject","rejected"]]) {
+        const b=document.createElement("button"); b.type="button"; b.textContent=label;
+        b.onclick=async()=>{ b.disabled=true; const {error}=await sbClient.from("squad_requests").update({status}).eq("id",q.id); if(error){say(error.message); b.disabled=false;} else await requests(); };
+        line.append(b);
+      }
+      area.append(line);
+    }
+  }
   async function load() {
     const {data,error} = await sbClient.from("squad_posts").select("*")
       .eq("game",game).order("created_at",{ascending:false}).limit(50);
     if(error) { say("Squads could not load. Check the squad database setup."); return; }
+    await requests();
     list.replaceChildren();
     say(data.length ? "" : "No squads yet. Be the first to post!");
     for(const p of data) {
@@ -43,6 +67,16 @@
         action.onclick=() => { location.href="gamer-profile.html?id="+encodeURIComponent(p.user_id); };
       }
       card.append(action);
+      if(user && p.user_id !== user.id) {
+        const join=document.createElement("button"); join.type="button"; join.textContent="Request to Join";
+        join.onclick=async()=>{
+          join.disabled=true;
+          const {error}=await sbClient.from("squad_requests").insert({squad_id:p.id,requester_id:user.id});
+          if(error){say(error.code==="23505"?"You already requested to join this squad.":error.message); join.disabled=false;}
+          else {join.textContent="Request sent";}
+        };
+        card.append(join);
+      }
       list.append(card);
     }
   }
