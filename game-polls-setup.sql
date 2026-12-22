@@ -23,3 +23,6 @@ create policy polls_create on public.game_polls for insert to authenticated with
 create policy polls_delete on public.game_polls for delete to authenticated using (user_id=auth.uid());
 create policy votes_read on public.game_poll_votes for select using (true);
 create policy votes_create on public.game_poll_votes for insert to authenticated with check (user_id=auth.uid() and exists (select 1 from public.game_polls p where p.id=poll_id and choice<=array_length(p.options,1)));
+
+-- Optional image for a poll (also run this on existing installations)
+alter table public.game_polls add column if not exists image_url text;
