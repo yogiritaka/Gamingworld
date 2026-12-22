@@ -2267,3 +2267,43 @@ body.gw-interior::after {
     rgba(4, 7, 25, 0.80) 100%
   ) !important;
 }
+
+/* Mobile homepage: continuous artwork behind the entire hero, no blank bands. */
+@media (max-width: 760px) {
+  .gw-home-redesign .gw-hero {
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    background: #070a19 !important;
+  }
+  .gw-home-redesign .gw-hero-art {
+    background-size: cover !important;
+    background-position: 58% center !important;
+  }
+  .gw-home-redesign .gw-hero-shade {
+    background: linear-gradient(180deg, rgba(4,7,25,.78) 0%, rgba(4,7,25,.58) 45%, rgba(4,7,25,.32) 75%, #080b1c 100%) !important;
+  }
+  .gw-home-redesign .gw-hero-copy {
+    padding: 112px 20px 130px !important;
+    max-width: 100% !important;
+  }
+  .gw-home-redesign .gw-hero h1 {
+    font-size: clamp(34px, 8.5vw, 54px) !important;
+    line-height: 1.08 !important;
+  }
+  .gw-home-redesign .gw-hero-actions {
+    align-items: stretch !important;
+    max-width: 360px !important;
+  }
+  .gw-home-redesign .gw-hero-actions .gw-button {
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .gw-home-redesign .gw-feature-strip {
+    margin-top: -65px !important;
+  }
+  .gw-home-redesign .gw-feature-strip .gw-feature-tile {
+    background: rgba(15,13,48,.8) !important;
+  }
+}
