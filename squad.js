@@ -45,11 +45,11 @@
     if (!mine) { mine=document.createElement("section"); mine.id="mySquadRequests"; list.before(mine); }
     mine.replaceChildren();
     if(user) {
-      const {data: rows,error: err}=await sbClient.from("squad_requests").select("status,squad_posts!inner(id,game,username)").eq("requester_id",user.id).eq("squad_posts.game",game);
+      const {data: rows,error: err}=await sbClient.from("squad_requests").select("status,squad_posts!inner(id,game,username,user_id)").eq("requester_id",user.id).eq("squad_posts.game",game);
       if(err) mine.textContent="Could not load your request statuses.";
       else if(rows.length) {
         const h=document.createElement("h3"); h.textContent="My join requests"; mine.append(h);
-        for(const q of rows) { const p=document.createElement("p"); p.textContent=q.squad_posts.username+" · "+q.status; mine.append(p); }
+        for(const q of rows) { const p=document.createElement("p"); p.textContent=q.squad_posts.username+" · "+q.status+" "; if(q.status==="accepted") { const link=document.createElement("a"); link.href="chat.html?user="+encodeURIComponent(q.squad_posts.user_id); link.textContent="Message squad leader"; p.append(link); } mine.append(p); }
       }
     }
     list.replaceChildren();
