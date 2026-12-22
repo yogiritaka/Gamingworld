@@ -41,6 +41,17 @@
       .eq("game",game).order("created_at",{ascending:false}).limit(50);
     if(error) { say("Squads could not load. Check the squad database setup."); return; }
     await requests();
+    let mine = root.querySelector("#mySquadRequests");
+    if (!mine) { mine=document.createElement("section"); mine.id="mySquadRequests"; list.before(mine); }
+    mine.replaceChildren();
+    if(user) {
+      const {data: rows,error: err}=await sbClient.from("squad_requests").select("status,squad_posts!inner(id,game,username)").eq("requester_id",user.id).eq("squad_posts.game",game);
+      if(err) mine.textContent="Could not load your request statuses.";
+      else if(rows.length) {
+        const h=document.createElement("h3"); h.textContent="My join requests"; mine.append(h);
+        for(const q of rows) { const p=document.createElement("p"); p.textContent=q.squad_posts.username+" · "+q.status; mine.append(p); }
+      }
+    }
     list.replaceChildren();
     say(data.length ? "" : "No squads yet. Be the first to post!");
     for(const p of data) {
@@ -64,7 +75,7 @@
         };
       } else {
         action.textContent="View gamer";
-        action.onclick=() => { location.href="gamer-profile.html?id="+encodeURIComponent(p.user_id); };
+        action.onclick=() => { location.href="gamer-profile.html?user="+encodeURIComponent(p.user_id); };
       }
       card.append(action);
       if(user && p.user_id !== user.id) {
