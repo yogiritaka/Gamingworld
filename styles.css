@@ -2307,3 +2307,27 @@ body.gw-interior::after {
     background: rgba(15,13,48,.8) !important;
   }
 }
+
+/* Mobile: fit all three homepage feature cards in one row. */
+@media (max-width:760px) {
+ .gw-home-redesign .gw-feature-strip {
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  gap: 7px !important;
+  padding: 0 10px 14px !important;
+  margin-top: -45px !important;
+ }
+ .gw-home-redesign .gw-feature-strip .gw-feature-tile {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 5px !important;
+  padding: 8px 4px !important;
+  min-height: 76px !important;
+  box-sizing: border-box !important;
+  overflow-wrap: anywhere !important;
+ }
+ .gw-home-redesign .gw-feature-tile small { display:none !important; }
+ .gw-home-redesign .gw-feature-tile strong { font-size: 12px !important; line-height:1.2 !important; }
+}
