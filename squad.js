@@ -78,7 +78,17 @@
         action.onclick=() => { location.href="gamer-profile.html?user="+encodeURIComponent(p.user_id); };
       }
       card.append(action);
-      if(user && p.user_id !== user.id) {
+      const capacity=document.createElement("p");
+      capacity.textContent="Checking available slots…";
+      card.append(capacity);
+      let remaining=null;
+      try {
+        const result=await sbClient.rpc("squad_slots_remaining",{target:p.id});
+        if(result.error || result.data===null) throw new Error("Unavailable");
+        remaining=result.data;
+        capacity.textContent=remaining===0?"Squad full":remaining+" slot(s) remaining";
+      } catch(e) { capacity.textContent="Slot count unavailable"; }
+      if(user && p.user_id !== user.id && remaining !== 0) {
         const join=document.createElement("button"); join.type="button"; join.textContent="Request to Join";
         join.onclick=async()=>{
           join.disabled=true;
