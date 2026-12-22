@@ -60,3 +60,41 @@
   body.gw-chat.chat-typing .gw-site-header,
   body.gw-chat.chat-typing #chatArea > div:has(> button) { display: none; }
 }
+
+/* Keep the composer on one row, with the attachment preview above it. */
+@media (max-width: 760px) {
+  body.gw-chat #chatForm {
+    display: grid !important;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 6px !important;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  body.gw-chat #chatForm #chatAttachmentPreview:empty { display: none; }
+  body.gw-chat #chatForm #chatAttachmentPreview:not(:empty) {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  body.gw-chat #chatForm #chatAttachButton {
+    grid-column: 1;
+    grid-row: 2;
+    width: 44px;
+    padding: 8px !important;
+  }
+  body.gw-chat #chatForm #chatInput {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  body.gw-chat #chatForm button[type=submit] {
+    grid-column: 3;
+    grid-row: 2;
+    white-space: nowrap;
+    padding: 10px 12px;
+  }
+}
