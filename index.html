@@ -52,6 +52,17 @@
       <div class="channel-grid gw-home-channel-grid" id="channelGrid" aria-live="polite"><p class="gw-loading">Loading game channels…</p></div>
     </section>
 
+    <section class="gw-home-achievements" aria-labelledby="gwAchievementsTitle">
+      <div class="gw-home-achievements-heading">
+        <div><span class="gw-section-kicker">CELEBRATE THE PLAYERS</span><h2 id="gwAchievementsTitle">🏅 ACHIEVEMENTS & TOP PLAYERS</h2><p>See the latest challenge milestones and the players leading the way.</p></div>
+        <a href="gamers.html">Meet all gamers →</a>
+      </div>
+      <div class="gw-home-achievements-grid">
+        <div class="gw-home-achievement-panel"><h3>✨ Recent Challenge Activity</h3><div id="gwRecentAchievements" aria-live="polite"><p>Loading recent achievements…</p></div></div>
+        <div class="gw-home-achievement-panel"><h3>👑 Top Achievers</h3><div id="gwTopAchievers"><p>Loading top players…</p></div></div>
+      </div>
+    </section>
+
     <section class="gw-community-banner">
       <div class="gw-squad-art" aria-hidden="true"><span>⚔</span><span>🎮</span><span>🛡</span></div>
       <div class="gw-squad-copy"><span class="gw-section-kicker">PLAY TOGETHER. LEVEL UP TOGETHER.</span><h2>YOUR NEXT SQUAD IS <em>WAITING</em></h2><p>Join GamingWorld today and be part of a growing gaming community!</p></div>
@@ -63,6 +74,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
+  <script src="achievement-effects.js"></script>
   <script>
     (() => {
       const toggle = document.querySelector('.gw-menu-toggle');
