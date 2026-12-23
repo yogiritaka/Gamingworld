@@ -126,3 +126,12 @@ create policy challenge_screenshot_upload on storage.objects for insert to authe
  and (storage.foldername(name))[1]=auth.uid()::text
  and (metadata->>'mimetype') in ('image/png','image/jpeg','image/webp')
 );
+
+
+-- Required SQL privileges for the Supabase browser client.
+-- RLS policies still control which rows users can read or write.
+grant select on public.weekly_challenges to anon, authenticated;
+grant insert on public.weekly_challenges to authenticated;
+grant select on public.challenge_entries to anon, authenticated;
+grant select on public.challenge_votes to anon, authenticated;
+grant select on public.challenge_points to anon, authenticated;
