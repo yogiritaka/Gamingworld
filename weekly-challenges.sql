@@ -1,3 +1,4 @@
+-- Initial weekly challenge schema. After this file has been installed, run weekly-challenges-automation.sql once to enable automatic weekly selection, screenshot checks, points and leaderboards.
 -- Run in Supabase SQL Editor
 create table if not exists public.weekly_challenges (
  id uuid primary key default gen_random_uuid(),
