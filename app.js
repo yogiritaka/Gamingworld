@@ -627,7 +627,12 @@ async function loadChannels() {
       }
     });
 
-    function displayChannels(searchText = "") {
+    const channelPageSize = 15;
+    let visibleChannelCount = channelPageSize;
+    const loadMoreButton = document.getElementById("channelLoadMore");
+
+    function displayChannels(searchText = "", resetCount = false) {
+      if (resetCount) visibleChannelCount = channelPageSize;
       let filteredGames = allGames.filter(game =>
         game.toLowerCase().includes(searchText.toLowerCase())
       );
@@ -655,7 +660,8 @@ async function loadChannels() {
         );
       }
 
-      grid.innerHTML = filteredGames.map(game => {
+      const visibleGames = filteredGames.slice(0, visibleChannelCount);
+      grid.innerHTML = visibleGames.map(game => {
         const matchedIcon = Object.entries(gameIcons).find(
           ([name]) =>
             name.trim().toLowerCase() === game.trim().toLowerCase()
@@ -686,6 +692,18 @@ async function loadChannels() {
         grid.innerHTML =
           "<p>No channels found. Try another search or follow a game first.</p>";
       }
+
+      if (loadMoreButton) {
+        loadMoreButton.hidden = visibleChannelCount >= filteredGames.length;
+        loadMoreButton.textContent = "View More Channels";
+      }
+    }
+
+    if (loadMoreButton) {
+      loadMoreButton.addEventListener("click", () => {
+        visibleChannelCount += channelPageSize;
+        displayChannels(searchInput?.value.trim() || "", true);
+      });
     }
 
     const searchInput = document.getElementById("channelSearch");
@@ -693,7 +711,7 @@ async function loadChannels() {
 
     if (searchInput) {
       searchInput.addEventListener("input", () => {
-        displayChannels(searchInput.value.trim());
+        displayChannels(searchInput.value.trim(), true);
       });
     }
 
