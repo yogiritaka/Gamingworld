@@ -256,6 +256,33 @@ async function logout() {
 // PROFILE
 // ==========================================
 
+// PLAYER PROFILE 2.0 — live ranking and achievement data
+async function getGamerProgress(userId) {
+  const [pointsResult, rankResult, entriesResult] = await Promise.all([
+    sbClient.from("challenge_points").select("points").eq("user_id", userId).maybeSingle(),
+    sbClient.from("challenge_leaderboard").select("rank,points").eq("user_id", userId).maybeSingle(),
+    sbClient.from("challenge_entries").select("id,challenge_id,posted_at,points_awarded").eq("user_id", userId).eq("status", "approved").order("posted_at", { ascending: false }).limit(50)
+  ]);
+  const points = Number(pointsResult.data?.points || rankResult.data?.points || 0);
+  const rank = rankResult.data?.rank ? Number(rankResult.data.rank) : null;
+  const entries = entriesResult.data || [];
+  const level = Math.max(1, Math.floor(points / 100) + 1);
+  const badges = [];
+  if (entries.length >= 1) badges.push({ icon: "🎯", name: "First Challenge", detail: "Completed a weekly challenge" });
+  if (entries.length >= 5) badges.push({ icon: "⚔️", name: "Challenge Regular", detail: "Completed 5 weekly challenges" });
+  if (entries.length >= 10) badges.push({ icon: "🏅", name: "Challenge Veteran", detail: "Completed 10 weekly challenges" });
+  if (points >= 100) badges.push({ icon: "⭐", name: "Rising Star", detail: "Earned 100 ranking points" });
+  if (points >= 500) badges.push({ icon: "💎", name: "Elite Gamer", detail: "Earned 500 ranking points" });
+  if (points >= 1000) badges.push({ icon: "👑", name: "Legend", detail: "Earned 1,000 ranking points" });
+  return { points, rank, level, completed: entries.length, entries, badges };
+}
+async function getChallengeHistory(entries) {
+  const ids = [...new Set((entries || []).map(entry => entry.challenge_id).filter(Boolean))];
+  if (!ids.length) return [];
+  const { data } = await sbClient.from("weekly_challenges").select("id,game,title,starts_at").in("id", ids);
+  const byId = new Map((data || []).map(challenge => [challenge.id, challenge]));
+  return (entries || []).slice(0, 5).map(entry => ({ ...entry, challenge: byId.get(entry.challenge_id) }));
+}
 
 async function loadProfile() {
   if (!currentUser) return;
@@ -290,6 +317,8 @@ async function loadProfile() {
   const gamerName = safe(data?.username || "New Gamer");
   const favoriteGame = safe(data?.favorite_game || "Not selected");
   const bio = safe(data?.bio || "Welcome to my GamingWorld profile!");
+  const progress = await getGamerProgress(currentUser.id);
+  const challengeHistory = await getChallengeHistory(progress.entries);
 
   area.innerHTML = `
     <div class="gw-dashboard">
@@ -318,6 +347,15 @@ async function loadProfile() {
         </div>
       </div>
 
+      <section class="gw-profile-progress">
+        <div class="gw-progress-heading"><div><span>🏆 PLAYER PROGRESS</span><h3>Your GamingWorld journey</h3></div><span class="gw-level-pill">LEVEL ${progress.level}</span></div>
+        <div class="gw-progress-stats"><div><strong>${progress.rank ? "#" + progress.rank : "—"}</strong><small>Global Rank</small></div><div><strong>${progress.points.toLocaleString()}</strong><small>Lifetime Points</small></div><div><strong>${progress.completed}</strong><small>Challenges Completed</small></div></div>
+        <div class="gw-progress-level"><div><span>Level ${progress.level}</span><span>${progress.points % 100}/100 XP to next level</span></div><div class="gw-progress-track"><span style="width:${progress.points % 100}%"></span></div></div>
+        <h3>🏅 Achievement Badges</h3>
+        <div class="gw-profile-badges">${progress.badges.length ? progress.badges.map(b => `<div class="gw-profile-badge"><span>${b.icon}</span><strong>${safe(b.name)}</strong><small>${safe(b.detail)}</small></div>`).join("") : "<p>Complete weekly challenges to unlock your first badge.</p>"}</div>
+        <h3>📜 Recent Challenge History</h3>
+        <div class="gw-challenge-history">${challengeHistory.length ? challengeHistory.map(item => `<div class="gw-history-item"><span>🎮</span><div><strong>${safe(item.challenge?.title || "Weekly Challenge")}</strong><small>${safe(item.challenge?.game || "Game")} · ${new Date(item.posted_at).toLocaleDateString()}</small></div><b>+${Number(item.points_awarded || 0)} pts</b></div>`).join("") : "<p>No approved challenge submissions yet. Join a weekly challenge to start your history.</p>"}</div>
+      </section>
       <div class="gw-profile-stats">
         <div class="gw-stat-card">
           <span>👥</span>
@@ -2584,6 +2622,8 @@ async function loadGamerProfile() {
 
   const followers = counts?.[0]?.followers_count ?? 0;
   const following = counts?.[0]?.following_count ?? 0;
+  const progress = await getGamerProgress(gamer.id);
+  const challengeHistory = await getChallengeHistory(progress.entries);
   let isFollowing = false;
 
 if (currentUser && currentUser.id !== gamer.id) {
@@ -2629,6 +2669,15 @@ ${currentUser && currentUser.id !== gamer.id ? `
     🚩 Report Player
   </button>
 ` : ""}
+      <section class="gw-profile-progress gw-public-progress">
+        <div class="gw-progress-heading"><div><span>🏆 PLAYER PROGRESS</span><h3>GamingWorld Stats</h3></div><span class="gw-level-pill">LEVEL ${progress.level}</span></div>
+        <div class="gw-progress-stats"><div><strong>${progress.rank ? "#" + progress.rank : "—"}</strong><small>Global Rank</small></div><div><strong>${progress.points.toLocaleString()}</strong><small>Lifetime Points</small></div><div><strong>${progress.completed}</strong><small>Challenges Completed</small></div></div>
+        <div class="gw-progress-level"><div><span>Level ${progress.level}</span><span>${progress.points % 100}/100 XP to next level</span></div><div class="gw-progress-track"><span style="width:${progress.points % 100}%"></span></div></div>
+        <h3>🏅 Achievement Badges</h3>
+        <div class="gw-profile-badges">${progress.badges.length ? progress.badges.map(b => `<div class="gw-profile-badge"><span>${b.icon}</span><strong>${safe(b.name)}</strong><small>${safe(b.detail)}</small></div>`).join("") : "<p>Weekly challenge badges will appear here.</p>"}</div>
+        <h3>📜 Recent Challenge History</h3>
+        <div class="gw-challenge-history">${challengeHistory.length ? challengeHistory.map(item => `<div class="gw-history-item"><span>🎮</span><div><strong>${safe(item.challenge?.title || "Weekly Challenge")}</strong><small>${safe(item.challenge?.game || "Game")} · ${new Date(item.posted_at).toLocaleDateString()}</small></div><b>+${Number(item.points_awarded || 0)} pts</b></div>`).join("") : "<p>No approved challenge submissions yet.</p>"}</div>
+      </section>
       <h3>About Me</h3>
       <p>${safe(gamer.bio || "This gamer hasn't added a bio yet.")}</p>
     </div>
