@@ -99,7 +99,7 @@ begin
       join public.weekly_challenges old_challenge on old_challenge.id=old_entry.challenge_id
       where old_entry.user_id=e.user_id and old_entry.status='approved'
         and old_entry.challenge_id<>c.id
-        and old_challenge.starts_at < c.starts_at;
+        and old_challenge.starts_at < c.starts_at and old_challenge.game=c.game;
       if previous_best is not null and elapsed_seconds < previous_best then
         insert into public.ranking_bonus_awards(user_id,challenge_id,bonus_type,period_key,points)
         values(e.user_id,c.id,'personal_best',c.id::text,10)
