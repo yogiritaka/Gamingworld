@@ -702,7 +702,7 @@ async function loadChannels() {
     if (loadMoreButton) {
       loadMoreButton.addEventListener("click", () => {
         visibleChannelCount += channelPageSize;
-        displayChannels(searchInput?.value.trim() || "", true);
+        displayChannels(searchInput?.value.trim() || "");
       });
     }
 
