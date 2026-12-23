@@ -755,6 +755,26 @@ async function openChannel(game) {
   location.href = "channel.html?game=" + encodeURIComponent(game);
 }
 // ==========================================
+
+window.loadMoreCommunityFeed = function() {
+  const state = window.gwCommunityFeedPages, feed = document.getElementById("communityFeed");
+  if (!state || !feed) return;
+  const next = Math.min(state.shown + state.pageSize, state.items.length);
+  const wrap = feed.querySelector(".gw-feed-more-wrap"); if (wrap) wrap.remove();
+  feed.insertAdjacentHTML("beforeend", state.items.slice(state.shown, next).join(""));
+  state.shown = next;
+  if (state.shown < state.items.length) feed.insertAdjacentHTML("beforeend", '<div class="gw-feed-more-wrap"><button type="button" class="gw-feed-more" onclick="loadMoreCommunityFeed()">See more posts ↓</button><p class="gw-feed-count">Showing ' + state.shown + ' of ' + state.items.length + ' posts</p></div>');
+};
+window.loadMoreChannelFeed = function() {
+  const state = window.gwChannelFeedPages, feed = document.getElementById("channelFeed");
+  if (!state || !feed) return;
+  const next = Math.min(state.shown + state.pageSize, state.items.length);
+  const wrap = feed.querySelector(".gw-feed-more-wrap"); if (wrap) wrap.remove();
+  feed.insertAdjacentHTML("beforeend", state.items.slice(state.shown, next).join(""));
+  state.shown = next;
+  if (state.shown < state.items.length) feed.insertAdjacentHTML("beforeend", '<div class="gw-feed-more-wrap"><button type="button" class="gw-feed-more" onclick="loadMoreChannelFeed()">View more posts ↓</button><p class="gw-feed-count">Showing ' + state.shown + ' of ' + state.items.length + ' posts</p></div>');
+};
+
 // COMMUNITY POSTS
 // ==========================================
 
@@ -856,12 +876,18 @@ if (announcements && announcements.length > 0) {
       reactionsByPost[reaction.post_id].push(reaction);
     }
 
+    const renderedCommunityPosts = [];
     for (const post of posts) {
-      html += await renderPost(
+      renderedCommunityPosts.push(await renderPost(
         post,
         commentsByPost[post.id] || [],
         reactionsByPost[post.id] || []
-      );
+      ));
+    }
+    window.gwCommunityFeedPages = { items: renderedCommunityPosts, shown: Math.min(5, renderedCommunityPosts.length), pageSize: 5 };
+    html += renderedCommunityPosts.slice(0, 5).join("");
+    if (renderedCommunityPosts.length > 5) {
+      html += '<div class="gw-feed-more-wrap"><button type="button" class="gw-feed-more" onclick="loadMoreCommunityFeed()">See more posts ↓</button><p class="gw-feed-count">Showing 5 of ' + renderedCommunityPosts.length + ' posts</p></div>';
     }
   }
 
@@ -1294,7 +1320,7 @@ async function loadCommunityGamers() {
     return;
   }
 
-  let html = "";
+  const gamerCards = [];
 
   for (const gamer of profiles) {
     if (currentUser && gamer.id === currentUser.id) continue;
@@ -1330,7 +1356,7 @@ async function loadCommunityGamers() {
       blocked = !!blockRecord;
     }
 
-    html += `
+    gamerCards.push(`
       <div class="gamer-card"
         onclick="location.href='gamer-profile.html?user=${encodeURIComponent(gamer.id)}'"
         style="cursor:pointer;">
@@ -1353,10 +1379,23 @@ async function loadCommunityGamers() {
           </button>
         ` : `<p>Log in to follow or block gamers.</p>`}
       </div>
-    `;
+    `);
   }
 
-  area.innerHTML = html || "<p>No other gamers found.</p>";
+  let shown = Math.min(12, gamerCards.length);
+  const renderGamerMore = () => {
+    area.innerHTML = gamerCards.slice(0, shown).join("");
+    if (shown < gamerCards.length) {
+      const wrap = document.createElement("div");
+      wrap.className = "gw-feed-more-wrap gw-gamers-more-wrap";
+      wrap.innerHTML = '<button type="button" class="gw-feed-more">View more gamers ↓</button><p class="gw-feed-count"></p>';
+      wrap.querySelector(".gw-feed-count").textContent = "Showing " + shown + " of " + gamerCards.length + " gamers";
+      wrap.querySelector("button").onclick = () => { shown = Math.min(shown + 12, gamerCards.length); renderGamerMore(); };
+      area.appendChild(wrap);
+    }
+  };
+  if (gamerCards.length) renderGamerMore();
+  else area.innerHTML = "<p>No other gamers found.</p>";
 }
 
 async function toggleFollow(gamerId, following) {
@@ -2060,19 +2099,21 @@ async function loadChannelFeed() {
     return;
   }
 
-let html = "";
-
-for (const post of posts) {
-  html += await renderPost(post);
+const renderedChannelPosts = [];
+for (const post of posts) renderedChannelPosts.push(await renderPost(post));
+window.gwChannelFeedPages = { items: renderedChannelPosts, shown: Math.min(5, renderedChannelPosts.length), pageSize: 5 };
+feed.innerHTML = renderedChannelPosts.slice(0, 5).join("");
+if (renderedChannelPosts.length > 5) {
+  feed.insertAdjacentHTML("beforeend", '<div class="gw-feed-more-wrap"><button type="button" class="gw-feed-more" onclick="loadMoreChannelFeed()">View more posts ↓</button><p class="gw-feed-count">Showing 5 of ' + renderedChannelPosts.length + ' posts</p></div>');
 }
-feed.innerHTML = html;
 
 if (location.hash) {
-  const targetPost = document.querySelector(location.hash);
-
-  if (targetPost) {
-    targetPost.scrollIntoView({ behavior: "smooth" });
+  let targetPost = document.querySelector(location.hash);
+  while (!targetPost && window.gwChannelFeedPages.shown < renderedChannelPosts.length) {
+    loadMoreChannelFeed();
+    targetPost = document.querySelector(location.hash);
   }
+  if (targetPost) targetPost.scrollIntoView({ behavior: "smooth" });
   }
 }
 
