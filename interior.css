@@ -456,3 +456,9 @@ body.gw-interior.gw-channels main.container > .panel {
   .gw-feed-more-wrap {padding:16px 8px}
   .gw-feed-more {width:min(100%,280px);min-height:46px!important}
 }
+
+
+/* Load-more controls for long content lists. */
+.gw-load-more-wrap{display:flex;justify-content:center;margin:22px auto 4px}
+.gw-load-more-wrap button{min-width:190px;padding:12px 22px;border-radius:999px;font-weight:750;box-shadow:0 7px 22px rgba(115,45,220,.24)}
+.gw-load-more-wrap button[hidden]{display:none!important}
