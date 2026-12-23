@@ -381,3 +381,17 @@ body.gw-interior.gw-channels main.container > .panel {
 .gw-ranking-table small{color:#b8c5dc}
 .gw-ranking-note{margin-top:12px}
 @media(max-width:600px){.gw-ranking-summary{align-items:flex-start}.gw-ranking-your-score{text-align:left}.gw-ranking-table th,.gw-ranking-table td{padding:10px 8px}}
+
+
+/* Global ranking player guide */
+.gw-ranking-guide{margin-top:22px;padding:18px;background:#111827;border:1px solid #35415e;border-radius:14px;color:#e8eefb}
+.gw-ranking-guide h3{margin:0 0 8px;color:#fff}
+.gw-ranking-guide h4{margin:10px 0;color:#dce6ff}
+.gw-ranking-guide p,.gw-ranking-guide li{line-height:1.6}
+.gw-ranking-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.gw-ranking-guide-card{padding:14px;background:#19243a;border:1px solid #344766;border-radius:10px}
+.gw-ranking-guide ul,.gw-ranking-guide ol{padding-left:22px}
+.gw-ranking-guide li{margin:7px 0}
+.gw-ranking-guide strong{color:#f3cf75}
+.gw-ranking-guide-tip{color:#bdcbe3;font-size:.92rem}
+@media(max-width:650px){.gw-ranking-guide{padding:14px}.gw-ranking-guide-grid{grid-template-columns:1fr}}
