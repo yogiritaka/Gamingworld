@@ -261,7 +261,7 @@ async function getGamerProgress(userId) {
   const [pointsResult, rankResult, entriesResult] = await Promise.all([
     sbClient.from("challenge_points").select("points").eq("user_id", userId).maybeSingle(),
     sbClient.from("challenge_leaderboard").select("rank,points").eq("user_id", userId).maybeSingle(),
-    sbClient.from("challenge_entries").select("id,challenge_id,posted_at,points_awarded").eq("user_id", userId).eq("status", "approved").order("posted_at", { ascending: false }).limit(50)
+    sbClient.from("challenge_entries").select("id,challenge_id,posted_at,points_awarded", { count: "exact" }).eq("user_id", userId).eq("status", "approved").order("posted_at", { ascending: false }).limit(50)
   ]);
   const points = Number(pointsResult.data?.points || rankResult.data?.points || 0);
   const rank = rankResult.data?.rank ? Number(rankResult.data.rank) : null;
@@ -274,7 +274,7 @@ async function getGamerProgress(userId) {
   if (points >= 100) badges.push({ icon: "⭐", name: "Rising Star", detail: "Earned 100 ranking points" });
   if (points >= 500) badges.push({ icon: "💎", name: "Elite Gamer", detail: "Earned 500 ranking points" });
   if (points >= 1000) badges.push({ icon: "👑", name: "Legend", detail: "Earned 1,000 ranking points" });
-  return { points, rank, level, completed: entries.length, entries, badges };
+  return { points, rank, level, completed: entriesResult.count ?? entries.length, entries, badges };
 }
 async function getChallengeHistory(entries) {
   const ids = [...new Set((entries || []).map(entry => entry.challenge_id).filter(Boolean))];
