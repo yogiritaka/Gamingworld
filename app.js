@@ -227,7 +227,14 @@ async function signup() {
     email,
     password,
     options: {
-      emailRedirectTo: SITE_URL
+      emailRedirectTo: SITE_URL,
+      data: {
+        gamingworld_age_confirmed: true,
+        gamingworld_terms_accepted: true,
+        gamingworld_privacy_accepted: true,
+        gamingworld_community_guidelines_accepted: true,
+        gamingworld_policy_version: "1.0"
+      }
     }
   });
 
