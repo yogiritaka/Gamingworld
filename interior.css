@@ -363,3 +363,21 @@ body.gw-interior.gw-channels main.container > .panel {
   .gw-interior .channel-grid,.gw-interior .gamers-grid {grid-template-columns:1fr!important}
   .gw-interior main.container>.panel {padding:12px!important}
 }
+
+
+/* Global ranking panel */
+.gw-ranking-panel{margin-bottom:22px}
+.gw-ranking-summary{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:#111b31;border:1px solid #35496e;border-radius:12px;padding:16px;margin:14px 0}
+.gw-ranking-summary>div:first-child{display:grid;gap:5px}
+.gw-ranking-summary span,.gw-ranking-note{color:#b8c5dc;font-size:.92rem}
+.gw-ranking-your-score{display:grid;gap:3px;text-align:right}
+.gw-ranking-your-score strong{font-size:1.55rem;color:#f0c96a}
+.gw-ranking-table-wrap{overflow-x:auto}
+.gw-ranking-table{width:100%;border-collapse:collapse;min-width:280px}
+.gw-ranking-table th,.gw-ranking-table td{padding:12px 14px;text-align:left;border-bottom:1px solid #34415c}
+.gw-ranking-table th{color:#aebfe0;font-size:.88rem}
+.gw-ranking-table td:last-child,.gw-ranking-table th:last-child{text-align:right}
+.gw-ranking-table tr.is-me{background:rgba(124,92,255,.15)}
+.gw-ranking-table small{color:#b8c5dc}
+.gw-ranking-note{margin-top:12px}
+@media(max-width:600px){.gw-ranking-summary{align-items:flex-start}.gw-ranking-your-score{text-align:left}.gw-ranking-table th,.gw-ranking-table td{padding:10px 8px}}
