@@ -266,15 +266,36 @@ async function getGamerProgress(userId) {
   const points = Number(pointsResult.data?.points || rankResult.data?.points || 0);
   const rank = rankResult.data?.rank ? Number(rankResult.data.rank) : null;
   const entries = entriesResult.data || [];
+  const challengeIds = [...new Set(entries.map(entry => entry.challenge_id).filter(Boolean))];
+  let streak = 0;
+  if (challengeIds.length) {
+    const { data: rounds } = await sbClient.from("weekly_challenges").select("id,starts_at").in("id", challengeIds);
+    const weekStarts = [...new Set((rounds || []).map(round => {
+      if (!round.starts_at) return null;
+      const date = new Date(round.starts_at);
+      const day = (date.getUTCDay() + 6) % 7;
+      date.setUTCDate(date.getUTCDate() - day);
+      date.setUTCHours(0, 0, 0, 0);
+      return date.getTime();
+    }).filter(Boolean))].sort((x, y) => x - y);
+    let run = 0;
+    let previous = null;
+    for (const week of weekStarts) {
+      run = previous !== null && week - previous === 7 * 24 * 60 * 60 * 1000 ? run + 1 : 1;
+      streak = Math.max(streak, run);
+      previous = week;
+    }
+  }
   const level = Math.max(1, Math.floor(points / 100) + 1);
   const badges = [];
   if (entries.length >= 1) badges.push({ icon: "🎯", name: "First Challenge", detail: "Completed a weekly challenge" });
   if (entries.length >= 5) badges.push({ icon: "⚔️", name: "Challenge Regular", detail: "Completed 5 weekly challenges" });
   if (entries.length >= 10) badges.push({ icon: "🏅", name: "Challenge Veteran", detail: "Completed 10 weekly challenges" });
+  if (streak >= 3) badges.push({ icon: "🔥", name: "Weekly Warrior", detail: "Completed challenges in " + streak + " consecutive weeks" });
   if (points >= 100) badges.push({ icon: "⭐", name: "Rising Star", detail: "Earned 100 ranking points" });
   if (points >= 500) badges.push({ icon: "💎", name: "Elite Gamer", detail: "Earned 500 ranking points" });
   if (points >= 1000) badges.push({ icon: "👑", name: "Legend", detail: "Earned 1,000 ranking points" });
-  return { points, rank, level, completed: entriesResult.count ?? entries.length, entries, badges };
+  return { points, rank, level, streak, completed: entriesResult.count ?? entries.length, entries, badges };
 }
 async function getChallengeHistory(entries) {
   const ids = [...new Set((entries || []).map(entry => entry.challenge_id).filter(Boolean))];
@@ -349,7 +370,7 @@ async function loadProfile() {
 
       <section class="gw-profile-progress">
         <div class="gw-progress-heading"><div><span>🏆 PLAYER PROGRESS</span><h3>Your GamingWorld journey</h3></div><span class="gw-level-pill">LEVEL ${progress.level}</span></div>
-        <div class="gw-progress-stats"><div><strong>${progress.rank ? "#" + progress.rank : "—"}</strong><small>Global Rank</small></div><div><strong>${progress.points.toLocaleString()}</strong><small>Lifetime Points</small></div><div><strong>${progress.completed}</strong><small>Challenges Completed</small></div></div>
+        <div class="gw-progress-stats"><div><strong>${progress.rank ? "#" + progress.rank : "—"}</strong><small>Global Rank</small></div><div><strong>${progress.points.toLocaleString()}</strong><small>Lifetime Points</small></div><div><strong>${progress.completed}</strong><small>Challenges Completed</small></div><div><strong>${progress.streak}</strong><small>Best Weekly Streak</small></div></div>
         <div class="gw-progress-level"><div><span>Level ${progress.level}</span><span>${progress.points % 100}/100 XP to next level</span></div><div class="gw-progress-track"><span style="width:${progress.points % 100}%"></span></div></div>
         <h3>🏅 Achievement Badges</h3>
         <div class="gw-profile-badges">${progress.badges.length ? progress.badges.map(b => `<div class="gw-profile-badge"><span>${b.icon}</span><strong>${safe(b.name)}</strong><small>${safe(b.detail)}</small></div>`).join("") : "<p>Complete weekly challenges to unlock your first badge.</p>"}</div>
