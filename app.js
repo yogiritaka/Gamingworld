@@ -141,7 +141,11 @@ async function renderAuthentication() {
     <input id="authEmail" type="email" placeholder="Email address">
 
     <input id="authPassword" type="password" placeholder="Password">
-
+    <div style="margin:14px 0;padding:12px;background:#17223b;border:1px solid #344568;border-radius:10px;color:#e8edff;line-height:1.6;">
+      <label style="display:flex;gap:9px;align-items:flex-start;margin-bottom:10px;"><input id="authAgeConfirm" type="checkbox" style="width:auto;margin-top:4px;"><span>I confirm that I am 18 years of age or older.</span></label>
+      <label style="display:flex;gap:9px;align-items:flex-start;"><input id="authPolicyAgree" type="checkbox" style="width:auto;margin-top:4px;"><span>I have read and agree to the <a href="policies.html#terms" target="_blank" rel="noopener">Terms of Service</a>, <a href="policies.html#privacy" target="_blank" rel="noopener">Privacy Policy</a>, and <a href="policies.html#community" target="_blank" rel="noopener">Community Guidelines</a>.</span></label>
+      <p style="margin:9px 0 0;font-size:13px;"><a href="policies.html" target="_blank" rel="noopener">Read all GamingWorld Rules & Policies</a></p>
+    </div>
     <button id="loginButton">Login</button>
     <button id="signupButton" class="secondary">Create Account</button>
     <button id="forgotPasswordButton" type="button">Forgot Password?</button>
@@ -211,7 +215,12 @@ async function signup() {
     message(output, "Password must be at least 6 characters.");
     return;
   }
-
+  const ageConfirmed = document.getElementById("authAgeConfirm")?.checked;
+  const policiesAccepted = document.getElementById("authPolicyAgree")?.checked;
+  if (!ageConfirmed || !policiesAccepted) {
+    message(output, "Please confirm that you are 18+ and accept the Terms, Privacy Policy and Community Guidelines.");
+    return;
+  }
   message(output, "Creating your GamingWorld account...");
 
   const { data, error } = await sbClient.auth.signUp({
