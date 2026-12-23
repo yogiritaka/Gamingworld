@@ -434,3 +434,25 @@ body.gw-interior.gw-channels main.container > .panel {
  .gw-community-sidebar {grid-column:1;grid-row:1;position:static}
  .gw-community-sidebar .gw-ranking-panel {padding:16px!important}
 }
+
+
+/* Consistent progressive loading controls for all discovery feeds. */
+.gw-feed-more-wrap {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:7px;padding:20px 12px;margin:16px 0 4px;
+  border-top:1px solid rgba(155,126,225,.22);
+}
+.gw-feed-more {
+  min-width:190px;padding:12px 22px!important;border-radius:999px!important;
+  background:linear-gradient(110deg,#7028e8,#b52be9)!important;
+  border:1px solid #c18aff!important;color:#fff!important;
+  font-weight:800!important;box-shadow:0 6px 18px rgba(116,42,220,.24);
+  cursor:pointer;transition:transform .18s ease,filter .18s ease;
+}
+.gw-feed-more:hover {transform:translateY(-2px);filter:brightness(1.12)}
+.gw-feed-count {margin:0!important;color:#aebbd8!important;font-size:12px!important}
+.gw-gamers-more-wrap {grid-column:1/-1;width:100%}
+@media(max-width:760px) {
+  .gw-feed-more-wrap {padding:16px 8px}
+  .gw-feed-more {width:min(100%,280px);min-height:46px!important}
+}
