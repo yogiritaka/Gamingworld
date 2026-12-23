@@ -2418,3 +2418,35 @@ body.gw-interior::after {
   .gw-home-redesign .gw-hero-actions {grid-template-columns:1fr!important}
   .gw-home-redesign .gw-home-channel-grid {grid-template-columns:1fr!important}
 }
+
+
+/* HOMEPAGE ACHIEVEMENTS & PLAYER SPOTLIGHT */
+.gw-home-achievements{width:min(1180px,90%);margin:42px auto 54px;padding:30px;border:1px solid rgba(167,112,255,.35);border-radius:22px;background:linear-gradient(135deg,rgba(16,19,48,.96),rgba(28,18,55,.92));box-shadow:0 18px 45px rgba(0,0,0,.28)}
+.gw-home-achievements-heading{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:22px}
+.gw-home-achievements-heading h2{font-size:clamp(22px,3vw,30px);margin:7px 0;color:#fff}
+.gw-home-achievements-heading p{color:#c6c2dc}
+.gw-home-achievements-heading>a{color:#d6a3ff;text-decoration:none;font-weight:800;white-space:nowrap}
+.gw-home-achievements-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.gw-home-achievement-panel{min-width:0;padding:20px;border:1px solid rgba(163,132,255,.25);border-radius:16px;background:rgba(8,11,30,.72)}
+.gw-home-achievement-panel h3{font-size:18px;color:#e5d5ff;margin-bottom:14px}
+.gw-home-achievement-row,.gw-home-top-player{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(174,161,220,.15)}
+.gw-home-achievement-row:last-child,.gw-home-top-player:last-child{border-bottom:0}
+.gw-home-achievement-icon{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:12px;background:linear-gradient(145deg,#492a75,#22234d);font-size:22px}
+.gw-home-achievement-row strong,.gw-home-top-player strong{display:block;color:#fff}
+.gw-home-achievement-row small,.gw-home-top-player small{display:block;color:#bcb9d3;font-size:12px}
+.gw-home-top-player .gw-home-rank{font-size:20px;font-weight:900;color:#d9b1ff;width:28px;text-align:center}
+.gw-home-top-player .gw-home-player-points{margin-left:auto;color:#e7c6ff;font-weight:800;white-space:nowrap}
+.gw-home-achievement-panel a{color:inherit;text-decoration:none}
+.gw-home-achievement-panel a:hover strong{color:#ddb3ff}
+.gw-achievement-unlock{position:fixed;z-index:99999;inset:0;display:grid;place-items:center;padding:20px;background:rgba(3,5,18,.78);backdrop-filter:blur(8px);animation:gwUnlockFade .25s ease}
+.gw-achievement-unlock[hidden]{display:none}
+.gw-achievement-unlock-card{width:min(420px,100%);padding:30px;text-align:center;border:1px solid #c18aff;border-radius:22px;background:radial-gradient(circle at top,#49256f,#17152f 65%);box-shadow:0 0 55px rgba(177,91,255,.42);animation:gwUnlockPop .5s cubic-bezier(.2,.9,.25,1.2)}
+.gw-achievement-unlock-card .unlock-icon{font-size:64px;filter:drop-shadow(0 0 16px #d5a0ff);animation:gwUnlockGlow 1.5s ease-in-out infinite alternate}
+.gw-achievement-unlock-card h2{margin:8px 0;color:#fff}
+.gw-achievement-unlock-card p{color:#ddd2f2}
+.gw-achievement-unlock-card button{margin-top:18px;padding:11px 24px;border:0;border-radius:30px;background:linear-gradient(110deg,#822bff,#c13cff);color:#fff;font-weight:800;cursor:pointer}
+@keyframes gwUnlockFade{from{opacity:0}to{opacity:1}}
+@keyframes gwUnlockPop{from{transform:translateY(18px) scale(.85);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+@keyframes gwUnlockGlow{from{transform:scale(1);filter:drop-shadow(0 0 5px #c77dff)}to{transform:scale(1.12);filter:drop-shadow(0 0 22px #f0b8ff)}}
+@media(max-width:720px){.gw-home-achievements{width:92%;padding:18px;margin:28px auto}.gw-home-achievements-heading{align-items:flex-start;flex-direction:column}.gw-home-achievements-grid{grid-template-columns:1fr}.gw-home-achievement-panel{padding:15px}}
+@media(prefers-reduced-motion:reduce){.gw-achievement-unlock,.gw-achievement-unlock-card,.gw-achievement-unlock-card .unlock-icon{animation:none!important}}
