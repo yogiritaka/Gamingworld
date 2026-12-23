@@ -1,26 +1,51 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weekly Challenges | GamingWorld</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="interior.css"></head><body class="gw-interior"><header class="gw-site-header"><a class="gw-brand" href="index.html">🎮 GamingWorld</a><nav class="gw-site-nav"><a href="channels.html">Channels</a><a href="profile.html">My Profile</a></nav></header><main class="container"><section class="panel"><h1>🏆 Weekly Challenges</h1><p>Compete for the fastest screenshot submission. Time starts when the challenge opens.</p><div id="active">Loading challenge…</div><p id="status" role="status"></p><h2>Propose a challenge</h2><form id="proposal"><label>Title<input name="title" required maxlength="120"></label><label>Challenge rules<textarea name="description" required maxlength="2000"></textarea></label><button>Submit proposal</button></form><h2>Top 10 leaderboard</h2><div id="leaderboard"></div><h2>Community poll</h2><div id="poll"></div></section></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script><script>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weekly Challenges | GamingWorld</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="interior.css"><style>
+.gw-challenge-action{display:inline-block;background:#a21caf;color:#fff!important;border:1px solid #d946ef;border-radius:9px;padding:10px 16px;font-weight:700;text-decoration:none}
+.gw-challenge-card{background:#151d30;border:1px solid #394767;border-radius:12px;padding:16px;margin:14px 0}
+.gw-challenge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.gw-challenge-entry{border:1px solid #394767;border-radius:10px;padding:12px;margin:12px 0}
+.gw-challenge-entry img{display:block;max-width:220px;max-height:160px;object-fit:contain;margin:8px 0}
+.gw-muted{color:#b8c5dc}
+#proposal{display:grid;gap:10px;max-width:620px}
+#proposal input,#proposal textarea{width:100%;box-sizing:border-box}
+</style></head>
+<body class="gw-interior"><header class="gw-site-header"><a class="gw-brand" href="index.html">🎮 GamingWorld</a><nav class="gw-site-nav"><a href="channels.html">Channels</a><a href="profile.html">My Profile</a></nav></header>
+<main class="container"><section class="panel"><h1 id="pageTitle">🏆 Weekly Challenges</h1><p>Finish the weekly challenge and upload a screenshot. Your time is measured automatically from the official start until your screenshot is posted.</p><p id="status" role="status" aria-live="polite"></p>
+<section class="gw-challenge-card"><h2>Current challenge</h2><div id="active">Loading challenge…</div></section>
+<section class="gw-challenge-card"><h2>💡 Propose a challenge</h2><p class="gw-muted">Suggest a challenge for this game. One proposal is randomly selected each week.</p><form id="proposal"><label>Challenge title<input name="title" required maxlength="120" placeholder="e.g. Build a survival base"></label><label>Challenge rules<textarea name="description" required maxlength="2000" rows="4" placeholder="Explain exactly what players must complete"></textarea></label><button class="gw-challenge-action" type="submit">Submit proposal</button></form><div id="proposalList"></div></section>
+<div class="gw-challenge-grid"><section class="gw-challenge-card"><h2>⚡ Top 10 this week</h2><div id="leaderboard">Loading…</div></section><section class="gw-challenge-card"><h2>🏅 All-time challenge points</h2><div id="pointsLeaderboard">Loading…</div></section></div>
+<section class="gw-challenge-card"><h2>🗳️ Community poll</h2><p class="gw-muted">Vote for your favourite valid screenshot. One vote per player; you cannot vote for your own entry.</p><div id="poll">Loading…</div></section>
+</section></main><footer>© 2026 GamingWorld Community</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script><script>
 (async()=>{
-const $=id=>document.getElementById(id), status=t=>$('status').textContent=t;
+const $=id=>document.getElementById(id),say=t=>$('status').textContent=t;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const game=new URLSearchParams(location.search).get('game');
-if(!game){$('active').textContent='Open challenges from a game channel.';return}
-document.querySelector('h1').textContent='🏆 '+game+' Weekly Challenges';
+if(!game){$('active').textContent='Please open Weekly Challenges from a game channel.';return}
+$('pageTitle').textContent='🏆 '+game+' Weekly Challenges';
 const {data:{user}}=await sbClient.auth.getUser();
-let active;
-const {data,error}=await sbClient.from('weekly_challenges').select('*').eq('game',game).lte('starts_at',new Date().toISOString()).gt('ends_at',new Date().toISOString()).order('starts_at',{ascending:false}).limit(1);
+const fmt=seconds=>{seconds=Math.max(0,seconds);const h=Math.floor(seconds/3600),m=Math.floor(seconds%3600/60),s=seconds%60;return h+'h '+m+'m '+s+'s'};
+const {data:proposals, error:proposalError}=await sbClient.from('weekly_challenges').select('id,title,description,status,created_at').eq('game',game).eq('status','pending').order('created_at',{ascending:false}).limit(5);
+if(!proposalError&&proposals?.length)$('proposalList').innerHTML='<h3>Recent proposals</h3>'+proposals.map(p=>'<p>• <strong>'+esc(p.title)+'</strong> — '+esc(p.description)+'</p>').join('');
+$('proposal').onsubmit=async e=>{e.preventDefault();if(!user)return say('Please log in first.');const f=new FormData(e.target);const {error}=await sbClient.from('weekly_challenges').insert({game,title:f.get('title').trim(),description:f.get('description').trim(),proposed_by:user.id});if(error)return say(error.message);say('Proposal submitted! It can be randomly selected for an upcoming week.');e.target.reset();};
+const {data:points,error:pointsError}=await sbClient.from('challenge_leaderboard').select('user_id,username,points,rank').order('points',{ascending:false}).limit(10);
+$('pointsLeaderboard').innerHTML=pointsError?esc(pointsError.message):(points?.length?'<ol>'+points.map(p=>'<li><strong>'+esc(p.username)+'</strong> — '+p.points+' points</li>').join('')+'</ol>':'No points awarded yet.');
+const now=new Date().toISOString();
+const {data:challenges,error}=await sbClient.from('weekly_challenges').select('*').eq('game',game).in('status',['active','completed']).order('starts_at',{ascending:false}).limit(1);
 if(error){$('active').textContent=error.message;return}
-active=data?.[0];
-$('proposal').onsubmit=async e=>{e.preventDefault();if(!user)return status('Please log in first.');const f=new FormData(e.target);const {error}=await sbClient.from('weekly_challenges').insert({game:game,title:f.get('title'),description:f.get('description'),proposed_by:user.id});status(error?error.message:'Proposal submitted.');if(!error)e.target.reset()};
-if(!active){$('active').textContent='No active challenge yet.';return}
-$('active').innerHTML='<h2>'+safe(active.title)+'</h2><p>'+safe(active.game)+' — '+safe(active.description)+'</p><p>Started: '+safe(new Date(active.starts_at).toLocaleString())+'</p><form id="entry"><label>Completion screenshot<input type="file" accept="image/png,image/jpeg,image/webp" required></label><button>Post completion</button></form>';
-$('entry').onsubmit=async e=>{e.preventDefault();if(!user)return status('Please log in first.');const file=e.target.querySelector('input').files[0];if(!file||!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>5*1024*1024)return status('Choose a PNG, JPEG or WebP under 5 MB.');const path=user.id+'/'+crypto.randomUUID()+'.'+file.name.split('.').pop().toLowerCase();const {error:upload}=await sbClient.storage.from('challenge-screenshots').upload(path,file);if(upload)return status(upload.message);const {data:{publicUrl}}=sbClient.storage.from('challenge-screenshots').getPublicUrl(path);const {error}=await sbClient.rpc('submit_challenge',{p_challenge:active.id,p_screenshot:publicUrl});status(error?error.message:'Completion posted!');if(!error)location.reload()};
-const {data:entries,error:err}=await sbClient.from('challenge_entries').select('*').eq('challenge_id',active.id).order('posted_at').order('id');
-if(err)return status(err.message);
-const {data:profiles}=await sbClient.from('profiles').select('id,username').in('id',entries.map(e=>e.user_id));
-const names=new Map((profiles||[]).map(p=>[p.id,p.username]));
-const {data:votes}=await sbClient.from('challenge_votes').select('*').eq('challenge_id',active.id);
-const elapsed=e=>{const s=Math.max(0,Math.floor((new Date(e.posted_at)-new Date(active.starts_at))/1000));return Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m '+s%60+'s'};
-$('leaderboard').innerHTML=entries.length?'<ol>'+entries.slice(0,10).map(e=>'<li>'+safe(names.get(e.user_id)||'Gamer')+' — '+elapsed(e)+'</li>').join('')+'</ol>':'No submissions yet.';
-$('poll').innerHTML=entries.map(e=>'<article><strong>'+safe(names.get(e.user_id)||'Gamer')+'</strong> — '+elapsed(e)+' · '+(votes||[]).filter(v=>v.entry_id===e.id).length+' votes<p><img style="max-width:220px;max-height:160px" src="'+safe(e.screenshot)+'" alt="Completion screenshot"></p><button data-entry="'+safe(e.id)+'">Vote</button></article>').join('')||'No submissions to vote on yet.';
-$('poll').querySelectorAll('button').forEach(b=>b.onclick=async()=>{if(!user)return status('Please log in first.');const {error}=await sbClient.rpc('vote_challenge',{p_challenge:active.id,p_entry:b.dataset.entry});if(error)return status(error.message);location.reload()});
+const active=challenges?.[0];
+if(!active){$('active').innerHTML='<p>No challenge is active right now. Submit a proposal above; the next scheduled weekly selection will choose randomly from proposals for this game.</p>';return}
+const isActive=active.status==='active'&&active.ends_at>now;
+$('active').innerHTML='<h3>'+esc(active.title)+'</h3><p>'+esc(active.description)+'</p><p><strong>Status:</strong> '+(isActive?'Active':'Completed')+'</p><p><strong>Starts:</strong> '+esc(new Date(active.starts_at).toLocaleString())+'</p><p><strong>Ends:</strong> '+esc(new Date(active.ends_at).toLocaleString())+'</p>'+(isActive?'<form id="entry"><label>Completion screenshot (PNG, JPEG or WebP; max 5 MB)<input type="file" accept="image/png,image/jpeg,image/webp" required></label><button class="gw-challenge-action" type="submit">Post completion screenshot</button></form>':'<p>This challenge is closed. Points have been awarded to the fastest valid submissions.</p>');
+if(isActive)$('entry').onsubmit=async e=>{e.preventDefault();if(!user)return say('Please log in first.');const file=e.target.querySelector('input').files[0];if(!file||!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>5*1024*1024)return say('Choose a PNG, JPEG or WebP image under 5 MB.');say('Uploading screenshot…');const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';const path=user.id+'/'+crypto.randomUUID()+'.'+ext;const {error:upload}=await sbClient.storage.from('challenge-screenshots').upload(path,file,{contentType:file.type,upsert:false});if(upload)return say(upload.message);const {data:{publicUrl}}=sbClient.storage.from('challenge-screenshots').getPublicUrl(path);const {error:submitError}=await sbClient.rpc('submit_challenge',{p_challenge:active.id,p_screenshot:publicUrl});if(submitError)return say(submitError.message);say('Screenshot posted! Your official time is recorded by the server.');location.reload()};
+const {data:entries,error:entryError}=await sbClient.from('challenge_entries').select('*').eq('challenge_id',active.id).eq('status','approved').order('posted_at',{ascending:true}).order('id',{ascending:true});
+if(entryError){$('leaderboard').textContent=entryError.message;$('poll').textContent=entryError.message;return}
+const profiles=entries.length?await sbClient.from('profiles').select('id,username').in('id',[...new Set(entries.map(e=>e.user_id))]):{data:[]};
+const names=new Map((profiles.data||[]).map(p=>[p.id,p.username]));
+const elapsed=e=>Math.floor((new Date(e.posted_at)-new Date(active.starts_at))/1000);
+$('leaderboard').innerHTML=entries.length?'<ol>'+entries.slice(0,10).map(e=>'<li><strong>'+esc(names.get(e.user_id)||'Gamer')+'</strong> — '+fmt(elapsed(e))+(e.points_awarded?' · '+e.points_awarded+' pts':'')+'</li>').join('')+'</ol>':'No valid submissions yet.';
+const {data:votes,voteError}=await sbClient.from('challenge_votes').select('*').eq('challenge_id',active.id);
+$('poll').innerHTML=entries.length?entries.map(e=>'<article class="gw-challenge-entry"><strong>'+esc(names.get(e.user_id)||'Gamer')+'</strong> — '+fmt(elapsed(e))+' · '+(votes||[]).filter(v=>v.entry_id===e.id).length+' votes'+(e.user_id===user?.id?' · Your submission':'')+'<img src="'+esc(e.screenshot)+'" alt="Challenge completion screenshot"><button class="gw-challenge-action" data-entry="'+esc(e.id)+'" '+(!user||e.user_id===user.id?'disabled':'')+'>Vote for this submission</button></article>').join(''):'No submissions to vote on yet.';
+$('poll').querySelectorAll('button[data-entry]').forEach(b=>b.onclick=async()=>{const {error}=await sbClient.rpc('vote_challenge',{p_challenge:active.id,p_entry:b.dataset.entry});if(error)return say(error.message);say('Your vote has been recorded.');location.reload()});
 })();
 </script></body></html>
