@@ -25,6 +25,9 @@ create policy "Players can read their own policy acceptances"
   to authenticated
   using (auth.uid() = user_id);
 
+grant select on public.user_policy_acceptances to authenticated;
+revoke all on public.user_policy_acceptances from anon;
+
 -- No client-side insert, update, or delete policies are created.
 -- The trusted database trigger below writes the acceptance record at account creation.
 
