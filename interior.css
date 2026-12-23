@@ -395,3 +395,42 @@ body.gw-interior.gw-channels main.container > .panel {
 .gw-ranking-guide strong{color:#f3cf75}
 .gw-ranking-guide-tip{color:#bdcbe3;font-size:.92rem}
 @media(max-width:650px){.gw-ranking-guide{padding:14px}.gw-ranking-guide-grid{grid-template-columns:1fr}}
+
+
+/* Community two-column layout: feed first, compact rankings in the right rail. */
+.gw-interior.gw-community main.container.gw-community-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(260px,320px);
+  align-items:start;
+  gap:20px;
+}
+.gw-community-layout>.gw-community-panel {grid-column:1;grid-row:1;min-width:0}
+.gw-community-sidebar {grid-column:2;grid-row:1;min-width:0;position:sticky;top:88px}
+.gw-community-sidebar .gw-ranking-panel {
+  margin:0;padding:20px!important;border-radius:18px!important;
+  background:linear-gradient(145deg,rgba(17,22,45,.97),rgba(10,15,34,.97))!important;
+}
+.gw-community-sidebar .gw-ranking-panel h2 {font-size:20px;margin:0 0 8px}
+.gw-community-sidebar .gw-ranking-intro {font-size:13px;margin:0 0 12px;color:#cbd5eb}
+.gw-community-sidebar .gw-ranking-summary {display:grid;gap:8px;padding:12px;margin:10px 0}
+.gw-community-sidebar .gw-ranking-your-score {text-align:left}
+.gw-community-sidebar .gw-ranking-your-score strong {font-size:1.3rem}
+.gw-community-sidebar .gw-ranking-table th,.gw-community-sidebar .gw-ranking-table td {padding:8px 6px;font-size:13px}
+.gw-community-sidebar .gw-ranking-table th:nth-child(2),.gw-community-sidebar .gw-ranking-table td:nth-child(2) {overflow-wrap:anywhere}
+.gw-community-sidebar .gw-ranking-note {font-size:12px}
+.gw-community-sidebar .gw-ranking-guide {margin-top:14px;padding:0;background:#111827;border:1px solid #485477;border-radius:12px}
+.gw-community-sidebar .gw-ranking-guide summary {padding:12px 14px;cursor:pointer;font-weight:750;color:#f2e5ff;list-style:none}
+.gw-community-sidebar .gw-ranking-guide summary::-webkit-details-marker {display:none}
+.gw-community-sidebar .gw-ranking-guide summary:after {content:"＋";float:right;color:#d6a7ff}
+.gw-community-sidebar .gw-ranking-guide[open] summary:after {content:"−"}
+.gw-community-sidebar .gw-ranking-guide-content {padding:0 14px 14px;font-size:13px}
+.gw-community-sidebar .gw-ranking-guide-content h4 {font-size:14px;margin:14px 0 6px}
+.gw-community-sidebar .gw-ranking-guide-content ul,.gw-community-sidebar .gw-ranking-guide-content ol {padding-left:19px}
+.gw-community-sidebar .gw-ranking-guide-content li {margin:5px 0;line-height:1.45}
+.gw-community-sidebar .gw-ranking-guide-content p {font-size:13px}
+@media(max-width:850px) {
+ .gw-interior.gw-community main.container.gw-community-layout {grid-template-columns:minmax(0,1fr)}
+ .gw-community-layout>.gw-community-panel {grid-column:1;grid-row:2}
+ .gw-community-sidebar {grid-column:1;grid-row:1;position:static}
+ .gw-community-sidebar .gw-ranking-panel {padding:16px!important}
+}
